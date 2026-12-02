@@ -703,6 +703,7 @@ body {
 .admin-speak:active { background: #FFE0B2; }
 .admin-speak-icon { font-size: .75rem; opacity: .7; }
 button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
+button.admin-card-word.en { direction: ltr; color: #5C6BC0; }      /* a picture without a Hebrew word */
 .admin-en-chip { font-size: .9rem; color: #5C6BC0; padding: 1px 6px; direction: ltr; }
 .admin-en-chip .admin-speak-icon { font-size: .65rem; }
 /* Search box above the word list */
@@ -1005,10 +1006,11 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
                        oninput="renderAdminList()" onkeydown="if (event.key === 'Escape') clearAdminSearch()"/>
                 <button type="button" onclick="clearAdminSearch()" title="נקה חיפוש">✕</button>
             </div>
-            <select id="admin-filter-silent" class="admin-filter" onchange="renderAdminList()" title="סינון לפי אות שקטה">
-                <option value="">אות שקטה: הכול</option>
+            <select id="admin-filter-silent" class="admin-filter" onchange="renderAdminList()" title="סינון לפי המילה בעברית">
+                <option value="">עברית: הכול</option>
                 <option value="yes">עם אות שקטה</option>
                 <option value="no">בלי אות שקטה</option>
+                <option value="none">בלי מילה בעברית</option>
             </select>
             <select id="admin-filter-en" class="admin-filter" onchange="renderAdminList()" title="סינון לפי רמת המילה באנגלית">
                 <option value="">אנגלית: הכול</option>

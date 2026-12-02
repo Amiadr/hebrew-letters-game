@@ -146,6 +146,7 @@ async function startGame() {
 
     let active = allWords.filter(w => {
         if (w.active === false) return false;
+        if (!english && !String(w.word || '').trim()) return false;      // a picture with English words only
         if (!english && !showSilent && w.hasSilentLetter === true) return false;
         if (!w.imageURL && !imageIds.has(w.id)) return false;
         return true;

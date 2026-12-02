@@ -70,9 +70,53 @@ async function openAdmin() {
 
 async function refreshAdminList() {
     adminWords = await getAllWords();
-    adminWords.sort((a, b) => (a.word || '').localeCompare(b.word || '', 'he'));
+    adminWords.sort((a, b) => {
+        const ha = hebrewText(a), hb = hebrewText(b);
+        if (!ha !== !hb) return ha ? -1 : 1;       // pictures without a Hebrew word come last
+        return ha ? ha.localeCompare(hb, 'he') : wordDisplayName(a).localeCompare(wordDisplayName(b), 'en');
+    });
     renderAdminList();
     await refreshCategorySelect();
+}
+
+// ===== A PICTURE WITHOUT A HEBREW WORD =====
+// The Hebrew word is optional: a picture may have English words only (the Hebrew game skips it).
+// Such a picture is named, sorted and compared by its English word.
+function hebrewText(word) {
+    return String((word && word.word) || '').trim();
+}
+
+// The easiest English word of the picture, or ''
+function primaryEnglishText(word) {
+    const variants = getEnglishVariants(word);
+    return variants.length ? variants.reduce((best, v) => (v.level < best.level ? v : best)).text : '';
+}
+
+function wordDisplayName(word) {
+    return hebrewText(word) || primaryEnglishText(word);
+}
+
+// What makes two pictures "the same word" (duplicate check, merge): the Hebrew text, else the English one
+function wordKey(word) {
+    const he = hebrewText(word);
+    if (he) return he;
+    const en = primaryEnglishText(word);
+    return en ? 'en:' + en : '';
+}
+
+// The title of a card: the Hebrew word, or the English one for a picture without Hebrew
+function adminCardTitle(word) {
+    const he = hebrewText(word);
+    if (he) {
+        return `<button class="admin-card-word admin-speak" onclick="speakAdminWord('${word.id}')" title="${word.heRecording ? 'שמע את ההקלטה שלכם' : 'שמע את המילה כפי שתוקרא במשחק'}">${_escAttr(he)}<span class="admin-speak-icon">${word.heRecording ? '🎙️' : '🔊'}</span></button>`;
+    }
+    const en = primaryEnglishText(word);
+    const own = !!(word.enRecordings && word.enRecordings[en]);
+    return `<button class="admin-card-word en admin-speak" onclick="speakAdminEnglish('${en}', '', '${word.id}')" title="${own ? 'שמע את ההקלטה שלכם' : 'Listen'}">${en}<span class="admin-speak-icon">${own ? '🎙️' : '🔊'}</span></button>`;
+}
+
+function _escAttr(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 // ===== TABS =====
@@ -111,11 +155,11 @@ function renderAdminList() {
         card.dataset.wordId = word.id;
         card.innerHTML = `
             <div class="admin-card-img-wrap">
-                <img id="admin-img-${word.id}" src="${createPlaceholderSVG(word.categoryIcon||'📷')}" alt="${word.word}" class="admin-card-img"/>
+                <img id="admin-img-${word.id}" src="${createPlaceholderSVG(word.categoryIcon||'📷')}" alt="${_escAttr(wordDisplayName(word))}" class="admin-card-img"/>
             </div>
             <div class="admin-card-info">
                 <div class="admin-card-word-row">
-                    <button class="admin-card-word admin-speak" onclick="speakAdminWord('${word.id}')" title="${word.heRecording ? 'שמע את ההקלטה שלכם' : 'שמע את המילה כפי שתוקרא במשחק'}">${word.word}<span class="admin-speak-icon">${word.heRecording ? '🎙️' : '🔊'}</span></button>
+                    ${adminCardTitle(word)}
                     <label class="admin-active-toggle" onclick="event.stopPropagation()">
                         <input type="checkbox" ${isActive ? 'checked' : ''}
                                onchange="toggleWordActive('${word.id}', this.checked)">
@@ -130,7 +174,7 @@ function renderAdminList() {
             </div>
             <div class="admin-card-actions">
                 <button class="admin-btn-edit" onclick="openEditWord('${word.id}')">✏️ עריכה</button>
-                <button class="admin-btn-delete" onclick="confirmDeleteWord('${word.id}','${word.word}')">🗑️</button>
+                <button class="admin-btn-delete" onclick="confirmDeleteWord('${word.id}')">🗑️</button>
             </div>`;
         container.appendChild(card);
         getWordImageSrc(word).then(url => {
@@ -804,6 +848,7 @@ function speakAdminWord(id) {
 // The dialect matters only for a word without a recording, which the device voice reads.
 function adminEnglishChips(word) {
     const seen = new Set();
+    if (!hebrewText(word)) seen.add(primaryEnglishText(word));      // already shown as the title of the card
     const variants = getEnglishVariants(word).filter(v => !seen.has(v.text) && seen.add(v.text));
     const own = word.enRecordings || {};
     return variants.map(v =>
@@ -824,12 +869,13 @@ function adminSearchQuery() {
 }
 
 function adminWordMatches(word, query) {
-    if (stripNiqqud(word.word).toLowerCase().includes(query)) return true;
+    if (stripNiqqud(hebrewText(word)).toLowerCase().includes(query)) return true;
     return getEnglishVariants(word).some(v => v.text.includes(query));
 }
 
 // ===== FILTERS ABOVE THE WORD LIST =====
-// silent: '' | 'yes' | 'no'   en: '' | '1' | '2' | '3' (has a word at exactly this level) | 'none' (no English word)
+// silent (the Hebrew word): '' | 'yes' | 'no' (with / without a silent letter) | 'none' (no Hebrew word)
+// en: '' | '1' | '2' | '3' (has a word at exactly this level) | 'none' (no English word)
 function adminListFilters() {
     const read = id => {
         const select = document.getElementById(id);
@@ -841,7 +887,12 @@ function adminListFilters() {
 }
 
 function adminWordPassesFilters(word, filters) {
-    if (filters.silent && (word.hasSilentLetter === true) !== (filters.silent === 'yes')) return false;
+    if (filters.silent) {
+        const hasHebrew = !!hebrewText(word);
+        if (filters.silent === 'none') { if (hasHebrew) return false; }
+        // A picture without a Hebrew word has no silent letter to speak of: it is in neither group
+        else if (!hasHebrew || (word.hasSilentLetter === true) !== (filters.silent === 'yes')) return false;
+    }
     if (filters.en) {
         const levels = getEnglishVariants(word).map(v => v.level);
         if (filters.en === 'none' ? levels.length > 0 : !levels.includes(Number(filters.en))) return false;
@@ -913,7 +964,7 @@ async function openEditWord(id) {
     const word = adminWords.find(w => w.id === id);
     if (!word) return;
     document.getElementById('form-title').textContent = 'ערוך מילה';
-    document.getElementById('input-word').value = word.word;
+    document.getElementById('input-word').value = word.word || '';
     document.getElementById('input-silent-letter').checked = word.hasSilentLetter === true;
     fillEnglishInputs(word);
     fillHeSpeechInput(word);
@@ -979,7 +1030,8 @@ async function saveWordForm() {
     const categoryName = document.getElementById('input-category').value;
 
     // An error is shown in the tab where it can be fixed
-    if (!wordText) { showFormTab('word'); showFormError('יש להזין את המילה'); return; }
+    // The Hebrew word is optional, but a picture needs at least one word
+    if (!wordText && formEnglishTexts().size === 0) { showFormTab('word'); showFormError('יש להזין מילה, בעברית או באנגלית'); return; }
     if (isRecordingWord() || _recBusy) { showFormTab('rec'); showFormError('סיימו את ההקלטה לפני השמירה'); return; }
     if (!editingWordId && !pendingNewImage) { showFormTab('word'); showFormError('יש לבחור תמונה'); return; }
 
@@ -988,8 +1040,8 @@ async function saveWordForm() {
     if (lost.length) {
         const names = lost.map(o => `"${o.oldText}"`).join(', ');
         const message = lost.length === 1
-            ? `ההקלטה שלכם למילה ${names} תימחק, כי המילה שונתה.\nלשמור בכל זאת?`
-            : `ההקלטות שלכם למילים ${names} יימחקו, כי המילים שונו.\nלשמור בכל זאת?`;
+            ? `ההקלטה שלכם למילה ${names} תימחק, כי המילה שונתה או הוסרה.\nלשמור בכל זאת?`
+            : `ההקלטות שלכם למילים ${names} יימחקו, כי המילים שונו או הוסרו.\nלשמור בכל זאת?`;
         if (!confirm(message)) { showFormTab('word'); return; }
     }
 
@@ -998,12 +1050,14 @@ async function saveWordForm() {
     const cat = cats.find(c => c.name === categoryName);
     const catIcon = cat?.icon || '⭐';
 
-    // Duplicate word check
-    const duplicate = adminWords.find(w => w.word === wordText && w.id !== editingWordId);
+    // Duplicate word check: by the Hebrew word, or by the English one for a picture without Hebrew
+    const firstEnglish = readEnglishInputs().find(Boolean) || '';
+    const myKey = wordText || (firstEnglish ? 'en:' + firstEnglish : '');
+    const duplicate = myKey ? adminWords.find(w => w.id !== editingWordId && wordKey(w) === myKey) : null;
     if (duplicate) {
         const existUrl = await getWordImageSrc(duplicate);
         const newUrl = pendingNewImage?.dataURL || pendingNewImage?.url || null;
-        if (await confirmDuplicate(wordText, existUrl, newUrl)) {
+        if (await confirmDuplicate(wordText || firstEnglish, existUrl, newUrl)) {
             await deleteWordById(duplicate.id);
         } else return;
     }
@@ -1023,7 +1077,7 @@ async function saveWordForm() {
         categoryIcon: catIcon,
         dateAdded: existingWord?.dateAdded || new Date().toISOString().split('T')[0],
         active: existingWord?.active !== undefined ? existingWord.active : true,
-        hasSilentLetter: document.getElementById('input-silent-letter').checked
+        hasSilentLetter: !!wordText && document.getElementById('input-silent-letter').checked
     };
 
     // English: store only if the user actually changed the fields
@@ -1039,7 +1093,7 @@ async function saveWordForm() {
 
     // Hebrew read-aloud text (optional). Empty → the built-in vocalised form is used.
     const heSpeechText = document.getElementById('input-he-speech').value.trim();
-    if (heSpeechText) wordData.heSpeech = heSpeechText;
+    if (heSpeechText && wordText) wordData.heSpeech = heSpeechText;
     else delete wordData.heSpeech;
 
     // Own recordings (optional). They are played before any other voice.
@@ -1119,7 +1173,8 @@ function onWordInputChange() {
 
 async function triggerImageSearch() {
     const searchTerm = document.getElementById('img-search-term').value.trim()
-                    || document.getElementById('input-word').value.trim();
+                    || document.getElementById('input-word').value.trim()
+                    || readEnglishInputs().find(Boolean) || '';
     if (!searchTerm) { showFormError('הזן מילת חיפוש'); return; }
 
     currentSearchTerm = searchTerm;
@@ -1242,8 +1297,9 @@ function confirmDuplicate(word, existingUrl, newUrl) {
 }
 
 // ===== DELETE =====
-function confirmDeleteWord(id, word) {
-    if (confirm(`למחוק את המילה "${word}"?`)) {
+function confirmDeleteWord(id) {
+    const name = wordDisplayName(adminWords.find(w => w.id === id));
+    if (confirm(`למחוק את המילה "${name}"?`)) {
         deleteWordById(id).then(() => { refreshAdminList(); showAdminToast('המילה נמחקה'); });
     }
 }
@@ -1538,7 +1594,7 @@ let _heSpeechTestRun = 0;
 async function testHebrewSpeech() {
     const out = document.getElementById('he-speech-test-words');
     const run = ++_heSpeechTestRun;
-    const pool = (await getAllWords()).filter(w => w.active !== false);
+    const pool = (await getAllWords()).filter(w => w.active !== false && hebrewText(w));
     const picked = [];
     while (picked.length < 4 && pool.length) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     if (out) out.textContent = picked.length ? 'מוקרא עכשיו: ' + picked.map(w => w.word).join(' · ') : '';
@@ -1637,7 +1693,7 @@ function askMergeConflicts(newCount, conflictWords) {
     return new Promise(resolve => {
         _mergeConflictsResolve = resolve;
         const MAX_SHOW = 8;
-        const names = conflictWords.slice(0, MAX_SHOW).map(c => c.entry.word).join(', ');
+        const names = conflictWords.slice(0, MAX_SHOW).map(c => wordDisplayName(c.entry)).join(', ');
         const extra  = conflictWords.length > MAX_SHOW ? ` ועוד ${conflictWords.length - MAX_SHOW} נוספות` : '';
         document.getElementById('merge-summary').textContent =
             newCount > 0 ? `${newCount} מילים חדשות יתווספו.` : 'אין מילים חדשות להוסיף.';
@@ -1659,7 +1715,8 @@ async function handleMerge(e) {
 
         const existing     = await getAllWords();
         const existingMap  = new Map(existing.map(w => [w.id, w]));
-        const existingText = new Map(existing.map(w => [w.word, w]));
+        // A user word is "the same word" by its Hebrew text, or by its English one when it has no Hebrew
+        const existingText = new Map(existing.map(w => [wordKey(w), w]));
 
         const newWords = [], conflictWords = [], defUpdates = [];
         const defRecordings = new Map();      // built-in word id → { heRecording?, enRecordings? } that come with the file
@@ -1682,7 +1739,7 @@ async function handleMerge(e) {
                     if (Object.keys(patch).length) defRecordings.set(entry.id, patch);
                 }
             } else {
-                const local = existingText.get(entry.word);
+                const local = existingText.get(wordKey(entry));
                 if (!local) newWords.push(entry);
                 else conflictWords.push({ entry, local });
             }
