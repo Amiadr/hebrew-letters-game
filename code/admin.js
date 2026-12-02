@@ -112,7 +112,7 @@ function renderAdminList() {
             </div>
             <div class="admin-card-info">
                 <div class="admin-card-word-row">
-                    <button class="admin-card-word admin-speak" onclick="speakAdminWord('${word.id}')" title="שמע את המילה כפי שתוקרא במשחק">${word.word}<span class="admin-speak-icon">🔊</span></button>
+                    <button class="admin-card-word admin-speak" onclick="speakAdminWord('${word.id}')" title="${word.heRecording ? 'שמע את ההקלטה שלכם' : 'שמע את המילה כפי שתוקרא במשחק'}">${word.word}<span class="admin-speak-icon">${word.heRecording ? '🎙️' : '🔊'}</span></button>
                     <label class="admin-active-toggle" onclick="event.stopPropagation()">
                         <input type="checkbox" ${isActive ? 'checked' : ''}
                                onchange="toggleWordActive('${word.id}', this.checked)">
@@ -303,6 +303,7 @@ function openAddWord() {
     document.getElementById('input-silent-letter').checked = false;
     fillEnglishInputs(null);
     fillHeSpeechInput(null);
+    fillRecordingControls(null);
     clearImagePreview();
     clearImageSearch();
     document.getElementById('img-search-term').value = '';
@@ -329,6 +330,112 @@ async function toggleWordActive(id, isActive) {
             label.className = 'admin-toggle-label ' + (isActive ? 'active' : 'inactive');
         }
     }
+}
+
+// ===== OWN RECORDING OF THE WORD (in the form) =====
+// The teacher can record the word in her own voice; it is kept on the word (heRecording) when the form is saved.
+let formRecording = null;       // WAV data URL of the recording shown in the form, or null
+let _recBusy = false;           // waiting for the microphone or processing: the button is disabled
+let _recTicker = null;
+let _recFormRun = 0;            // changes whenever the form is opened or closed; a result from an earlier run is dropped
+
+const REC_MESSAGES = {
+    unsupported: 'הדפדפן הזה לא תומך בהקלטה.',
+    denied:      'אין גישה למיקרופון. אשרו את הגישה בדפדפן ונסו שוב.',
+    nomic:       'לא נמצא מיקרופון במכשיר.',
+    failed:      'ההקלטה לא הצליחה. נסו שוב.'
+};
+
+function setRecStatus(text, isError) {
+    const el = document.getElementById('rec-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('error', !!isError);
+}
+
+function updateRecordingUI() {
+    const btn = document.getElementById('rec-btn');
+    if (!btn) return;
+    const recording = isRecordingWord();
+    btn.classList.toggle('recording', recording);
+    btn.disabled = _recBusy || (!recording && !canRecordAudio());
+    if (!recording) btn.textContent = formRecording ? '🎙️ הקלט מחדש' : '🎙️ הקלט';
+    document.getElementById('rec-play-btn').style.display   = formRecording && !recording ? '' : 'none';
+    document.getElementById('rec-delete-btn').style.display = formRecording && !recording ? '' : 'none';
+}
+
+function fillRecordingControls(word) {
+    _recFormRun++;
+    clearInterval(_recTicker);
+    cancelWordRecording();
+    _recBusy = false;
+    formRecording = word?.heRecording || null;
+    updateRecordingUI();
+    setRecStatus(canRecordAudio() ? (formRecording ? 'למילה הזו יש הקלטה שלכם.' : '') : REC_MESSAGES.unsupported);
+}
+
+async function toggleWordRecording() {
+    if (_recBusy) return;
+    if (isRecordingWord()) return finishWordRecording();
+    const run = _recFormRun;
+    _recBusy = true;
+    updateRecordingUI();
+    setRecStatus('מחכה למיקרופון...');
+    try {
+        await startWordRecording(finishWordRecording);
+    } catch (e) {
+        if (run !== _recFormRun) return;
+        _recBusy = false;
+        updateRecordingUI();
+        setRecStatus(REC_MESSAGES[e.message] || REC_MESSAGES.failed, true);
+        return;
+    }
+    if (run !== _recFormRun) { cancelWordRecording(); return; }     // the form was closed while waiting for permission
+    _recBusy = false;
+    updateRecordingUI();
+    setRecStatus('מקליט... אמרו את המילה ולחצו שוב לסיום.');
+    const btn = document.getElementById('rec-btn');
+    let left = Math.round(REC_MAX_MS / 1000);
+    btn.textContent = `⏹ סיום (${left})`;
+    clearInterval(_recTicker);
+    _recTicker = setInterval(() => {
+        left -= 1;
+        if (left > 0 && isRecordingWord()) btn.textContent = `⏹ סיום (${left})`;
+        else clearInterval(_recTicker);
+    }, 1000);
+}
+
+async function finishWordRecording() {
+    if (!isRecordingWord() || _recBusy) return;
+    clearInterval(_recTicker);
+    const run = _recFormRun;
+    _recBusy = true;
+    const pending = stopWordRecording();      // the recording ends now; processing takes a moment
+    updateRecordingUI();
+    setRecStatus('מעבד...');
+    const result = await pending;
+    if (run !== _recFormRun) return;          // the form was closed or reopened meanwhile
+    _recBusy = false;
+    if (!result) {
+        updateRecordingUI();
+        setRecStatus('לא נשמע קול. נסו שוב, קרוב יותר למיקרופון.', true);
+        return;
+    }
+    formRecording = result.dataURL;
+    updateRecordingUI();
+    setRecStatus(`הוקלט (${result.seconds.toFixed(1)} שניות). ההקלטה תישמר כשתשמרו את המילה.`);
+    playFormRecording();
+}
+
+function playFormRecording() {
+    if (formRecording) sayWord('he', { word: '', heRecording: formRecording });
+}
+
+function deleteFormRecording() {
+    formRecording = null;
+    stopWordAudio();
+    updateRecordingUI();
+    setRecStatus('ההקלטה תימחק כשתשמרו את המילה.');
 }
 
 // ===== HEBREW READ-ALOUD IN THE FORM AND ON THE CARDS =====
@@ -455,6 +562,7 @@ async function openEditWord(id) {
     document.getElementById('input-silent-letter').checked = word.hasSilentLetter === true;
     fillEnglishInputs(word);
     fillHeSpeechInput(word);
+    fillRecordingControls(word);
     clearImagePreview();
     clearImageSearch();
     document.getElementById('img-search-term').value = '';
@@ -466,6 +574,12 @@ async function openEditWord(id) {
 
 function closeWordForm() {
     document.getElementById('word-form-modal').classList.add('hidden');
+    _recFormRun++;
+    clearInterval(_recTicker);
+    cancelWordRecording();          // releases the microphone if a recording was left running
+    stopWordAudio();
+    _recBusy = false;
+    formRecording = null;
     pendingNewImage = null;
     pendingDeleteImage = false;
     editingWordId = null;
@@ -508,6 +622,7 @@ async function saveWordForm() {
     const categoryName = document.getElementById('input-category').value;
 
     if (!wordText) { showFormError('יש להזין את המילה'); return; }
+    if (isRecordingWord() || _recBusy) { showFormError('סיימו את ההקלטה לפני השמירה'); return; }
     if (!editingWordId && !pendingNewImage) { showFormError('יש לבחור תמונה'); return; }
 
     // Category icon
@@ -555,6 +670,10 @@ async function saveWordForm() {
     const heSpeechText = document.getElementById('input-he-speech').value.trim();
     if (heSpeechText) wordData.heSpeech = heSpeechText;
     else delete wordData.heSpeech;
+
+    // Own recording of the word (optional). It is played before any other voice.
+    if (formRecording) wordData.heRecording = formRecording;
+    else delete wordData.heRecording;
 
     // Track which fields the user changed on an existing default word
     if (isEditing && existingWord?.id?.startsWith('def_')) {
@@ -1023,8 +1142,8 @@ async function updateHeSpeechUI() {
     const status = document.getElementById('he-speech-status');
     if (status) {
         status.textContent = voice
-            ? `מילים שהוספתם בעצמכם מוקראות בקול של המכשיר: \u2068${voice.name}\u2069. בלשונית "מילים" לוחצים על מילה כדי לשמוע אותה.`
-            : 'במכשיר או בדפדפן הזה אין קול בעברית, ולכן מילים שהוספתם בעצמכם לא יוקראו כאן. המילים המובנות מוקראות כרגיל.';
+            ? `מילים שהוספתם בעצמכם מוקראות בקול של המכשיר: \u2068${voice.name}\u2069. אפשר גם להקליט כל מילה בקול שלכם, בעריכת המילה. בלשונית "מילים" לוחצים על מילה כדי לשמוע אותה.`
+            : 'במכשיר או בדפדפן הזה אין קול בעברית, ולכן מילים שהוספתם בעצמכם יוקראו כאן רק אם תקליטו אותן בקול שלכם (בעריכת המילה). המילים המובנות מוקראות כרגיל.';
     }
 }
 
@@ -1163,12 +1282,16 @@ async function handleMerge(e) {
         const existingText = new Map(existing.map(w => [w.word, w]));
 
         const newWords = [], conflictWords = [], defUpdates = [];
+        const defRecordings = new Map();      // built-in word id → a recording that comes with the file
 
         for (const entry of data.words) {
             if (entry.id?.startsWith('def_')) {
                 const local = existingMap.get(entry.id);
                 if (local && (entry.wordVersion ?? 1) > (local._defWordVersion ?? 0))
                     defUpdates.push({ entry, local });
+                // A recording made for a built-in word is taken when this device has none for that word
+                if (local && !local.heRecording && typeof entry.heRecording === 'string' && entry.heRecording.startsWith('data:audio/'))
+                    defRecordings.set(entry.id, entry.heRecording);
             } else {
                 const local = existingText.get(entry.word);
                 if (!local) newWords.push(entry);
@@ -1177,7 +1300,7 @@ async function handleMerge(e) {
         }
 
         // If nothing to do
-        if (newWords.length === 0 && defUpdates.length === 0 && conflictWords.length === 0) {
+        if (newWords.length === 0 && defUpdates.length === 0 && conflictWords.length === 0 && defRecordings.size === 0) {
             showAdminToast('אין מידע חדש לייבא');
             return;
         }
@@ -1195,6 +1318,10 @@ async function handleMerge(e) {
             const { imageDataURL, ...wordMeta } = entry;
             const cf      = local._customFields || [];
             const updated = { ...local, _defWordVersion: entry.wordVersion ?? 1 };
+            if (defRecordings.has(local.id)) {
+                updated.heRecording = defRecordings.get(local.id);
+                defRecordings.delete(local.id);
+            }
             if (!cf.includes('word'))           updated.word           = wordMeta.word;
             if (!cf.includes('category'))       updated.category       = wordMeta.category;
             if (!cf.includes('category'))       updated.categoryIcon   = wordMeta.categoryIcon;
@@ -1203,6 +1330,11 @@ async function handleMerge(e) {
             if (imageDataURL && !cf.includes('image'))
                 await saveImage({ id: local.id, dataURL: imageDataURL });
         }
+
+        // Recordings for built-in words that needed no other update
+        const recordingsOnly = defRecordings.size;
+        for (const [id, recording] of defRecordings)
+            await saveWord({ ...existingMap.get(id), heRecording: recording });
 
         // Add new user words
         for (const entry of newWords) {
@@ -1221,7 +1353,7 @@ async function handleMerge(e) {
         }
 
         await refreshAdminList();
-        const total = defUpdates.length + newWords.length + (overwriteConflicts ? conflictWords.length : 0);
+        const total = defUpdates.length + recordingsOnly + newWords.length + (overwriteConflicts ? conflictWords.length : 0);
         showAdminToast(`המיזוג הושלם — ${total} מילים עודכנו`);
     } catch (err) { alert('שגיאה במיזוג: ' + err.message); }
 }

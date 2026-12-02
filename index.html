@@ -658,6 +658,16 @@ body {
     display: flex; align-items: center; justify-content: center;
 }
 .speak-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E65100; }
+/* Own recording of a word (word form) */
+.rec-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+.rec-btn, .rec-side-btn { border-radius: 10px; padding: 10px 16px; font-size: 1rem; font-family: inherit; cursor: pointer; min-height: 44px; }
+.rec-btn { background: #FFF3E0; color: #E65100; border: 1px solid #FFCC80; font-weight: bold; }
+.rec-btn.recording { background: #E53935; color: white; border-color: #C62828; animation: rec-pulse 1s ease-in-out infinite; }
+.rec-btn:disabled { opacity: .55; cursor: default; }
+.rec-side-btn { background: #F5F5F5; color: #444; border: 1px solid #DDD; }
+.rec-status { font-size: .85rem; color: #5C6BC0; margin-top: 6px; min-height: 1.2em; }
+.rec-status.error { color: #C62828; }
+@keyframes rec-pulse { 50% { box-shadow: 0 0 0 6px rgba(229,57,53,.25); } }
 .speech-toggle-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .speech-toggle-name { font-size: .95rem; color: #444; font-weight: bold; }
 .speech-toggle-state { font-size: .9rem; color: #777; }
@@ -1316,6 +1326,19 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
             </p>
         </div>
 
+        <div class="form-group" id="rec-group">
+            <label>הקלטה בקול שלכם (לא חובה):</label>
+            <div class="rec-row">
+                <button type="button" id="rec-btn" class="rec-btn" onclick="toggleWordRecording()">🎙️ הקלט</button>
+                <button type="button" id="rec-play-btn" class="rec-side-btn" onclick="playFormRecording()" style="display:none">▶ השמע</button>
+                <button type="button" id="rec-delete-btn" class="rec-side-btn" onclick="deleteFormRecording()" style="display:none" title="מחק את ההקלטה">🗑️</button>
+            </div>
+            <p id="rec-status" class="rec-status"></p>
+            <p style="font-size:.8rem; color:#aaa; margin-top:4px;">
+                לוחצים על "הקלט", אומרים את המילה ולוחצים שוב לסיום. במשחק המילה תושמע בקול שלכם במקום הקול הממוחשב.
+            </p>
+        </div>
+
         <div class="form-group" id="he-speech-group" style="display:none">
             <label>טקסט להקראה (לא חובה):</label>
             <div class="he-speech-row">
@@ -1461,6 +1484,7 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
 <script src="code/images.js"></script>
 <script src="code/en-words.js"></script>
 <script src="code/he-speech.js"></script>
+<script src="code/word-recording.js"></script>
 <script src="code/word-audio.js"></script>
 <script src="code/game.js"></script>
 <script src="code/admin.js"></script>
