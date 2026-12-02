@@ -93,12 +93,15 @@ function renderAdminList() {
         if (countEl) countEl.textContent = '';
         return;
     }
-    // Search box: keep only words whose Hebrew or English text contains what was typed
+    // Search box: keep only words whose Hebrew or English text contains what was typed.
+    // Filters: silent letter (Hebrew) and the level of the English word.
     const query = adminSearchQuery();
-    const shown = query ? adminWords.filter(w => adminWordMatches(w, query)) : adminWords;
-    if (countEl) countEl.textContent = query ? `${shown.length} מתוך ${adminWords.length}` : `${adminWords.length} מילים`;
+    const filters = adminListFilters();
+    const filtered = !!(filters.silent || filters.en);
+    const shown = adminWords.filter(w => (!query || adminWordMatches(w, query)) && adminWordPassesFilters(w, filters));
+    if (countEl) countEl.textContent = query || filtered ? `${shown.length} מתוך ${adminWords.length}` : `${adminWords.length} מילים`;
     if (shown.length === 0) {
-        container.innerHTML = '<p class="admin-empty">אין מילים שמתאימות לחיפוש.</p>';
+        container.innerHTML = `<p class="admin-empty">אין מילים שמתאימות ${filtered ? (query ? 'לחיפוש ולסינון' : 'לסינון') : 'לחיפוש'}.</p>`;
         return;
     }
     shown.forEach(word => {
@@ -332,12 +335,35 @@ async function toggleWordActive(id, isActive) {
     }
 }
 
-// ===== OWN RECORDING OF THE WORD (in the form) =====
-// The teacher can record the word in her own voice; it is kept on the word (heRecording) when the form is saved.
-let formRecording = null;       // WAV data URL of the recording shown in the form, or null
-let _recBusy = false;           // waiting for the microphone or processing: the button is disabled
+// ===== THE TWO TABS OF THE WORD FORM =====
+// 'word': the word itself (text, English words, category, picture).  'rec': the recordings of its words.
+function showFormTab(tab) {
+    ['word', 'rec'].forEach(name => {
+        document.getElementById('form-tab-' + name).style.display = name === tab ? '' : 'none';
+        document.querySelector(`[data-form-tab="${name}"]`).classList.toggle('active', name === tab);
+    });
+    if (tab === 'rec') {
+        renderRecordingRows();
+        ensureHebrewPackChecked();
+    }
+}
+
+// ===== RECORDINGS TAB OF THE WORD FORM =====
+// One row per word of the picture: the Hebrew word, and every English word typed in the first tab.
+// A row is identified by its key: 'he', or 'en:<english text>'. When the form is saved the recordings are kept
+// on the word: word.heRecording (a WAV data URL) and word.enRecordings ({ english text: data URL }).
+// A recording belongs to the text it was made for: when that word is changed in the form, the recording is no longer
+// used and is dropped when the form is saved. Until then a warning under the changed field offers to put the word back,
+// or to keep the recording for the new text (see orphanedRecordings).
+//   heText: the Hebrew text the Hebrew recording was made for.
+//   enHome: english text → index (0..2) of the level input that word was in, so it can be put back.
+let formRecordings = { he: null, heText: '', en: {}, enHome: {} };
+let _recTarget = null;          // key of the row that is recording or being processed
+let _recBusy = false;           // waiting for the microphone or processing: the buttons are disabled
 let _recTicker = null;
+let _recLeft = 0;               // seconds left in the recording
 let _recFormRun = 0;            // changes whenever the form is opened or closed; a result from an earlier run is dropped
+let _recNote = null;            // { key, text, error }: the latest message, shown in its row
 
 const REC_MESSAGES = {
     unsupported: 'הדפדפן הזה לא תומך בהקלטה.',
@@ -346,61 +372,318 @@ const REC_MESSAGES = {
     failed:      'ההקלטה לא הצליחה. נסו שוב.'
 };
 
-function setRecStatus(text, isError) {
-    const el = document.getElementById('rec-status');
-    if (!el) return;
-    el.textContent = text || '';
-    el.classList.toggle('error', !!isError);
+// The words that can be recorded now, as typed in the first tab
+function recRowWords() {
+    const rows = [];
+    const he = document.getElementById('input-word').value.trim();
+    if (he) rows.push({ key: 'he', lang: 'he', text: he });
+    const seen = new Set();
+    readEnglishInputs().forEach((text, i) => {
+        if (!text || seen.has(text)) return;
+        seen.add(text);
+        rows.push({ key: 'en:' + text, lang: 'en', text, level: i + 1 });
+    });
+    return rows;
 }
 
-function updateRecordingUI() {
-    const btn = document.getElementById('rec-btn');
-    if (!btn) return;
-    const recording = isRecordingWord();
-    btn.classList.toggle('recording', recording);
-    btn.disabled = _recBusy || (!recording && !canRecordAudio());
-    if (!recording) btn.textContent = formRecording ? '🎙️ הקלט מחדש' : '🎙️ הקלט';
-    document.getElementById('rec-play-btn').style.display   = formRecording && !recording ? '' : 'none';
-    document.getElementById('rec-delete-btn').style.display = formRecording && !recording ? '' : 'none';
+function currentHebrewWord() {
+    return document.getElementById('input-word').value.trim();
 }
 
+// The Hebrew recording, as long as the word is still the one it was made for
+function formHeRecording() {
+    return formRecordings.he && formRecordings.heText === currentHebrewWord() ? formRecordings.he : null;
+}
+
+function getFormRecording(key) {
+    return key === 'he' ? formHeRecording() : (formRecordings.en[key.slice(3)] || null);
+}
+
+function setFormRecording(key, dataURL) {
+    if (key === 'he') {
+        formRecordings.he = dataURL || null;
+        formRecordings.heText = dataURL ? currentHebrewWord() : '';
+        return;
+    }
+    const text = key.slice(3);
+    if (dataURL) {
+        formRecordings.en[text] = dataURL;
+        const home = readEnglishInputs().indexOf(text);
+        if (home >= 0) formRecordings.enHome[text] = home;
+    } else {
+        delete formRecordings.en[text];
+        delete formRecordings.enHome[text];
+    }
+}
+
+// The English words the picture will have once the form is saved
+function formEnglishTexts() {
+    const inputs = readEnglishInputs(), values = inputs.filter(Boolean);
+    const same = other => JSON.stringify(inputs) === JSON.stringify(other);
+    // The built-in list (untouched, or put back): it includes words the form does not show (the other dialect)
+    const original = originalEnglishValues(editingWordId);
+    if (original && same(original)) return new Set([...values, ...getEnglishVariants({ id: editingWordId }).map(v => v.text)]);
+    if (!same(initialEnValues)) return new Set(values);
+    const word = editingWordId ? adminWords.find(w => w.id === editingWordId) : null;
+    return new Set([...values, ...getEnglishVariants(word).map(v => v.text)]);
+}
+
+// ===== THE ORIGINAL WORDS OF A BUILT-IN PICTURE =====
+// A built-in picture (id def_...) always has its original Hebrew word and English words in the game's own files,
+// and the built-in recordings are found by the text of the word. So the original can be put back at any time,
+// however many times the word was changed, and nothing has to be kept for that.
+function originalHebrewWord(id) {
+    if (!id || !String(id).startsWith('def_') || typeof DEFAULT_GAME_DATA === 'undefined') return '';
+    const entry = (DEFAULT_GAME_DATA.words || []).find(w => w.id === id);
+    return (entry && entry.word) || '';
+}
+
+// The three level inputs as the built-in list fills them, or null for a picture that is not built-in
+function originalEnglishValues(id) {
+    if (!id || !String(id).startsWith('def_') || !EN_DEFAULT_WORDS[id]) return null;
+    return englishInputValues(getEnglishVariants({ id }), formEnDialect);
+}
+
+function restoreOriginalHebrew() {
+    document.getElementById('input-word').value = originalHebrewWord(editingWordId);
+    onWordInputChange();
+}
+
+function restoreOriginalEnglish() {
+    const values = originalEnglishValues(editingWordId);
+    if (!values) return;
+    [1, 2, 3].forEach(l => { document.getElementById('input-en-' + l).value = values[l - 1]; });
+    onEnInputChange();
+}
+
+// A line under the Hebrew word / the English words when they differ from the original ones
+function renderOriginalWordHints() {
+    const boxes = { he: document.getElementById('orig-he'), en: document.getElementById('orig-en') };
+    if (!boxes.he || !boxes.en) return;
+    boxes.he.innerHTML = '';
+    boxes.en.innerHTML = '';
+    const line = (box, label, words, handler) => {
+        const el = document.createElement('div');
+        el.className = 'orig-line';
+        const text = document.createElement('span');
+        text.append(label + ' ');
+        words.forEach((w, i) => {
+            if (i) text.append(', ');
+            const word = document.createElement('bdi');
+            word.textContent = w.text;
+            text.append(word);
+            if (w.note) text.append(` (${w.note})`);
+        });
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '↩ החזר';
+        button.onclick = handler;
+        el.append(text, button);
+        box.appendChild(el);
+    };
+    const he = originalHebrewWord(editingWordId);
+    // Not when the warning above it already offers to put the same word back
+    const warned = formRecordings.he && formRecordings.heText === he;
+    if (he && he !== currentHebrewWord() && !warned) line(boxes.he, 'המילה המקורית:', [{ text: he }], restoreOriginalHebrew);
+    const en = originalEnglishValues(editingWordId);
+    if (en && en.some(Boolean) && JSON.stringify(en) !== JSON.stringify(readEnglishInputs())) {
+        const words = en.map((text, i) => ({ text, note: `רמה ${i + 1}` })).filter(w => w.text);
+        line(boxes.en, words.length > 1 ? 'המילים המקוריות:' : 'המילה המקורית:', words, restoreOriginalEnglish);
+    }
+}
+
+// Recordings whose word was changed or removed in the form: they will be dropped on save.
+// Returns [{ lang, oldText, newText, home }]  (newText: what is written there now, '' when the word was removed)
+function orphanedRecordings() {
+    const list = [];
+    const he = currentHebrewWord();
+    if (formRecordings.he && formRecordings.heText && formRecordings.heText !== he)
+        list.push({ lang: 'he', oldText: formRecordings.heText, newText: he });
+    const texts = formEnglishTexts(), values = readEnglishInputs();
+    Object.keys(formRecordings.en).forEach(text => {
+        if (texts.has(text)) return;
+        const home = formRecordings.enHome[text];
+        list.push({ lang: 'en', oldText: text, home, newText: home != null ? values[home] : '' });
+    });
+    return list;
+}
+
+// "Put the word back": the field returns to the word the recording was made for
+function restoreRecordedWord(lang, oldText) {
+    if (lang === 'he') {
+        document.getElementById('input-word').value = oldText;
+        onWordInputChange();
+        return;
+    }
+    const home = formRecordings.enHome[oldText];
+    if (home == null) return;
+    document.getElementById('input-en-' + (home + 1)).value = oldText;
+    onEnInputChange();
+}
+
+// "Keep the recording": it now belongs to the new text (a spelling fix, not another word)
+function keepRecordingForNewWord(lang, oldText) {
+    if (lang === 'he') {
+        formRecordings.heText = currentHebrewWord();
+    } else {
+        const home = formRecordings.enHome[oldText];
+        const newText = home != null ? readEnglishInputs()[home] : '';
+        if (!newText || formRecordings.en[newText]) return;
+        formRecordings.en[newText] = formRecordings.en[oldText];
+        formRecordings.enHome[newText] = home;
+        delete formRecordings.en[oldText];
+        delete formRecordings.enHome[oldText];
+    }
+    renderRecordingRows();
+}
+
+// The warnings under the Hebrew word and under the English words (first tab)
+function renderRecordingWarnings() {
+    const boxes = { he: document.getElementById('rec-warn-he'), en: document.getElementById('rec-warn-en') };
+    if (!boxes.he || !boxes.en) return;
+    boxes.he.innerHTML = '';
+    boxes.en.innerHTML = '';
+    orphanedRecordings().forEach(o => {
+        const warn = document.createElement('div');
+        warn.className = 'rec-warn';
+        const text = document.createElement('div');
+        text.textContent = o.newText
+            ? `⚠️ למילה "${o.oldText}" יש הקלטה שלכם. המילה שונתה, ולכן ההקלטה תימחק בשמירה.`
+            : `⚠️ למילה "${o.oldText}" יש הקלטה שלכם. המילה הוסרה, ולכן ההקלטה תימחק בשמירה.`;
+        warn.appendChild(text);
+        const button = (label, handler) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.onclick = handler;
+            warn.appendChild(b);
+        };
+        if (o.lang === 'he' || o.home != null) button(`↩ החזר את "${o.oldText}"`, () => restoreRecordedWord(o.lang, o.oldText));
+        if (o.newText && (o.lang === 'he' || !formRecordings.en[o.newText]))
+            button(`השאר את ההקלטה ל"${o.newText}"`, () => keepRecordingForNewWord(o.lang, o.oldText));
+        boxes[o.lang].appendChild(warn);
+    });
+}
+
+function setRecNote(key, text, isError) {
+    _recNote = text ? { key, text, error: !!isError } : null;
+    renderRecordingRows();
+}
+
+function _recRowKey(button) {
+    return button.closest('.rec-word-row').dataset.recKey;
+}
+
+function renderRecordingRows() {
+    const box = document.getElementById('rec-rows');
+    if (!box) return;
+    const rows = recRowWords();
+    const recording = isRecordingWord(), canRecord = canRecordAudio();
+    box.innerHTML = '';
+    let lastLang = null, ownCount = 0;
+    const iconButton = (label, title, handler, extraClass, disabled) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rec-icon-btn' + (extraClass ? ' ' + extraClass : '');
+        b.textContent = label;
+        b.title = title;
+        b.setAttribute('aria-label', title);
+        b.disabled = !!disabled;
+        b.onclick = () => handler(b);
+        return b;
+    };
+    rows.forEach(row => {
+        if (row.lang !== lastLang) {
+            const title = document.createElement('div');
+            title.className = 'rec-section-title';
+            title.textContent = row.lang === 'he' ? 'עברית' : 'אנגלית';
+            box.appendChild(title);
+            lastLang = row.lang;
+        }
+        const own = !!getFormRecording(row.key);
+        if (own) ownCount++;
+        const active = _recTarget === row.key;
+        const note = _recNote && _recNote.key === row.key ? _recNote : null;
+
+        const el = document.createElement('div');
+        el.className = 'rec-word-row';
+        el.dataset.recKey = row.key;
+        const info = document.createElement('div');
+        info.className = 'rec-word-info';
+        const word = document.createElement('div');
+        word.className = 'rec-word' + (row.lang === 'en' ? ' en' : '');
+        word.textContent = row.text;
+        const status = document.createElement('div');
+        status.className = 'rec-word-status' + (note && note.error ? ' error' : own ? ' own' : '');
+        status.textContent = (row.lang === 'en' ? `רמה ${row.level} · ` : '')
+                           + (note ? note.text : own ? 'ההקלטה שלכם' : 'קול ממוחשב');
+        info.append(word, status);
+        el.appendChild(info);
+
+        el.appendChild(iconButton('▶', 'השמע', playRecRow, '', recording || _recBusy));
+        const micOn = active && recording;
+        el.appendChild(iconButton(micOn ? `⏹ ${_recLeft}` : '🎙️', micOn ? 'סיים את ההקלטה' : own ? 'הקלט מחדש' : 'הקלט',
+            toggleRecRow, 'rec-mic' + (micOn ? ' recording' : ''), !canRecord || _recBusy || (recording && !active)));
+        if (own && !active) el.appendChild(iconButton('🗑️', 'מחק את ההקלטה', deleteRecRow, '', recording || _recBusy));
+        box.appendChild(el);
+    });
+    if (rows.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'rec-empty';
+        empty.textContent = 'כתבו קודם את המילה בלשונית "המילה". אחר כך תופיע כאן שורה לכל מילה, בעברית ובאנגלית.';
+        box.appendChild(empty);
+    }
+    document.getElementById('rec-unsupported').style.display = canRecord || rows.length === 0 ? 'none' : '';
+    document.getElementById('form-tab-rec-count').textContent = ownCount ? ` · ${ownCount}` : '';
+    renderRecordingWarnings();
+    renderOriginalWordHints();
+    updateHeSpeechVisibility();
+}
+
+// Called when the form opens (word: the word being edited, or null for a new word)
 function fillRecordingControls(word) {
     _recFormRun++;
     clearInterval(_recTicker);
     cancelWordRecording();
     _recBusy = false;
-    formRecording = word?.heRecording || null;
-    updateRecordingUI();
-    setRecStatus(canRecordAudio() ? (formRecording ? 'למילה הזו יש הקלטה שלכם.' : '') : REC_MESSAGES.unsupported);
+    _recTarget = null;
+    _recNote = null;
+    formRecordings = {
+        he: (word && word.heRecording) || null,
+        heText: (word && word.heRecording && word.word) || '',
+        en: { ...((word && word.enRecordings) || {}) },
+        enHome: {}
+    };
+    showFormTab('word');
+    renderRecordingRows();
 }
 
-async function toggleWordRecording() {
+async function toggleRecRow(button) {
+    const key = _recRowKey(button);
     if (_recBusy) return;
-    if (isRecordingWord()) return finishWordRecording();
+    if (isRecordingWord()) { if (_recTarget === key) finishWordRecording(); return; }
     const run = _recFormRun;
     _recBusy = true;
-    updateRecordingUI();
-    setRecStatus('מחכה למיקרופון...');
+    _recTarget = key;
+    setRecNote(key, 'מחכה למיקרופון...');
     try {
         await startWordRecording(finishWordRecording);
     } catch (e) {
         if (run !== _recFormRun) return;
         _recBusy = false;
-        updateRecordingUI();
-        setRecStatus(REC_MESSAGES[e.message] || REC_MESSAGES.failed, true);
+        _recTarget = null;
+        setRecNote(key, REC_MESSAGES[e.message] || REC_MESSAGES.failed, true);
         return;
     }
     if (run !== _recFormRun) { cancelWordRecording(); return; }     // the form was closed while waiting for permission
     _recBusy = false;
-    updateRecordingUI();
-    setRecStatus('מקליט... אמרו את המילה ולחצו שוב לסיום.');
-    const btn = document.getElementById('rec-btn');
-    let left = Math.round(REC_MAX_MS / 1000);
-    btn.textContent = `⏹ סיום (${left})`;
+    _recLeft = Math.round(REC_MAX_MS / 1000);
+    setRecNote(key, 'מקליט... אמרו את המילה ולחצו ⏹ לסיום.');
     clearInterval(_recTicker);
     _recTicker = setInterval(() => {
-        left -= 1;
-        if (left > 0 && isRecordingWord()) btn.textContent = `⏹ סיום (${left})`;
+        _recLeft -= 1;
+        const mic = document.querySelector('#rec-rows .rec-mic.recording');
+        if (_recLeft > 0 && isRecordingWord()) { if (mic) mic.textContent = `⏹ ${_recLeft}`; }
         else clearInterval(_recTicker);
     }, 1000);
 }
@@ -408,45 +691,79 @@ async function toggleWordRecording() {
 async function finishWordRecording() {
     if (!isRecordingWord() || _recBusy) return;
     clearInterval(_recTicker);
-    const run = _recFormRun;
+    const run = _recFormRun, key = _recTarget;
     _recBusy = true;
     const pending = stopWordRecording();      // the recording ends now; processing takes a moment
-    updateRecordingUI();
-    setRecStatus('מעבד...');
+    setRecNote(key, 'מעבד...');
     const result = await pending;
     if (run !== _recFormRun) return;          // the form was closed or reopened meanwhile
     _recBusy = false;
+    _recTarget = null;
     if (!result) {
-        updateRecordingUI();
-        setRecStatus('לא נשמע קול. נסו שוב, קרוב יותר למיקרופון.', true);
+        setRecNote(key, 'לא נשמע קול. נסו שוב, קרוב יותר למיקרופון.', true);
         return;
     }
-    formRecording = result.dataURL;
-    updateRecordingUI();
-    setRecStatus(`הוקלט (${result.seconds.toFixed(1)} שניות). ההקלטה תישמר כשתשמרו את המילה.`);
-    playFormRecording();
+    setFormRecording(key, result.dataURL);
+    setRecNote(key, `הוקלט (${result.seconds.toFixed(1)} שניות). יישמר כשתשמרו את המילה.`);
+    playRecKey(key);
 }
 
-function playFormRecording() {
-    if (formRecording) sayWord('he', { word: '', heRecording: formRecording });
+// Plays the row the way the game would: your recording, else the built-in recording or the device voice
+async function playRecKey(key) {
+    const row = recRowWords().find(r => r.key === key);
+    if (!row) return;
+    if (row.lang === 'he') {
+        const heSpeech = document.getElementById('input-he-speech').value.trim();
+        return sayAdminWord('he', { word: row.text, heSpeech, heRecording: formHeRecording() });
+    }
+    const dialect = (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us';
+    return sayAdminWord('en', { word: row.text, enRecordings: formRecordings.en }, dialect);
 }
 
-function deleteFormRecording() {
-    formRecording = null;
+function playRecRow(button) {
+    playRecKey(_recRowKey(button));
+}
+
+function deleteRecRow(button) {
+    const key = _recRowKey(button);
+    setFormRecording(key, null);
     stopWordAudio();
-    updateRecordingUI();
-    setRecStatus('ההקלטה תימחק כשתשמרו את המילה.');
+    setRecNote(key, 'ההקלטה תימחק כשתשמרו את המילה.');
 }
 
 // ===== HEBREW READ-ALOUD IN THE FORM AND ON THE CARDS =====
-// The optional "text to read aloud" replaces the built-in vocalised form for this word.
-// The whole field is hidden on a device without a Hebrew voice (nothing to listen to there).
+// The optional "text to read aloud" corrects the device voice for this word. It is a fallback for those who do not
+// record: it is offered (folded) only for a word that has no built-in recording and no recording of yours,
+// on a device that has a Hebrew voice. A word that already has such a text always shows it.
+let _hePackChecked = false;     // the built-in Hebrew recordings were loaded (or could not be): now we know which words have one
+
+function ensureHebrewPackChecked() {
+    if (_hePackChecked) return;
+    adminSpeechVoice()
+        .then(gender => loadAudioPack('he', gender))
+        .then(() => { _hePackChecked = true; updateHeSpeechVisibility(); });
+}
+
+function hasBuiltInHebrewRecording(text) {
+    return !!text && !!(_recordedClip('he', 'f', text) || _recordedClip('he', 'm', text));
+}
+
+function updateHeSpeechVisibility() {
+    const group = document.getElementById('he-speech-group');
+    const input = document.getElementById('input-he-speech');
+    if (!group || !input) return;
+    const word = document.getElementById('input-word').value.trim();
+    const needed = _hePackChecked && !!word && !!getHebrewVoice() && !formHeRecording() && !hasBuiltInHebrewRecording(word);
+    group.style.display = input.value.trim() || needed ? '' : 'none';
+}
+
 function fillHeSpeechInput(word) {
     const group = document.getElementById('he-speech-group');
-    if (group) group.style.display = getHebrewVoice() ? '' : 'none';
     const input = document.getElementById('input-he-speech');
-    if (input) input.value = word?.heSpeech || '';
+    if (input) input.value = (word && word.heSpeech) || '';
+    if (group) group.open = !!(word && word.heSpeech);
     updateHeSpeechPlaceholder();
+    updateHeSpeechVisibility();
 }
 
 function updateHeSpeechPlaceholder() {
@@ -488,13 +805,16 @@ function speakAdminWord(id) {
 function adminEnglishChips(word) {
     const seen = new Set();
     const variants = getEnglishVariants(word).filter(v => !seen.has(v.text) && seen.add(v.text));
+    const own = word.enRecordings || {};
     return variants.map(v =>
-        `<button class="admin-en-chip admin-speak" onclick="speakAdminEnglish('${v.text}', '${v.dialect || ''}')" title="Listen">${v.text}<span class="admin-speak-icon">🔊</span></button>`
+        `<button class="admin-en-chip admin-speak" onclick="speakAdminEnglish('${v.text}', '${v.dialect || ''}', '${word.id}')" title="${own[v.text] ? 'שמע את ההקלטה שלכם' : 'Listen'}">${v.text}<span class="admin-speak-icon">${own[v.text] ? '🎙️' : '🔊'}</span></button>`
     ).join('');
 }
 
-async function speakAdminEnglish(text, dialect) {
-    sayAdminWord('en', { word: text }, dialect || ((await getSetting('enDialect')) === 'uk' ? 'uk' : 'us'));
+async function speakAdminEnglish(text, dialect, wordId) {
+    const word = wordId ? adminWords.find(w => w.id === wordId) : null;
+    sayAdminWord('en', { word: text, enRecordings: word && word.enRecordings },
+        dialect || ((await getSetting('enDialect')) === 'uk' ? 'uk' : 'us'));
 }
 
 // ===== SEARCH BOX ABOVE THE WORD LIST =====
@@ -506,6 +826,27 @@ function adminSearchQuery() {
 function adminWordMatches(word, query) {
     if (stripNiqqud(word.word).toLowerCase().includes(query)) return true;
     return getEnglishVariants(word).some(v => v.text.includes(query));
+}
+
+// ===== FILTERS ABOVE THE WORD LIST =====
+// silent: '' | 'yes' | 'no'   en: '' | '1' | '2' | '3' (has a word at exactly this level) | 'none' (no English word)
+function adminListFilters() {
+    const read = id => {
+        const select = document.getElementById(id);
+        if (!select) return '';
+        select.classList.toggle('active', !!select.value);      // a filter that is on stands out
+        return select.value;
+    };
+    return { silent: read('admin-filter-silent'), en: read('admin-filter-en') };
+}
+
+function adminWordPassesFilters(word, filters) {
+    if (filters.silent && (word.hasSilentLetter === true) !== (filters.silent === 'yes')) return false;
+    if (filters.en) {
+        const levels = getEnglishVariants(word).map(v => v.level);
+        if (filters.en === 'none' ? levels.length > 0 : !levels.includes(Number(filters.en))) return false;
+    }
+    return true;
 }
 
 function clearAdminSearch() {
@@ -525,14 +866,27 @@ function readEnglishInputs() {
     return [1, 2, 3].map(l => _cleanEnglish(document.getElementById('input-en-' + l).value));
 }
 
-async function fillEnglishInputs(word) {
-    const dialect = (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us';
+let formEnDialect = 'us';       // the dialect whose words the form shows
+
+// A list of English variants → the three level inputs (the first word of each level, in this dialect)
+function englishInputValues(variants, dialect) {
     const values = ['', '', ''];
-    getEnglishVariants(word)
+    variants
         .filter(v => !v.dialect || v.dialect === dialect)
         .forEach(v => { if (v.level >= 1 && v.level <= 3 && !values[v.level - 1]) values[v.level - 1] = v.text; });
+    return values;
+}
+
+async function fillEnglishInputs(word) {
+    formEnDialect = (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us';
+    const values = englishInputValues(getEnglishVariants(word), formEnDialect);
     [1, 2, 3].forEach(l => { document.getElementById('input-en-' + l).value = values[l - 1]; });
     initialEnValues = values;
+    // Where each recorded English word sits in the form, so it can be put back if it is changed
+    Object.keys(formRecordings.en).forEach(text => {
+        const home = values.indexOf(text);
+        if (home >= 0) formRecordings.enHome[text] = home;
+    });
     onEnInputChange();
 }
 
@@ -549,6 +903,7 @@ function onEnInputChange() {
         ? '💡 ' + notes.join(' · ') + ' (המלצה בלבד)'
         : 'כתבו את המילה בעמודת הרמה שלה. אפשר למלא יותר מעמודה אחת אם לתמונה יש מילה קלה ומילה מתקדמת.';
     hint.style.color = notes.length ? '#E65100' : '#aaa';
+    renderRecordingRows();      // the recordings tab has one row per English word
 }
 
 async function openEditWord(id) {
@@ -579,7 +934,9 @@ function closeWordForm() {
     cancelWordRecording();          // releases the microphone if a recording was left running
     stopWordAudio();
     _recBusy = false;
-    formRecording = null;
+    _recTarget = null;
+    _recNote = null;
+    formRecordings = { he: null, heText: '', en: {}, enHome: {} };
     pendingNewImage = null;
     pendingDeleteImage = false;
     editingWordId = null;
@@ -621,9 +978,20 @@ async function saveWordForm() {
     const wordText = document.getElementById('input-word').value.trim();
     const categoryName = document.getElementById('input-category').value;
 
-    if (!wordText) { showFormError('יש להזין את המילה'); return; }
-    if (isRecordingWord() || _recBusy) { showFormError('סיימו את ההקלטה לפני השמירה'); return; }
-    if (!editingWordId && !pendingNewImage) { showFormError('יש לבחור תמונה'); return; }
+    // An error is shown in the tab where it can be fixed
+    if (!wordText) { showFormTab('word'); showFormError('יש להזין את המילה'); return; }
+    if (isRecordingWord() || _recBusy) { showFormTab('rec'); showFormError('סיימו את ההקלטה לפני השמירה'); return; }
+    if (!editingWordId && !pendingNewImage) { showFormTab('word'); showFormError('יש לבחור תמונה'); return; }
+
+    // Last chance before a recording is lost because its word was changed or removed
+    const lost = orphanedRecordings();
+    if (lost.length) {
+        const names = lost.map(o => `"${o.oldText}"`).join(', ');
+        const message = lost.length === 1
+            ? `ההקלטה שלכם למילה ${names} תימחק, כי המילה שונתה.\nלשמור בכל זאת?`
+            : `ההקלטות שלכם למילים ${names} יימחקו, כי המילים שונו.\nלשמור בכל זאת?`;
+        if (!confirm(message)) { showFormTab('word'); return; }
+    }
 
     // Category icon
     const cats = await getCategories();
@@ -660,7 +1028,10 @@ async function saveWordForm() {
 
     // English: store only if the user actually changed the fields
     const enValues = readEnglishInputs();
-    if (JSON.stringify(enValues) !== JSON.stringify(initialEnValues)) {
+    const originalEn = originalEnglishValues(id);
+    if (originalEn && JSON.stringify(enValues) === JSON.stringify(originalEn)) {
+        delete wordData.enWords;        // the original words were put back: the built-in list is used again
+    } else if (JSON.stringify(enValues) !== JSON.stringify(initialEnValues)) {
         wordData.enWords = enValues
             .map((text, i) => ({ text, level: i + 1 }))
             .filter(v => v.text);
@@ -671,13 +1042,21 @@ async function saveWordForm() {
     if (heSpeechText) wordData.heSpeech = heSpeechText;
     else delete wordData.heSpeech;
 
-    // Own recording of the word (optional). It is played before any other voice.
-    if (formRecording) wordData.heRecording = formRecording;
+    // Own recordings (optional). They are played before any other voice.
+    const heRecording = formHeRecording();
+    if (heRecording) wordData.heRecording = heRecording;
     else delete wordData.heRecording;
+    // English: only for words this picture still has, so a recording never stays behind for a word that was replaced
+    const enTexts = new Set(getEnglishVariants(wordData).map(v => v.text));
+    const enRecordings = {};
+    Object.entries(formRecordings.en).forEach(([text, dataURL]) => { if (dataURL && enTexts.has(text)) enRecordings[text] = dataURL; });
+    if (Object.keys(enRecordings).length) wordData.enRecordings = enRecordings;
+    else delete wordData.enRecordings;
 
     // Track which fields the user changed on an existing default word
     if (isEditing && existingWord?.id?.startsWith('def_')) {
         if (wordText     !== existingWord.word)            customFields.add('word');
+        if (wordText     === originalHebrewWord(id))       customFields.delete('word');      // the original word was put back
         if (categoryName !== existingWord.category)        customFields.add('category');
         if (wordData.hasSilentLetter !== existingWord.hasSilentLetter) customFields.add('hasSilentLetter');
     }
@@ -731,6 +1110,7 @@ function onWordInputChange() {
     clearTimeout(imageSearchTimeout);
     const val = document.getElementById('input-word').value.trim();
     updateHeSpeechPlaceholder();
+    renderRecordingRows();
     if (!val) return;
     // Prefill search term if empty
     const st = document.getElementById('img-search-term');
@@ -1282,7 +1662,8 @@ async function handleMerge(e) {
         const existingText = new Map(existing.map(w => [w.word, w]));
 
         const newWords = [], conflictWords = [], defUpdates = [];
-        const defRecordings = new Map();      // built-in word id → a recording that comes with the file
+        const defRecordings = new Map();      // built-in word id → { heRecording?, enRecordings? } that come with the file
+        const isRecording = v => typeof v === 'string' && v.startsWith('data:audio/');
 
         for (const entry of data.words) {
             if (entry.id?.startsWith('def_')) {
@@ -1290,8 +1671,16 @@ async function handleMerge(e) {
                 if (local && (entry.wordVersion ?? 1) > (local._defWordVersion ?? 0))
                     defUpdates.push({ entry, local });
                 // A recording made for a built-in word is taken when this device has none for that word
-                if (local && !local.heRecording && typeof entry.heRecording === 'string' && entry.heRecording.startsWith('data:audio/'))
-                    defRecordings.set(entry.id, entry.heRecording);
+                if (local) {
+                    const patch = {};
+                    if (!local.heRecording && isRecording(entry.heRecording)) patch.heRecording = entry.heRecording;
+                    const localEn = local.enRecordings || {};
+                    const localTexts = new Set(getEnglishVariants(local).map(v => v.text));
+                    const addedEn = Object.entries(entry.enRecordings || {})
+                        .filter(([text, rec]) => localTexts.has(text) && !localEn[text] && isRecording(rec));
+                    if (addedEn.length) patch.enRecordings = { ...localEn, ...Object.fromEntries(addedEn) };
+                    if (Object.keys(patch).length) defRecordings.set(entry.id, patch);
+                }
             } else {
                 const local = existingText.get(entry.word);
                 if (!local) newWords.push(entry);
@@ -1317,11 +1706,8 @@ async function handleMerge(e) {
         for (const { entry, local } of defUpdates) {
             const { imageDataURL, ...wordMeta } = entry;
             const cf      = local._customFields || [];
-            const updated = { ...local, _defWordVersion: entry.wordVersion ?? 1 };
-            if (defRecordings.has(local.id)) {
-                updated.heRecording = defRecordings.get(local.id);
-                defRecordings.delete(local.id);
-            }
+            const updated = { ...local, ...(defRecordings.get(local.id) || {}), _defWordVersion: entry.wordVersion ?? 1 };
+            defRecordings.delete(local.id);
             if (!cf.includes('word'))           updated.word           = wordMeta.word;
             if (!cf.includes('category'))       updated.category       = wordMeta.category;
             if (!cf.includes('category'))       updated.categoryIcon   = wordMeta.categoryIcon;
@@ -1333,8 +1719,8 @@ async function handleMerge(e) {
 
         // Recordings for built-in words that needed no other update
         const recordingsOnly = defRecordings.size;
-        for (const [id, recording] of defRecordings)
-            await saveWord({ ...existingMap.get(id), heRecording: recording });
+        for (const [id, patch] of defRecordings)
+            await saveWord({ ...existingMap.get(id), ...patch });
 
         // Add new user words
         for (const entry of newWords) {

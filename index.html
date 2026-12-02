@@ -658,15 +658,38 @@ body {
     display: flex; align-items: center; justify-content: center;
 }
 .speak-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E65100; }
-/* Own recording of a word (word form) */
-.rec-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
-.rec-btn, .rec-side-btn { border-radius: 10px; padding: 10px 16px; font-size: 1rem; font-family: inherit; cursor: pointer; min-height: 44px; }
-.rec-btn { background: #FFF3E0; color: #E65100; border: 1px solid #FFCC80; font-weight: bold; }
-.rec-btn.recording { background: #E53935; color: white; border-color: #C62828; animation: rec-pulse 1s ease-in-out infinite; }
-.rec-btn:disabled { opacity: .55; cursor: default; }
-.rec-side-btn { background: #F5F5F5; color: #444; border: 1px solid #DDD; }
-.rec-status { font-size: .85rem; color: #5C6BC0; margin-top: 6px; min-height: 1.2em; }
-.rec-status.error { color: #C62828; }
+/* Word form: a faint line where a new area starts (Hebrew / English / category and picture) */
+.form-section-start { border-top: 1px solid #ECECEC; padding-top: 16px; }
+/* Word form: two tabs (the word / its recordings) */
+.form-tabs { display: flex; gap: 4px; border-bottom: 2px solid #E0E0E0; margin-bottom: 16px; }
+.form-tab { flex: 1; padding: 10px 8px; border: none; background: none; font-family: inherit; font-size: 1rem; font-weight: bold; color: #888; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.form-tab.active { color: #1565C0; border-bottom-color: #1565C0; }
+/* Recordings tab: one row per word */
+.rec-intro { font-size: .85rem; color: #777; line-height: 1.5; margin-bottom: 6px; }
+.rec-section-title { font-size: .85rem; font-weight: bold; color: #777; margin-top: 14px; }
+.rec-word-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEE; }
+.rec-word-info { flex: 1; min-width: 0; }
+.rec-word { font-size: 1.2rem; font-weight: bold; color: #333; overflow-wrap: anywhere; }
+.rec-word.en { direction: ltr; text-align: right; color: #5C6BC0; }
+.rec-word-status { font-size: .8rem; color: #999; margin-top: 2px; }
+.rec-word-status.own { color: #2E7D32; }
+.rec-word-status.error { color: #C62828; }
+.rec-icon-btn { flex: none; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 10px; border: 1px solid #DDD; background: #F5F5F5; color: #444; font-size: 1.05rem; font-family: inherit; cursor: pointer; }
+.rec-icon-btn.rec-mic { background: #FFF3E0; color: #E65100; border-color: #FFCC80; font-weight: bold; }
+.rec-icon-btn.rec-mic.recording { background: #E53935; color: white; border-color: #C62828; animation: rec-pulse 1s ease-in-out infinite; }
+.rec-icon-btn:disabled { opacity: .45; cursor: default; }
+.rec-empty { font-size: .95rem; color: #888; text-align: center; padding: 24px 8px; line-height: 1.6; }
+.rec-unsupported { font-size: .85rem; color: #C62828; margin-top: 10px; }
+/* "The original word: ... [put back]" under a built-in word that was changed */
+.orig-line { margin-top: 6px; font-size: .85rem; color: #777; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.orig-line button { padding: 5px 10px; min-height: 32px; border-radius: 8px; border: 1px solid #BBDEFB; background: #E3F2FD; color: #1565C0; font-family: inherit; font-size: .85rem; font-weight: bold; cursor: pointer; }
+/* Warning under a word that was changed although it has a recording */
+.rec-warn { margin-top: 8px; padding: 9px 11px; background: #FFF8E1; border: 1px solid #FFD54F; border-radius: 10px; font-size: .85rem; color: #6D4C00; line-height: 1.5; }
+.rec-warn button { margin-top: 7px; margin-inline-end: 6px; padding: 7px 11px; min-height: 36px; border-radius: 8px; border: 1px solid #FFB300; background: white; color: #6D4C00; font-family: inherit; font-size: .85rem; font-weight: bold; cursor: pointer; }
+.he-speech-details { margin-top: 16px; font-size: .9rem; color: #555; }
+.he-speech-details summary { cursor: pointer; color: #1976D2; user-select: none; }
+.he-speech-details .he-speech-row { margin-top: 8px; }
+.he-speech-details p { font-size: .8rem; color: #999; margin-top: 4px; line-height: 1.5; }
 @keyframes rec-pulse { 50% { box-shadow: 0 0 0 6px rgba(229,57,53,.25); } }
 .speech-toggle-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .speech-toggle-name { font-size: .95rem; color: #444; font-weight: bold; }
@@ -690,6 +713,22 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
 .admin-search-box button { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: none; border-radius: 50%; background: none; color: #999; font-size: 1rem; cursor: pointer; }
 .admin-search-box input:placeholder-shown + button { display: none; }
 #admin-word-count { font-size: .9rem; color: #777; }
+.admin-filter { flex: 1 1 130px; min-width: 0; max-width: 200px; padding: 9px 8px; font-size: .9rem; font-family: inherit; color: #444; border: 2px solid #E0E0E0; border-radius: 12px; background: white; cursor: pointer; }
+.admin-filter:focus { outline: none; border-color: #1976D2; }
+.admin-filter.active { border-color: #1976D2; background: #E3F2FD; color: #0D47A1; }
+@media (max-width: 640px) {      /* phone: the search box on its own line, the two filters side by side below it */
+    .admin-search-box { flex-basis: 100%; max-width: none; }
+    .admin-filter { max-width: none; }
+    #admin-word-count { flex-basis: 100%; }
+}
+/* Explanation of the English levels in the word form */
+.en-levels-help { margin-top: 8px; font-size: .85rem; color: #555; }
+.en-levels-help summary { cursor: pointer; color: #1976D2; user-select: none; }
+.en-levels-help[open] { background: #F5F9FF; border: 1px solid #D6E6FA; border-radius: 10px; padding: 8px 12px; }
+.en-levels-help p { margin: 8px 0 0; line-height: 1.5; }
+.en-levels-help ul { margin: 6px 0 0; padding-inline-start: 18px; line-height: 1.5; }
+.en-levels-help li { margin-bottom: 5px; }
+.en-levels-help .en { direction: ltr; unicode-bidi: isolate; color: #5C6BC0; white-space: nowrap; }
 .he-speech-row { display: flex; gap: 8px; align-items: stretch; }
 .he-speech-row input { flex: 1; min-width: 0; }
 .he-speech-row button { background:#FFF3E0; color:#E65100; border:1px solid #FFCC80; border-radius:10px; padding:0 14px; font-size:1.1rem; cursor:pointer; }
@@ -966,6 +1005,18 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
                        oninput="renderAdminList()" onkeydown="if (event.key === 'Escape') clearAdminSearch()"/>
                 <button type="button" onclick="clearAdminSearch()" title="נקה חיפוש">✕</button>
             </div>
+            <select id="admin-filter-silent" class="admin-filter" onchange="renderAdminList()" title="סינון לפי אות שקטה">
+                <option value="">אות שקטה: הכול</option>
+                <option value="yes">עם אות שקטה</option>
+                <option value="no">בלי אות שקטה</option>
+            </select>
+            <select id="admin-filter-en" class="admin-filter" onchange="renderAdminList()" title="סינון לפי רמת המילה באנגלית">
+                <option value="">אנגלית: הכול</option>
+                <option value="1">יש מילה ברמה 1</option>
+                <option value="2">יש מילה ברמה 2</option>
+                <option value="3">יש מילה ברמה 3</option>
+                <option value="none">בלי מילה באנגלית</option>
+            </select>
             <span id="admin-word-count"></span>
         </div>
         <div id="admin-word-list"></div>
@@ -1310,10 +1361,19 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
         <h3 id="form-title">הוסף מילה חדשה</h3>
         <div id="form-error"></div>
 
+        <div class="form-tabs">
+            <button type="button" class="form-tab active" data-form-tab="word" onclick="showFormTab('word')">📝 המילה</button>
+            <button type="button" class="form-tab" data-form-tab="rec" onclick="showFormTab('rec')">🎙️ הקלטות<span id="form-tab-rec-count"></span></button>
+        </div>
+
+        <!-- Tab 1: the word itself -->
+        <div id="form-tab-word">
         <div class="form-group">
-            <label>המילה (עברית):</label>
+            <label>המילה בעברית:</label>
             <input type="text" id="input-word" placeholder="למשל: כלב" maxlength="15"
                    oninput="onWordInputChange()"/>
+            <div id="rec-warn-he"></div>
+            <div id="orig-he"></div>
         </div>
 
         <div class="form-group" style="margin-top:4px;">
@@ -1326,43 +1386,36 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
             </p>
         </div>
 
-        <div class="form-group" id="rec-group">
-            <label>הקלטה בקול שלכם (לא חובה):</label>
-            <div class="rec-row">
-                <button type="button" id="rec-btn" class="rec-btn" onclick="toggleWordRecording()">🎙️ הקלט</button>
-                <button type="button" id="rec-play-btn" class="rec-side-btn" onclick="playFormRecording()" style="display:none">▶ השמע</button>
-                <button type="button" id="rec-delete-btn" class="rec-side-btn" onclick="deleteFormRecording()" style="display:none" title="מחק את ההקלטה">🗑️</button>
-            </div>
-            <p id="rec-status" class="rec-status"></p>
-            <p style="font-size:.8rem; color:#aaa; margin-top:4px;">
-                לוחצים על "הקלט", אומרים את המילה ולוחצים שוב לסיום. במשחק המילה תושמע בקול שלכם במקום הקול הממוחשב.
-            </p>
-        </div>
-
-        <div class="form-group" id="he-speech-group" style="display:none">
-            <label>טקסט להקראה (לא חובה):</label>
-            <div class="he-speech-row">
-                <input type="text" id="input-he-speech" maxlength="40"/>
-                <button type="button" onclick="speakFormWord()" title="שמע">🔊</button>
-            </div>
-            <p style="font-size:.8rem; color:#aaa; margin-top:4px;">
-                אם הקול הוגה את המילה לא נכון, כתבו כאן איך להקריא אותה: עם ניקוד או בכתיב אחר. הילד לא רואה את הטקסט הזה.
-            </p>
-        </div>
-
-        <div class="form-group">
-            <label>המילה באנגלית (לא חובה):</label>
+        <div class="form-group form-section-start">
+            <label>המילה באנגלית:</label>
             <div class="en-words-row">
-                <div><label>רמה 1</label><input type="text" id="input-en-1" placeholder="box" maxlength="15" oninput="onEnInputChange()"/></div>
-                <div><label>רמה 2</label><input type="text" id="input-en-2" placeholder="" maxlength="15" oninput="onEnInputChange()"/></div>
-                <div><label>רמה 3</label><input type="text" id="input-en-3" placeholder="crate" maxlength="15" oninput="onEnInputChange()"/></div>
+                <div><label>רמה 1</label><input type="text" id="input-en-1" maxlength="15" oninput="onEnInputChange()"/></div>
+                <div><label>רמה 2</label><input type="text" id="input-en-2" maxlength="15" oninput="onEnInputChange()"/></div>
+                <div><label>רמה 3</label><input type="text" id="input-en-3" maxlength="15" oninput="onEnInputChange()"/></div>
             </div>
+            <div id="rec-warn-en"></div>
+            <div id="orig-en"></div>
             <p id="en-level-hint" style="font-size:.8rem; color:#aaa; margin-top:4px;">
                 כתבו את המילה בעמודת הרמה שלה. אפשר למלא יותר מעמודה אחת אם לתמונה יש מילה קלה ומילה מתקדמת.
             </p>
+            <details class="en-levels-help">
+                <summary>ℹ️ מה ההבדל בין הרמות?</summary>
+                <p>הרמה נקבעת לפי מידת ההתאמה בין הכתיב לצליל, ולא לפי אורך המילה או עד כמה היא מוכרת לילד.</p>
+                <ul>
+                    <li><strong>רמה 1, מילים שקופות:</strong> כל אות נשמעת בצליל הרגיל שלה, ויש תנועה קצרה אחת. בדרך כלל שלוש אותיות: עיצור, תנועה, עיצור.
+                        <span class="en">cat, dog, sun</span></li>
+                    <li><strong>רמה 2, צירופי עיצורים:</strong> עדיין תנועה קצרה אחת, אבל יש שני עיצורים צמודים (<span class="en">fr, mp</span>),
+                        שתי אותיות שנשמעות כצליל אחד (<span class="en">sh, ch, ck</span>) או אות כפולה.
+                        <span class="en">fish, frog, bell</span></li>
+                    <li><strong>רמה 3, כל השאר:</strong> תנועה ארוכה, שתי תנועות צמודות, תנועה שאחריה <span class="en">r</span>, אות שלא נשמעת, או מילה עם יותר מהברה אחת.
+                        <span class="en">cake, tree, bird, knife, elephant</span></li>
+                </ul>
+                <p>בהגדרות בוחרים עד איזו רמה משחקים. אם לתמונה יש כמה מילים, המשחק בוחר את המתקדמת ביותר שאינה עולה על הרמה שנבחרה.
+                   תמונה שאין לה מילה עד הרמה שנבחרה לא מופיעה במשחק באנגלית.</p>
+            </details>
         </div>
 
-        <div class="form-group">
+        <div class="form-group form-section-start">
             <label>קטגוריה:</label>
             <div class="category-select-row">
                 <span id="selected-cat-icon-preview">⭐</span>
@@ -1401,6 +1454,27 @@ button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
             <p id="img-attribution-line" style="display:none; font-size:.75rem; color:#888; margin:4px 0 0; text-align:center;"></p>
             <div id="img-search-results"></div>
             <p class="search-attribution" id="search-source-note">Wikimedia Commons / Pixabay / Unsplash / Pexels – רשיון פתוח</p>
+        </div>
+        </div>
+
+        <!-- Tab 2: recordings, one row per word (filled by renderRecordingRows) -->
+        <div id="form-tab-rec" style="display:none">
+            <p class="rec-intro">
+                אפשר להקליט כל מילה בקול שלכם: לוחצים על 🎙️, אומרים את המילה ולוחצים שוב לסיום.
+                במשחק ההקלטה שלכם תושמע במקום הקול הממוחשב.
+            </p>
+            <div id="rec-rows"></div>
+            <p id="rec-unsupported" class="rec-unsupported" style="display:none">הדפדפן הזה לא תומך בהקלטה.</p>
+            <details class="form-group he-speech-details" id="he-speech-group" style="display:none">
+                <summary>תיקון ההגייה של הקול הממוחשב בעברית</summary>
+                <div class="he-speech-row">
+                    <input type="text" id="input-he-speech" maxlength="40"/>
+                    <button type="button" onclick="speakFormWord()" title="שמע">🔊</button>
+                </div>
+                <p>
+                    למי שלא מקליט: אם הקול הוגה את המילה לא נכון, כתבו כאן איך להקריא אותה, עם ניקוד או בכתיב אחר. הילד לא רואה את הטקסט הזה.
+                </p>
+            </details>
         </div>
 
         <div class="modal-actions">

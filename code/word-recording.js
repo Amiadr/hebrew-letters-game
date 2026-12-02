@@ -1,5 +1,6 @@
 // Hebrew Letters Game — recording a word in the teacher's (or parent's) own voice
-// The recording is trimmed, levelled and stored on the word itself (word.heRecording, a small WAV data URL),
+// The recording is trimmed, levelled and stored on the word itself as a small WAV data URL
+// (word.heRecording for the Hebrew word, word.enRecordings[text] for each English word),
 // so it travels with backups and sync like any other field of the word. sayWord() plays it before anything else.
 
 const REC_MAX_MS = 4000;      // a word is short; the recording stops by itself after this
