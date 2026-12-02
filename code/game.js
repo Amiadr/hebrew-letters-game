@@ -326,7 +326,7 @@ function showCurrentWord() {
         ? (Math.random() < 0.5 ? 'letters' : 'reading')
         : gameState.gameMode;
     const reading = gameState.currentWordMode === 'reading';
-    document.getElementById('image-wrap').style.display            = reading ? 'none' : '';
+    document.getElementById('image-row').style.display             = reading ? 'none' : '';
     document.getElementById('word-slots').style.display            = reading ? 'none' : '';
     document.getElementById('letter-buttons').style.display        = reading ? 'none' : '';
     document.getElementById('reading-word-display').style.display  = reading ? '' : 'none';
@@ -335,7 +335,9 @@ function showCurrentWord() {
     // "Hear the word" — only when building a word (in reading mode the child should read it).
     // The word is never said by itself: the child taps when he wants to hear it.
     const speakBtn = document.getElementById('speak-word-btn');
-    if (speakBtn) speakBtn.style.display = (speechEnabled() && !reading) ? '' : 'none';
+    const showSpeak = speechEnabled() && !reading;
+    if (speakBtn) speakBtn.style.display = showSpeak ? '' : 'none';
+    document.getElementById('image-row').classList.toggle('with-speak', showSpeak);
     // The picture itself says the word too: a bigger target for a small finger
     document.getElementById('word-image').classList.toggle('speaks', speechEnabled());
 
@@ -786,6 +788,34 @@ function updateLanguageUI(lang) {
     });
     const enSection = document.getElementById('english-settings');
     if (enSection) enSection.style.opacity = lang === 'en' ? '1' : '0.55';
+    updateStartLogo(lang);
+}
+
+// The logo of the start screen shows the first letters of the game's language: א ב ג / A B C.
+// When the language changes the letters flip over one after the other, in reading order.
+const LOGO_LETTERS = { he: ['ג', 'ב', 'א'], en: ['A', 'B', 'C'] };      // as seen from left to right
+let _logoLang = null, _logoTimers = [];
+
+function updateStartLogo(lang) {
+    const slots = [...document.querySelectorAll('#start-logo span')];
+    if (slots.length !== 3 || lang === _logoLang) return;
+    const letters = LOGO_LETTERS[lang];
+    const calm = _logoLang === null                                      // first time: no show
+              || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    _logoLang = lang;
+    _logoTimers.forEach(clearTimeout);                                   // a change in the middle of a change
+    _logoTimers = [];
+    slots.forEach((slot, i) => {
+        slot.classList.remove('flip');
+        if (calm) { slot.textContent = letters[i]; return; }
+        const turn = lang === 'en' ? i : 2 - i;
+        _logoTimers.push(setTimeout(() => {
+            void slot.offsetWidth;                                       // lets the animation start again
+            slot.classList.add('flip');
+            _logoTimers.push(setTimeout(() => { slot.textContent = letters[i]; }, 180));
+            _logoTimers.push(setTimeout(() => slot.classList.remove('flip'), 380));
+        }, turn * 110));
+    });
 }
 
 async function setLanguage(lang) {
