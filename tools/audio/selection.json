@@ -1,0 +1,4282 @@
+{
+ "he-f": {
+  "כלב": {
+   "id": "def_01",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כלב",
+   "file": "he/def_01.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "חתול": {
+   "id": "def_02",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "חתול",
+   "file": "he/def_02.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "ציפור": {
+   "id": "def_03",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ציפור",
+   "file": "he/def_03.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "דג": {
+   "id": "def_04",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "דג",
+   "file": "he/def_04.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "פיל": {
+   "id": "def_05",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פיל",
+   "file": "he/def_05.hila_plain.mp3",
+   "seconds": 0.53
+  },
+  "ארנב": {
+   "id": "def_06",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ארנב",
+   "file": "he/def_06.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "סוס": {
+   "id": "def_07",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סוס",
+   "file": "he/def_07.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "פרה": {
+   "id": "def_08",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פרה",
+   "file": "he/def_08.hila_plain.mp3",
+   "seconds": 0.5
+  },
+  "כבש": {
+   "id": "def_09",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "כֶּבֶשׂ",
+   "file": "he/def_09.hila_niqqud.mp3",
+   "seconds": 0.79
+  },
+  "נחש": {
+   "id": "def_10",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "נחש",
+   "file": "he/def_10.hila_plain.mp3",
+   "seconds": 0.84
+  },
+  "ספר": {
+   "id": "def_11",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "סֵפֶר",
+   "file": "he/def_11.hila_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "כיסא": {
+   "id": "def_12",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כיסא",
+   "file": "he/def_12.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "שולחן": {
+   "id": "def_13",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שולחן",
+   "file": "he/def_13.hila_plain.mp3",
+   "seconds": 0.84
+  },
+  "בית": {
+   "id": "def_14",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "בית",
+   "file": "he/def_14.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "כוס": {
+   "id": "def_15",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כוס",
+   "file": "he/def_15.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "מיטה": {
+   "id": "def_16",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מיטה",
+   "file": "he/def_16.hila_plain.mp3",
+   "seconds": 0.62
+  },
+  "מנורה": {
+   "id": "def_17",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מנורה",
+   "file": "he/def_17.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "שעון": {
+   "id": "def_18",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שעון",
+   "file": "he/def_18.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "תיק": {
+   "id": "def_19",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "תיק",
+   "file": "he/def_19.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "דלת": {
+   "id": "def_20",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "דלת",
+   "file": "he/def_20.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "שמש": {
+   "id": "def_21",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שמש",
+   "file": "he/def_21.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "ירח": {
+   "id": "def_22",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ירח",
+   "file": "he/def_22.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "כוכב": {
+   "id": "def_23",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כוכב",
+   "file": "he/def_23.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "עץ": {
+   "id": "def_24",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עץ",
+   "file": "he/def_24.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "פרח": {
+   "id": "def_25",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipa",
+   "say": "פרח",
+   "file": "he/def_25.hila_ipa.mp3",
+   "seconds": 0.7
+  },
+  "עננים": {
+   "id": "def_26",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עננים",
+   "file": "he/def_26.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "הר": {
+   "id": "def_27",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "הר",
+   "file": "he/def_27.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "ים": {
+   "id": "def_28",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ים",
+   "file": "he/def_28.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "גשם": {
+   "id": "def_29",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "גשם",
+   "file": "he/def_29.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "אש": {
+   "id": "def_30",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אש",
+   "file": "he/def_30.hila_plain.mp3",
+   "seconds": 0.62
+  },
+  "תפוח": {
+   "id": "def_31",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "תפוח",
+   "file": "he/def_31.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "בננה": {
+   "id": "def_32",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "בננה",
+   "file": "he/def_32.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "לחם": {
+   "id": "def_33",
+   "voice": "he-IL-HilaNeural",
+   "variant": "g3",
+   "say": "לחם",
+   "file": "he/def_33.hila_g3.mp3",
+   "seconds": 0.7
+  },
+  "עוגה": {
+   "id": "def_34",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עוגה",
+   "file": "he/def_34.hila_plain.mp3",
+   "seconds": 0.53
+  },
+  "גזר": {
+   "id": "def_35",
+   "voice": "he-IL-HilaNeural",
+   "variant": "soft",
+   "say": "גֶזֶר",
+   "file": "he/def_35.hila_soft.mp3",
+   "seconds": 0.74
+  },
+  "ביצה": {
+   "id": "def_36",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ביצה",
+   "file": "he/def_36.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "גלידה": {
+   "id": "def_37",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "גלידה",
+   "file": "he/def_37.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "תות": {
+   "id": "def_38",
+   "voice": "he-IL-HilaNeural",
+   "variant": "soft",
+   "say": "תוּת",
+   "file": "he/def_38.hila_soft.mp3",
+   "seconds": 0.6
+  },
+  "ענבים": {
+   "id": "def_39",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ענבים",
+   "file": "he/def_39.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "אבטיח": {
+   "id": "def_40",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אבטיח",
+   "file": "he/def_40.hila_plain.mp3",
+   "seconds": 0.94
+  },
+  "יד": {
+   "id": "def_41",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "יד",
+   "file": "he/def_41.hila_plain.mp3",
+   "seconds": 0.62
+  },
+  "רגל": {
+   "id": "def_42",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "רגל",
+   "file": "he/def_42.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "עין": {
+   "id": "def_43",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עין",
+   "file": "he/def_43.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "אף": {
+   "id": "def_44",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אף",
+   "file": "he/def_44.hila_plain.mp3",
+   "seconds": 0.58
+  },
+  "פה": {
+   "id": "def_45",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "פֶּה",
+   "file": "he/def_45.hila_niqqud.mp3",
+   "seconds": 0.43
+  },
+  "ראש": {
+   "id": "def_46",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ראש",
+   "file": "he/def_46.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "אוזן": {
+   "id": "def_47",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אוזן",
+   "file": "he/def_47.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "שן": {
+   "id": "def_48",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שן",
+   "file": "he/def_48.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "לב": {
+   "id": "def_49",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "לב",
+   "file": "he/def_49.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "אצבע": {
+   "id": "def_50",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipaflip",
+   "say": "אצבע",
+   "file": "he/def_50.hila_ipaflip.mp3",
+   "seconds": 0.65
+  },
+  "צב": {
+   "id": "def_51",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "צב",
+   "file": "he/def_51.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "פרפר": {
+   "id": "def_52",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פרפר",
+   "file": "he/def_52.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "עכבר": {
+   "id": "def_53",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עכבר",
+   "file": "he/def_53.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "דב": {
+   "id": "def_54",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "דב",
+   "file": "he/def_54.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "גמל": {
+   "id": "def_55",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "גמל",
+   "file": "he/def_55.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "צפרדע": {
+   "id": "def_56",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "צפרדע",
+   "file": "he/def_56.hila_plain.mp3",
+   "seconds": 0.84
+  },
+  "חלב": {
+   "id": "def_57",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "חלב",
+   "file": "he/def_57.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "דבש": {
+   "id": "def_58",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "דבש",
+   "file": "he/def_58.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "בצל": {
+   "id": "def_59",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "בצל",
+   "file": "he/def_59.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "מזלג": {
+   "id": "def_60",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מזלג",
+   "file": "he/def_60.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "צלחת": {
+   "id": "def_61",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "צלחת",
+   "file": "he/def_61.hila_plain.mp3",
+   "seconds": 0.84
+  },
+  "ברז": {
+   "id": "def_62",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "בֶּרֶז",
+   "file": "he/def_62.hila_niqqud.mp3",
+   "seconds": 0.79
+  },
+  "מסרק": {
+   "id": "def_63",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "מַסְרֵק",
+   "file": "he/def_63.hila_niqqud.mp3",
+   "seconds": 0.82
+  },
+  "מברשת": {
+   "id": "def_64",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מברשת",
+   "file": "he/def_64.hila_plain.mp3",
+   "seconds": 0.96
+  },
+  "קשת": {
+   "id": "def_65",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "קשת",
+   "file": "he/def_65.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "גשר": {
+   "id": "def_66",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "גשר",
+   "file": "he/def_66.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "רכבת": {
+   "id": "def_67",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "רכבת",
+   "file": "he/def_67.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "נעל": {
+   "id": "def_68",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipa",
+   "say": "נעל",
+   "file": "he/def_68.hila_ipa.mp3",
+   "seconds": 0.65
+  },
+  "גרב": {
+   "id": "def_69",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "גֶּרֶב",
+   "file": "he/def_69.hila_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "קוף": {
+   "id": "def_70",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "קוף",
+   "file": "he/def_70.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "תנין": {
+   "id": "def_71",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "תנין",
+   "file": "he/def_71.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "פיצה": {
+   "id": "def_72",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipa",
+   "say": "פיצה",
+   "file": "he/def_72.hila_ipa.mp3",
+   "seconds": 0.6
+  },
+  "אורז": {
+   "id": "def_73",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אורז",
+   "file": "he/def_73.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "מלון": {
+   "id": "def_74",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "מֶלוֹן",
+   "file": "he/def_74.hila_niqqud.mp3",
+   "seconds": 0.72
+  },
+  "עוגיה": {
+   "id": "def_75",
+   "voice": "he-IL-HilaNeural",
+   "variant": "full",
+   "say": "עוגייה",
+   "file": "he/def_75.hila_full.mp3",
+   "seconds": 0.67
+  },
+  "לימון": {
+   "id": "def_76",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "לימון",
+   "file": "he/def_76.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "סוכריה": {
+   "id": "def_77",
+   "voice": "he-IL-HilaNeural",
+   "variant": "dot",
+   "say": "סוכריה.",
+   "file": "he/def_77.hila_dot.mp3",
+   "seconds": 0.86
+  },
+  "חלון": {
+   "id": "def_78",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "חלון",
+   "file": "he/def_78.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "סכין": {
+   "id": "def_79",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סכין",
+   "file": "he/def_79.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "סיר": {
+   "id": "def_80",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סיר",
+   "file": "he/def_80.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "בובה": {
+   "id": "def_81",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipaflip",
+   "say": "בובה",
+   "file": "he/def_81.hila_ipaflip.mp3",
+   "seconds": 0.62
+  },
+  "גיטרה": {
+   "id": "def_82",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "גיטרה",
+   "file": "he/def_82.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "מכונית": {
+   "id": "def_83",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מכונית",
+   "file": "he/def_83.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "מטוס": {
+   "id": "def_84",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מטוס",
+   "file": "he/def_84.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "כובע": {
+   "id": "def_85",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כובע",
+   "file": "he/def_85.hila_plain.mp3",
+   "seconds": 0.58
+  },
+  "שמלה": {
+   "id": "def_86",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שמלה",
+   "file": "he/def_86.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "עלה": {
+   "id": "def_87",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עלה",
+   "file": "he/def_87.hila_plain.mp3",
+   "seconds": 0.53
+  },
+  "כפתור": {
+   "id": "def_88",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כפתור",
+   "file": "he/def_88.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "זאב": {
+   "id": "def_89",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "זאב",
+   "file": "he/def_89.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "סרגל": {
+   "id": "def_90",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סרגל",
+   "file": "he/def_90.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "בלון": {
+   "id": "def_91",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "בלון",
+   "file": "he/def_91.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "נמר": {
+   "id": "def_92",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "נמר",
+   "file": "he/def_92.hila_plain.mp3",
+   "seconds": 0.7
+  },
+  "שועל": {
+   "id": "def_93",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שועל",
+   "file": "he/def_93.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "עפרון": {
+   "id": "def_94",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "עִפָּרוֹן",
+   "file": "he/def_94.hila_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "דגל": {
+   "id": "def_95",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "דגל",
+   "file": "he/def_95.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "סירה": {
+   "id": "def_96",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סירה",
+   "file": "he/def_96.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "ארגז": {
+   "id": "def_97",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ארגז",
+   "file": "he/def_97.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "אבן": {
+   "id": "def_98",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אבן",
+   "file": "he/def_98.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "סלט": {
+   "id": "def_99",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סלט",
+   "file": "he/def_99.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "כדור": {
+   "id": "def_100",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "כדור",
+   "file": "he/def_100.hila_plain.mp3",
+   "seconds": 0.65
+  },
+  "אגס": {
+   "id": "def_103",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אגס",
+   "file": "he/def_103.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "חמור": {
+   "id": "def_104",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "חמור",
+   "file": "he/def_104.hila_plain.mp3",
+   "seconds": 0.72
+  },
+  "מדף": {
+   "id": "def_105",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מדף",
+   "file": "he/def_105.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "חזיר": {
+   "id": "def_106",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "חזיר",
+   "file": "he/def_106.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "תרנגולת": {
+   "id": "def_107",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipa2",
+   "say": "תרנגולת",
+   "file": "he/def_107.hila_ipa2.mp3",
+   "seconds": 0.94
+  },
+  "אוטובוס": {
+   "id": "def_108",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אוטובוס",
+   "file": "he/def_108.hila_plain.mp3",
+   "seconds": 0.89
+  },
+  "עט": {
+   "id": "def_109",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "עט",
+   "file": "he/def_109.hila_plain.mp3",
+   "seconds": 0.58
+  },
+  "מפה": {
+   "id": "def_110",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מפה",
+   "file": "he/def_110.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "ריבה": {
+   "id": "def_111",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ריבה",
+   "file": "he/def_111.hila_plain.mp3",
+   "seconds": 0.6
+  },
+  "רשת": {
+   "id": "def_112",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "רשת",
+   "file": "he/def_112.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "אגוז": {
+   "id": "def_113",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אגוז",
+   "file": "he/def_113.hila_plain.mp3",
+   "seconds": 0.74
+  },
+  "עטלף": {
+   "id": "def_114",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "עֲטַלֵּף",
+   "file": "he/def_114.hila_niqqud.mp3",
+   "seconds": 0.86
+  },
+  "מחבת": {
+   "id": "def_115",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מחבת",
+   "file": "he/def_115.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "מאוורר": {
+   "id": "def_116",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "מאוורר",
+   "file": "he/def_116.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "קנקן": {
+   "id": "def_117",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "קנקן",
+   "file": "he/def_117.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "חיפושית": {
+   "id": "def_118",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "חִיפּוּשִׁית",
+   "file": "he/def_118.hila_niqqud.mp3",
+   "seconds": 0.91
+  },
+  "פח": {
+   "id": "def_119",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פח",
+   "file": "he/def_119.hila_plain.mp3",
+   "seconds": 0.58
+  },
+  "שטיח": {
+   "id": "def_120",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "שטיח",
+   "file": "he/def_120.hila_plain.mp3",
+   "seconds": 0.91
+  },
+  "פחית": {
+   "id": "def_121",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פחית",
+   "file": "he/def_121.hila_plain.mp3",
+   "seconds": 0.67
+  },
+  "סביבון": {
+   "id": "def_122",
+   "voice": "he-IL-HilaNeural",
+   "variant": "excl",
+   "say": "סביבון!",
+   "file": "he/def_122.hila_excl.mp3",
+   "seconds": 0.86
+  },
+  "אמבטיה": {
+   "id": "def_123",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אמבטיה",
+   "file": "he/def_123.hila_plain.mp3",
+   "seconds": 0.79
+  },
+  "ברווז": {
+   "id": "def_124",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "ברווז",
+   "file": "he/def_124.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "פעמון": {
+   "id": "def_125",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "פעמון",
+   "file": "he/def_125.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "טבעת": {
+   "id": "def_126",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "טבעת",
+   "file": "he/def_126.hila_plain.mp3",
+   "seconds": 0.77
+  },
+  "תוף": {
+   "id": "def_127",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "תוף",
+   "file": "he/def_127.hila_plain.mp3",
+   "seconds": 0.62
+  },
+  "אוהל": {
+   "id": "def_128",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "אוהל",
+   "file": "he/def_128.hila_plain.mp3",
+   "seconds": 0.62
+  },
+  "קן": {
+   "id": "def_129",
+   "voice": "he-IL-HilaNeural",
+   "variant": "niqqud",
+   "say": "קֵן",
+   "file": "he/def_129.hila_niqqud.mp3",
+   "seconds": 0.58
+  },
+  "משאית": {
+   "id": "def_130",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "משאית",
+   "file": "he/def_130.hila_plain.mp3",
+   "seconds": 0.82
+  },
+  "סרטן": {
+   "id": "def_131",
+   "voice": "he-IL-HilaNeural",
+   "variant": "plain",
+   "say": "סרטן",
+   "file": "he/def_131.hila_plain.mp3",
+   "seconds": 0.86
+  },
+  "נמלה": {
+   "id": "def_132",
+   "voice": "he-IL-HilaNeural",
+   "variant": "ipa2",
+   "say": "נמלה",
+   "file": "he/def_132.hila_ipa2.mp3",
+   "seconds": 0.7
+  }
+ },
+ "he-m": {
+  "כלב": {
+   "id": "def_01",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כלב",
+   "file": "he/def_01.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "חתול": {
+   "id": "def_02",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "חתול",
+   "file": "he/def_02.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "ציפור": {
+   "id": "def_03",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ציפור",
+   "file": "he/def_03.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "דג": {
+   "id": "def_04",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "דג",
+   "file": "he/def_04.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "פיל": {
+   "id": "def_05",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פיל",
+   "file": "he/def_05.avri_plain.mp3",
+   "seconds": 0.58
+  },
+  "ארנב": {
+   "id": "def_06",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ארנב",
+   "file": "he/def_06.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "סוס": {
+   "id": "def_07",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סוס",
+   "file": "he/def_07.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "פרה": {
+   "id": "def_08",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פרה",
+   "file": "he/def_08.avri_plain.mp3",
+   "seconds": 0.55
+  },
+  "כבש": {
+   "id": "def_09",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "כֶּבֶשׂ",
+   "file": "he/def_09.avri_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "נחש": {
+   "id": "def_10",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "נחש",
+   "file": "he/def_10.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "ספר": {
+   "id": "def_11",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "סֵפֶר",
+   "file": "he/def_11.avri_niqqud.mp3",
+   "seconds": 0.74
+  },
+  "כיסא": {
+   "id": "def_12",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כיסא",
+   "file": "he/def_12.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "שולחן": {
+   "id": "def_13",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שולחן",
+   "file": "he/def_13.avri_plain.mp3",
+   "seconds": 0.89
+  },
+  "בית": {
+   "id": "def_14",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "בית",
+   "file": "he/def_14.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "כוס": {
+   "id": "def_15",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כוס",
+   "file": "he/def_15.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "מיטה": {
+   "id": "def_16",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מיטה",
+   "file": "he/def_16.avri_plain.mp3",
+   "seconds": 0.67
+  },
+  "מנורה": {
+   "id": "def_17",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מנורה",
+   "file": "he/def_17.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "שעון": {
+   "id": "def_18",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שעון",
+   "file": "he/def_18.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "תיק": {
+   "id": "def_19",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "תיק",
+   "file": "he/def_19.avri_plain.mp3",
+   "seconds": 0.48
+  },
+  "דלת": {
+   "id": "def_20",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "דלת",
+   "file": "he/def_20.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "שמש": {
+   "id": "def_21",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שמש",
+   "file": "he/def_21.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "ירח": {
+   "id": "def_22",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ירח",
+   "file": "he/def_22.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "כוכב": {
+   "id": "def_23",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כוכב",
+   "file": "he/def_23.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "עץ": {
+   "id": "def_24",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עץ",
+   "file": "he/def_24.avri_plain.mp3",
+   "seconds": 0.62
+  },
+  "פרח": {
+   "id": "def_25",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipa",
+   "say": "פרח",
+   "file": "he/def_25.avri_ipa.mp3",
+   "seconds": 0.65
+  },
+  "עננים": {
+   "id": "def_26",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עננים",
+   "file": "he/def_26.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "הר": {
+   "id": "def_27",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "הר",
+   "file": "he/def_27.avri_plain.mp3",
+   "seconds": 0.6
+  },
+  "ים": {
+   "id": "def_28",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ים",
+   "file": "he/def_28.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "גשם": {
+   "id": "def_29",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "גשם",
+   "file": "he/def_29.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "אש": {
+   "id": "def_30",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אש",
+   "file": "he/def_30.avri_plain.mp3",
+   "seconds": 0.62
+  },
+  "תפוח": {
+   "id": "def_31",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "תפוח",
+   "file": "he/def_31.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "בננה": {
+   "id": "def_32",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "בננה",
+   "file": "he/def_32.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "לחם": {
+   "id": "def_33",
+   "voice": "he-IL-AvriNeural",
+   "variant": "g4",
+   "say": "לחם",
+   "file": "he/def_33.avri_g4.mp3",
+   "seconds": 0.72
+  },
+  "עוגה": {
+   "id": "def_34",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עוגה",
+   "file": "he/def_34.avri_plain.mp3",
+   "seconds": 0.6
+  },
+  "גזר": {
+   "id": "def_35",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "גֶּזֶר",
+   "file": "he/def_35.avri_niqqud.mp3",
+   "seconds": 0.84
+  },
+  "ביצה": {
+   "id": "def_36",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ביצה",
+   "file": "he/def_36.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "גלידה": {
+   "id": "def_37",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "גלידה",
+   "file": "he/def_37.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "תות": {
+   "id": "def_38",
+   "voice": "he-IL-AvriNeural",
+   "variant": "soft",
+   "say": "תוּת",
+   "file": "he/def_38.avri_soft.mp3",
+   "seconds": 0.53
+  },
+  "ענבים": {
+   "id": "def_39",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ענבים",
+   "file": "he/def_39.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "אבטיח": {
+   "id": "def_40",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אבטיח",
+   "file": "he/def_40.avri_plain.mp3",
+   "seconds": 0.91
+  },
+  "יד": {
+   "id": "def_41",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "יד",
+   "file": "he/def_41.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "רגל": {
+   "id": "def_42",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "רגל",
+   "file": "he/def_42.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "עין": {
+   "id": "def_43",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עין",
+   "file": "he/def_43.avri_plain.mp3",
+   "seconds": 0.67
+  },
+  "אף": {
+   "id": "def_44",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אף",
+   "file": "he/def_44.avri_plain.mp3",
+   "seconds": 0.58
+  },
+  "פה": {
+   "id": "def_45",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "פֶּה",
+   "file": "he/def_45.avri_niqqud.mp3",
+   "seconds": 0.46
+  },
+  "ראש": {
+   "id": "def_46",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ראש",
+   "file": "he/def_46.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "אוזן": {
+   "id": "def_47",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אוזן",
+   "file": "he/def_47.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "שן": {
+   "id": "def_48",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שן",
+   "file": "he/def_48.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "לב": {
+   "id": "def_49",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "לב",
+   "file": "he/def_49.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "אצבע": {
+   "id": "def_50",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipaflip",
+   "say": "אצבע",
+   "file": "he/def_50.avri_ipaflip.mp3",
+   "seconds": 0.7
+  },
+  "צב": {
+   "id": "def_51",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "צב",
+   "file": "he/def_51.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "פרפר": {
+   "id": "def_52",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פרפר",
+   "file": "he/def_52.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "עכבר": {
+   "id": "def_53",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עכבר",
+   "file": "he/def_53.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "דב": {
+   "id": "def_54",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "דב",
+   "file": "he/def_54.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "גמל": {
+   "id": "def_55",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "גמל",
+   "file": "he/def_55.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "צפרדע": {
+   "id": "def_56",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "צפרדע",
+   "file": "he/def_56.avri_plain.mp3",
+   "seconds": 0.89
+  },
+  "חלב": {
+   "id": "def_57",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "חלב",
+   "file": "he/def_57.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "דבש": {
+   "id": "def_58",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "דבש",
+   "file": "he/def_58.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "בצל": {
+   "id": "def_59",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "בצל",
+   "file": "he/def_59.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "מזלג": {
+   "id": "def_60",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מזלג",
+   "file": "he/def_60.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "צלחת": {
+   "id": "def_61",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "צלחת",
+   "file": "he/def_61.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "ברז": {
+   "id": "def_62",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "בֶּרֶז",
+   "file": "he/def_62.avri_niqqud.mp3",
+   "seconds": 0.74
+  },
+  "מסרק": {
+   "id": "def_63",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "מַסְרֵק",
+   "file": "he/def_63.avri_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "מברשת": {
+   "id": "def_64",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מברשת",
+   "file": "he/def_64.avri_plain.mp3",
+   "seconds": 0.91
+  },
+  "קשת": {
+   "id": "def_65",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "קשת",
+   "file": "he/def_65.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "גשר": {
+   "id": "def_66",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "גשר",
+   "file": "he/def_66.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "רכבת": {
+   "id": "def_67",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "רכבת",
+   "file": "he/def_67.avri_plain.mp3",
+   "seconds": 0.89
+  },
+  "נעל": {
+   "id": "def_68",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipa",
+   "say": "נעל",
+   "file": "he/def_68.avri_ipa.mp3",
+   "seconds": 0.7
+  },
+  "גרב": {
+   "id": "def_69",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "גֶּרֶב",
+   "file": "he/def_69.avri_niqqud.mp3",
+   "seconds": 0.79
+  },
+  "קוף": {
+   "id": "def_70",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "קוף",
+   "file": "he/def_70.avri_plain.mp3",
+   "seconds": 0.62
+  },
+  "תנין": {
+   "id": "def_71",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "תנין",
+   "file": "he/def_71.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "פיצה": {
+   "id": "def_72",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipa",
+   "say": "פיצה",
+   "file": "he/def_72.avri_ipa.mp3",
+   "seconds": 0.62
+  },
+  "אורז": {
+   "id": "def_73",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אורז",
+   "file": "he/def_73.avri_plain.mp3",
+   "seconds": 0.67
+  },
+  "מלון": {
+   "id": "def_74",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "מֶלוֹן",
+   "file": "he/def_74.avri_niqqud.mp3",
+   "seconds": 0.77
+  },
+  "עוגיה": {
+   "id": "def_75",
+   "voice": "he-IL-AvriNeural",
+   "variant": "full",
+   "say": "עוגייה",
+   "file": "he/def_75.avri_full.mp3",
+   "seconds": 0.74
+  },
+  "לימון": {
+   "id": "def_76",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "לימון",
+   "file": "he/def_76.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "סוכריה": {
+   "id": "def_77",
+   "voice": "he-IL-AvriNeural",
+   "variant": "dot",
+   "say": "סוכריה.",
+   "file": "he/def_77.avri_dot.mp3",
+   "seconds": 0.84
+  },
+  "חלון": {
+   "id": "def_78",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "חלון",
+   "file": "he/def_78.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "סכין": {
+   "id": "def_79",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סכין",
+   "file": "he/def_79.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "סיר": {
+   "id": "def_80",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סיר",
+   "file": "he/def_80.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "בובה": {
+   "id": "def_81",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipaflip",
+   "say": "בובה",
+   "file": "he/def_81.avri_ipaflip.mp3",
+   "seconds": 0.7
+  },
+  "גיטרה": {
+   "id": "def_82",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "גיטרה",
+   "file": "he/def_82.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "מכונית": {
+   "id": "def_83",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מכונית",
+   "file": "he/def_83.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "מטוס": {
+   "id": "def_84",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מטוס",
+   "file": "he/def_84.avri_plain.mp3",
+   "seconds": 0.89
+  },
+  "כובע": {
+   "id": "def_85",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כובע",
+   "file": "he/def_85.avri_plain.mp3",
+   "seconds": 0.62
+  },
+  "שמלה": {
+   "id": "def_86",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שמלה",
+   "file": "he/def_86.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "עלה": {
+   "id": "def_87",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עלה",
+   "file": "he/def_87.avri_plain.mp3",
+   "seconds": 0.58
+  },
+  "כפתור": {
+   "id": "def_88",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כפתור",
+   "file": "he/def_88.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "זאב": {
+   "id": "def_89",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "זאב",
+   "file": "he/def_89.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "סרגל": {
+   "id": "def_90",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סרגל",
+   "file": "he/def_90.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "בלון": {
+   "id": "def_91",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "בלון",
+   "file": "he/def_91.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "נמר": {
+   "id": "def_92",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "נמר",
+   "file": "he/def_92.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "שועל": {
+   "id": "def_93",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שועל",
+   "file": "he/def_93.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "עפרון": {
+   "id": "def_94",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "עִפָּרוֹן",
+   "file": "he/def_94.avri_niqqud.mp3",
+   "seconds": 0.84
+  },
+  "דגל": {
+   "id": "def_95",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "דגל",
+   "file": "he/def_95.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "סירה": {
+   "id": "def_96",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סירה",
+   "file": "he/def_96.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "ארגז": {
+   "id": "def_97",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ארגז",
+   "file": "he/def_97.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "אבן": {
+   "id": "def_98",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אבן",
+   "file": "he/def_98.avri_plain.mp3",
+   "seconds": 0.67
+  },
+  "סלט": {
+   "id": "def_99",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סלט",
+   "file": "he/def_99.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "כדור": {
+   "id": "def_100",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "כדור",
+   "file": "he/def_100.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "אגס": {
+   "id": "def_103",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אגס",
+   "file": "he/def_103.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "חמור": {
+   "id": "def_104",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "חמור",
+   "file": "he/def_104.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "מדף": {
+   "id": "def_105",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מדף",
+   "file": "he/def_105.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "חזיר": {
+   "id": "def_106",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "חזיר",
+   "file": "he/def_106.avri_plain.mp3",
+   "seconds": 0.82
+  },
+  "תרנגולת": {
+   "id": "def_107",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipa2",
+   "say": "תרנגולת",
+   "file": "he/def_107.avri_ipa2.mp3",
+   "seconds": 0.82
+  },
+  "אוטובוס": {
+   "id": "def_108",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אוטובוס",
+   "file": "he/def_108.avri_plain.mp3",
+   "seconds": 0.91
+  },
+  "עט": {
+   "id": "def_109",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "עט",
+   "file": "he/def_109.avri_plain.mp3",
+   "seconds": 0.5
+  },
+  "מפה": {
+   "id": "def_110",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מפה",
+   "file": "he/def_110.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "ריבה": {
+   "id": "def_111",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ריבה",
+   "file": "he/def_111.avri_plain.mp3",
+   "seconds": 0.7
+  },
+  "רשת": {
+   "id": "def_112",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "רשת",
+   "file": "he/def_112.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "אגוז": {
+   "id": "def_113",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אגוז",
+   "file": "he/def_113.avri_plain.mp3",
+   "seconds": 0.72
+  },
+  "עטלף": {
+   "id": "def_114",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "עֲטַלֵּף",
+   "file": "he/def_114.avri_niqqud.mp3",
+   "seconds": 0.89
+  },
+  "מחבת": {
+   "id": "def_115",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מחבת",
+   "file": "he/def_115.avri_plain.mp3",
+   "seconds": 0.79
+  },
+  "מאוורר": {
+   "id": "def_116",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "מאוורר",
+   "file": "he/def_116.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "קנקן": {
+   "id": "def_117",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "קנקן",
+   "file": "he/def_117.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "חיפושית": {
+   "id": "def_118",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "חִיפּוּשִׁית",
+   "file": "he/def_118.avri_niqqud.mp3",
+   "seconds": 0.89
+  },
+  "פח": {
+   "id": "def_119",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פח",
+   "file": "he/def_119.avri_plain.mp3",
+   "seconds": 0.58
+  },
+  "שטיח": {
+   "id": "def_120",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "שטיח",
+   "file": "he/def_120.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "פחית": {
+   "id": "def_121",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פחית",
+   "file": "he/def_121.avri_plain.mp3",
+   "seconds": 0.67
+  },
+  "סביבון": {
+   "id": "def_122",
+   "voice": "he-IL-AvriNeural",
+   "variant": "excl",
+   "say": "סביבון!",
+   "file": "he/def_122.avri_excl.mp3",
+   "seconds": 0.89
+  },
+  "אמבטיה": {
+   "id": "def_123",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אמבטיה",
+   "file": "he/def_123.avri_plain.mp3",
+   "seconds": 0.84
+  },
+  "ברווז": {
+   "id": "def_124",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "ברווז",
+   "file": "he/def_124.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "פעמון": {
+   "id": "def_125",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "פעמון",
+   "file": "he/def_125.avri_plain.mp3",
+   "seconds": 0.74
+  },
+  "טבעת": {
+   "id": "def_126",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "טבעת",
+   "file": "he/def_126.avri_plain.mp3",
+   "seconds": 0.77
+  },
+  "תוף": {
+   "id": "def_127",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "תוף",
+   "file": "he/def_127.avri_plain.mp3",
+   "seconds": 0.58
+  },
+  "אוהל": {
+   "id": "def_128",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "אוהל",
+   "file": "he/def_128.avri_plain.mp3",
+   "seconds": 0.65
+  },
+  "קן": {
+   "id": "def_129",
+   "voice": "he-IL-AvriNeural",
+   "variant": "niqqud",
+   "say": "קֵן",
+   "file": "he/def_129.avri_niqqud.mp3",
+   "seconds": 0.6
+  },
+  "משאית": {
+   "id": "def_130",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "משאית",
+   "file": "he/def_130.avri_plain.mp3",
+   "seconds": 0.86
+  },
+  "סרטן": {
+   "id": "def_131",
+   "voice": "he-IL-AvriNeural",
+   "variant": "plain",
+   "say": "סרטן",
+   "file": "he/def_131.avri_plain.mp3",
+   "seconds": 0.89
+  },
+  "נמלה": {
+   "id": "def_132",
+   "voice": "he-IL-AvriNeural",
+   "variant": "ipa2",
+   "say": "נמלה",
+   "file": "he/def_132.avri_ipa2.mp3",
+   "seconds": 0.72
+  }
+ },
+ "en-f": {
+  "dog": {
+   "id": "def_01",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "dog",
+   "file": "en/def_01.dog.jenny.mp3",
+   "seconds": 0.58
+  },
+  "cat": {
+   "id": "def_02",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "cat",
+   "file": "en/def_02.cat.jenny.mp3",
+   "seconds": 0.62
+  },
+  "bird": {
+   "id": "def_03",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bird",
+   "file": "en/def_03.bird.jenny.mp3",
+   "seconds": 0.53
+  },
+  "fish": {
+   "id": "def_04",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "fish",
+   "file": "en/def_04.fish.jenny.mp3",
+   "seconds": 0.62
+  },
+  "elephant": {
+   "id": "def_05",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "elephant",
+   "file": "en/def_05.elephant.jenny.mp3",
+   "seconds": 0.79
+  },
+  "rabbit": {
+   "id": "def_06",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rabbit",
+   "file": "en/def_06.rabbit.jenny.mp3",
+   "seconds": 0.67
+  },
+  "horse": {
+   "id": "def_07",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "horse",
+   "file": "en/def_07.horse.jenny.mp3",
+   "seconds": 0.65
+  },
+  "cow": {
+   "id": "def_08",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "cow",
+   "file": "en/def_08.cow.jenny.mp3",
+   "seconds": 0.53
+  },
+  "sheep": {
+   "id": "def_09",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "sheep",
+   "file": "en/def_09.sheep.jenny.mp3",
+   "seconds": 0.55
+  },
+  "snake": {
+   "id": "def_10",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "snake",
+   "file": "en/def_10.snake.jenny.mp3",
+   "seconds": 0.67
+  },
+  "book": {
+   "id": "def_11",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "book",
+   "file": "en/def_11.book.jenny.mp3",
+   "seconds": 0.55
+  },
+  "chair": {
+   "id": "def_12",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "chair",
+   "file": "en/def_12.chair.jenny.mp3",
+   "seconds": 0.6
+  },
+  "table": {
+   "id": "def_13",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "table",
+   "file": "en/def_13.table.jenny.mp3",
+   "seconds": 0.62
+  },
+  "house": {
+   "id": "def_14",
+   "voice": "en-US-AvaNeural",
+   "variant": "plain",
+   "say": "house",
+   "file": "en/def_14.house.ava.mp3",
+   "seconds": 0.74
+  },
+  "cup": {
+   "id": "def_15",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "cup",
+   "file": "en/def_15.cup.jenny.mp3",
+   "seconds": 0.5
+  },
+  "bed": {
+   "id": "def_16",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bed",
+   "file": "en/def_16.bed.jenny.mp3",
+   "seconds": 0.53
+  },
+  "lamp": {
+   "id": "def_17",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "lamp",
+   "file": "en/def_17.lamp.jenny.mp3",
+   "seconds": 0.55
+  },
+  "clock": {
+   "id": "def_18",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "clock",
+   "file": "en/def_18.clock.jenny.mp3",
+   "seconds": 0.65
+  },
+  "bag": {
+   "id": "def_19",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bag",
+   "file": "en/def_19.bag.jenny.mp3",
+   "seconds": 0.55
+  },
+  "backpack": {
+   "id": "def_19",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "backpack",
+   "file": "en/def_19.backpack.jenny.mp3",
+   "seconds": 0.82
+  },
+  "door": {
+   "id": "def_20",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "door",
+   "file": "en/def_20.door.jenny.mp3",
+   "seconds": 0.55
+  },
+  "sun": {
+   "id": "def_21",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "sun",
+   "file": "en/def_21.sun.jenny.mp3",
+   "seconds": 0.65
+  },
+  "moon": {
+   "id": "def_22",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "moon",
+   "file": "en/def_22.moon.jenny.mp3",
+   "seconds": 0.6
+  },
+  "star": {
+   "id": "def_23",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "star",
+   "file": "en/def_23.star.jenny.mp3",
+   "seconds": 0.67
+  },
+  "tree": {
+   "id": "def_24",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "tree",
+   "file": "en/def_24.tree.jenny.mp3",
+   "seconds": 0.58
+  },
+  "flower": {
+   "id": "def_25",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "flower",
+   "file": "en/def_25.flower.jenny.mp3",
+   "seconds": 0.72
+  },
+  "clouds": {
+   "id": "def_26",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "clouds",
+   "file": "en/def_26.clouds.jenny.mp3",
+   "seconds": 0.74
+  },
+  "mountain": {
+   "id": "def_27",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "mountain",
+   "file": "en/def_27.mountain.jenny.mp3",
+   "seconds": 0.7
+  },
+  "sea": {
+   "id": "def_28",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "sea",
+   "file": "en/def_28.sea.jenny.mp3",
+   "seconds": 0.58
+  },
+  "rain": {
+   "id": "def_29",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rain",
+   "file": "en/def_29.rain.jenny.mp3",
+   "seconds": 0.58
+  },
+  "fire": {
+   "id": "def_30",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "fire",
+   "file": "en/def_30.fire.jenny.mp3",
+   "seconds": 0.65
+  },
+  "apple": {
+   "id": "def_31",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "apple",
+   "file": "en/def_31.apple.jenny.mp3",
+   "seconds": 0.6
+  },
+  "banana": {
+   "id": "def_32",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "banana",
+   "file": "en/def_32.banana.jenny.mp3",
+   "seconds": 0.7
+  },
+  "bread": {
+   "id": "def_33",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bread",
+   "file": "en/def_33.bread.jenny.mp3",
+   "seconds": 0.55
+  },
+  "cake": {
+   "id": "def_34",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "cake",
+   "file": "en/def_34.cake.jenny.mp3",
+   "seconds": 0.58
+  },
+  "carrot": {
+   "id": "def_35",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "carrot",
+   "file": "en/def_35.carrot.jenny.mp3",
+   "seconds": 0.62
+  },
+  "egg": {
+   "id": "def_36",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "egg",
+   "file": "en/def_36.egg.jenny.mp3",
+   "seconds": 0.55
+  },
+  "strawberry": {
+   "id": "def_38",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "strawberry",
+   "file": "en/def_38.strawberry.jenny.mp3",
+   "seconds": 0.84
+  },
+  "grapes": {
+   "id": "def_39",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "grapes",
+   "file": "en/def_39.grapes.jenny.mp3",
+   "seconds": 0.7
+  },
+  "watermelon": {
+   "id": "def_40",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "watermelon",
+   "file": "en/def_40.watermelon.jenny.mp3",
+   "seconds": 0.94
+  },
+  "hand": {
+   "id": "def_41",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "hand",
+   "file": "en/def_41.hand.jenny.mp3",
+   "seconds": 0.55
+  },
+  "foot": {
+   "id": "def_42",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "foot",
+   "file": "en/def_42.foot.jenny.mp3",
+   "seconds": 0.6
+  },
+  "eye": {
+   "id": "def_43",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "eye",
+   "file": "en/def_43.eye.jenny.mp3",
+   "seconds": 0.6
+  },
+  "nose": {
+   "id": "def_44",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "nose",
+   "file": "en/def_44.nose.jenny.mp3",
+   "seconds": 0.65
+  },
+  "mouth": {
+   "id": "def_45",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "mouth",
+   "file": "en/def_45.mouth.jenny.mp3",
+   "seconds": 0.62
+  },
+  "head": {
+   "id": "def_46",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "head",
+   "file": "en/def_46.head.jenny.mp3",
+   "seconds": 0.53
+  },
+  "ear": {
+   "id": "def_47",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "ear",
+   "file": "en/def_47.ear.jenny.mp3",
+   "seconds": 0.53
+  },
+  "tooth": {
+   "id": "def_48",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "tooth",
+   "file": "en/def_48.tooth.jenny.mp3",
+   "seconds": 0.55
+  },
+  "heart": {
+   "id": "def_49",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "heart",
+   "file": "en/def_49.heart.jenny.mp3",
+   "seconds": 0.6
+  },
+  "finger": {
+   "id": "def_50",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "finger",
+   "file": "en/def_50.finger.jenny.mp3",
+   "seconds": 0.67
+  },
+  "turtle": {
+   "id": "def_51",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "turtle",
+   "file": "en/def_51.turtle.jenny.mp3",
+   "seconds": 0.62
+  },
+  "butterfly": {
+   "id": "def_52",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "butterfly",
+   "file": "en/def_52.butterfly.jenny.mp3",
+   "seconds": 0.86
+  },
+  "mouse": {
+   "id": "def_53",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "mouse",
+   "file": "en/def_53.mouse.jenny.mp3",
+   "seconds": 0.58
+  },
+  "bear": {
+   "id": "def_54",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bear",
+   "file": "en/def_54.bear.jenny.mp3",
+   "seconds": 0.55
+  },
+  "camel": {
+   "id": "def_55",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "camel",
+   "file": "en/def_55.camel.jenny.mp3",
+   "seconds": 0.62
+  },
+  "frog": {
+   "id": "def_56",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "frog",
+   "file": "en/def_56.frog.jenny.mp3",
+   "seconds": 0.62
+  },
+  "milk": {
+   "id": "def_57",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "milk",
+   "file": "en/def_57.milk.jenny.mp3",
+   "seconds": 0.58
+  },
+  "honey": {
+   "id": "def_58",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "honey",
+   "file": "en/def_58.honey.jenny.mp3",
+   "seconds": 0.58
+  },
+  "onion": {
+   "id": "def_59",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "onion",
+   "file": "en/def_59.onion.jenny.mp3",
+   "seconds": 0.62
+  },
+  "fork": {
+   "id": "def_60",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "fork",
+   "file": "en/def_60.fork.jenny.mp3",
+   "seconds": 0.67
+  },
+  "plate": {
+   "id": "def_61",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "plate",
+   "file": "en/def_61.plate.jenny.mp3",
+   "seconds": 0.62
+  },
+  "tap": {
+   "id": "def_62",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "tap",
+   "file": "en/def_62.tap.jenny.mp3",
+   "seconds": 0.58
+  },
+  "faucet": {
+   "id": "def_62",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "faucet",
+   "file": "en/def_62.faucet.jenny.mp3",
+   "seconds": 0.74
+  },
+  "comb": {
+   "id": "def_63",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "comb",
+   "file": "en/def_63.comb.jenny.mp3",
+   "seconds": 0.58
+  },
+  "brush": {
+   "id": "def_64",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "brush",
+   "file": "en/def_64.brush.jenny.mp3",
+   "seconds": 0.62
+  },
+  "rainbow": {
+   "id": "def_65",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rainbow",
+   "file": "en/def_65.rainbow.jenny.mp3",
+   "seconds": 0.7
+  },
+  "bridge": {
+   "id": "def_66",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bridge",
+   "file": "en/def_66.bridge.jenny.mp3",
+   "seconds": 0.7
+  },
+  "train": {
+   "id": "def_67",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "train",
+   "file": "en/def_67.train.jenny.mp3",
+   "seconds": 0.62
+  },
+  "shoe": {
+   "id": "def_68",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "shoe",
+   "file": "en/def_68.shoe.jenny.mp3",
+   "seconds": 0.65
+  },
+  "sock": {
+   "id": "def_69",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "sock",
+   "file": "en/def_69.sock.jenny.mp3",
+   "seconds": 0.65
+  },
+  "monkey": {
+   "id": "def_70",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "monkey",
+   "file": "en/def_70.monkey.jenny.mp3",
+   "seconds": 0.7
+  },
+  "crocodile": {
+   "id": "def_71",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "crocodile",
+   "file": "en/def_71.crocodile.jenny.mp3",
+   "seconds": 0.79
+  },
+  "pizza": {
+   "id": "def_72",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pizza",
+   "file": "en/def_72.pizza.jenny.mp3",
+   "seconds": 0.65
+  },
+  "rice": {
+   "id": "def_73",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rice",
+   "file": "en/def_73.rice.jenny.mp3",
+   "seconds": 0.67
+  },
+  "melon": {
+   "id": "def_74",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "melon",
+   "file": "en/def_74.melon.jenny.mp3",
+   "seconds": 0.65
+  },
+  "cookie": {
+   "id": "def_75",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "cookie",
+   "file": "en/def_75.cookie.jenny.mp3",
+   "seconds": 0.65
+  },
+  "biscuit": {
+   "id": "def_75",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "biscuit",
+   "file": "en/def_75.biscuit.jenny.mp3",
+   "seconds": 0.72
+  },
+  "lemon": {
+   "id": "def_76",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "lemon",
+   "file": "en/def_76.lemon.jenny.mp3",
+   "seconds": 0.65
+  },
+  "lollipop": {
+   "id": "def_77",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "lollipop",
+   "file": "en/def_77.lollipop.jenny.mp3",
+   "seconds": 0.84
+  },
+  "window": {
+   "id": "def_78",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "window",
+   "file": "en/def_78.window.jenny.mp3",
+   "seconds": 0.67
+  },
+  "knife": {
+   "id": "def_79",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "knife",
+   "file": "en/def_79.knife.jenny.mp3",
+   "seconds": 0.67
+  },
+  "pot": {
+   "id": "def_80",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pot",
+   "file": "en/def_80.pot.jenny.mp3",
+   "seconds": 0.6
+  },
+  "doll": {
+   "id": "def_81",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "doll",
+   "file": "en/def_81.doll.jenny.mp3",
+   "seconds": 0.55
+  },
+  "guitar": {
+   "id": "def_82",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "guitar",
+   "file": "en/def_82.guitar.jenny.mp3",
+   "seconds": 0.7
+  },
+  "car": {
+   "id": "def_83",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "car",
+   "file": "en/def_83.car.jenny.mp3",
+   "seconds": 0.55
+  },
+  "plane": {
+   "id": "def_84",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "plane",
+   "file": "en/def_84.plane.jenny.mp3",
+   "seconds": 0.65
+  },
+  "hat": {
+   "id": "def_85",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "hat",
+   "file": "en/def_85.hat.jenny.mp3",
+   "seconds": 0.62
+  },
+  "dress": {
+   "id": "def_86",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "dress",
+   "file": "en/def_86.dress.jenny.mp3",
+   "seconds": 0.67
+  },
+  "leaf": {
+   "id": "def_87",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "leaf",
+   "file": "en/def_87.leaf.jenny.mp3",
+   "seconds": 0.6
+  },
+  "button": {
+   "id": "def_88",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "button",
+   "file": "en/def_88.button.jenny.mp3",
+   "seconds": 0.53
+  },
+  "wolf": {
+   "id": "def_89",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "wolf",
+   "file": "en/def_89.wolf.jenny.mp3",
+   "seconds": 0.67
+  },
+  "ruler": {
+   "id": "def_90",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "ruler",
+   "file": "en/def_90.ruler.jenny.mp3",
+   "seconds": 0.65
+  },
+  "balloon": {
+   "id": "def_91",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "balloon",
+   "file": "en/def_91.balloon.jenny.mp3",
+   "seconds": 0.7
+  },
+  "leopard": {
+   "id": "def_92",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "leopard",
+   "file": "en/def_92.leopard.jenny.mp3",
+   "seconds": 0.62
+  },
+  "fox": {
+   "id": "def_93",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "fox",
+   "file": "en/def_93.fox.jenny.mp3",
+   "seconds": 0.7
+  },
+  "pencil": {
+   "id": "def_94",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pencil",
+   "file": "en/def_94.pencil.jenny.mp3",
+   "seconds": 0.7
+  },
+  "flag": {
+   "id": "def_95",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "flag",
+   "file": "en/def_95.flag.jenny.mp3",
+   "seconds": 0.65
+  },
+  "boat": {
+   "id": "def_96",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "boat",
+   "file": "en/def_96.boat.jenny.mp3",
+   "seconds": 0.58
+  },
+  "box": {
+   "id": "def_97",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "box",
+   "file": "en/def_97.box.jenny.mp3",
+   "seconds": 0.65
+  },
+  "crate": {
+   "id": "def_97",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "crate",
+   "file": "en/def_97.crate.jenny.mp3",
+   "seconds": 0.62
+  },
+  "rock": {
+   "id": "def_98",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rock",
+   "file": "en/def_98.rock.jenny.mp3",
+   "seconds": 0.65
+  },
+  "salad": {
+   "id": "def_99",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "salad",
+   "file": "en/def_99.salad.jenny.mp3",
+   "seconds": 0.65
+  },
+  "ball": {
+   "id": "def_100",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "ball",
+   "file": "en/def_100.ball.jenny.mp3",
+   "seconds": 0.55
+  },
+  "pear": {
+   "id": "def_103",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pear",
+   "file": "en/def_103.pear.jenny.mp3",
+   "seconds": 0.58
+  },
+  "donkey": {
+   "id": "def_104",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "donkey",
+   "file": "en/def_104.donkey.jenny.mp3",
+   "seconds": 0.72
+  },
+  "shelf": {
+   "id": "def_105",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "shelf",
+   "file": "en/def_105.shelf.jenny.mp3",
+   "seconds": 0.65
+  },
+  "pig": {
+   "id": "def_106",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pig",
+   "file": "en/def_106.pig.jenny.mp3",
+   "seconds": 0.5
+  },
+  "hen": {
+   "id": "def_107",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "hen",
+   "file": "en/def_107.hen.jenny.mp3",
+   "seconds": 0.55
+  },
+  "chicken": {
+   "id": "def_107",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "chicken",
+   "file": "en/def_107.chicken.jenny.mp3",
+   "seconds": 0.65
+  },
+  "bus": {
+   "id": "def_108",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bus",
+   "file": "en/def_108.bus.jenny.mp3",
+   "seconds": 0.58
+  },
+  "pen": {
+   "id": "def_109",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pen",
+   "file": "en/def_109.pen.jenny.mp3",
+   "seconds": 0.58
+  },
+  "map": {
+   "id": "def_110",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "map",
+   "file": "en/def_110.map.jenny.mp3",
+   "seconds": 0.58
+  },
+  "jam": {
+   "id": "def_111",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "jam",
+   "file": "en/def_111.jam.jenny.mp3",
+   "seconds": 0.58
+  },
+  "net": {
+   "id": "def_112",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "net",
+   "file": "en/def_112.net.jenny.mp3",
+   "seconds": 0.65
+  },
+  "nut": {
+   "id": "def_113",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "nut",
+   "file": "en/def_113.nut.jenny.mp3",
+   "seconds": 0.62
+  },
+  "walnut": {
+   "id": "def_113",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "walnut",
+   "file": "en/def_113.walnut.jenny.mp3",
+   "seconds": 0.74
+  },
+  "bat": {
+   "id": "def_114",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bat",
+   "file": "en/def_114.bat.jenny.mp3",
+   "seconds": 0.6
+  },
+  "pan": {
+   "id": "def_115",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "pan",
+   "file": "en/def_115.pan.jenny.mp3",
+   "seconds": 0.62
+  },
+  "fan": {
+   "id": "def_116",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "fan",
+   "file": "en/def_116.fan.jenny.mp3",
+   "seconds": 0.65
+  },
+  "jug": {
+   "id": "def_117",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "jug",
+   "file": "en/def_117.jug.jenny.mp3",
+   "seconds": 0.55
+  },
+  "bug": {
+   "id": "def_118",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bug",
+   "file": "en/def_118.bug.jenny.mp3",
+   "seconds": 0.53
+  },
+  "beetle": {
+   "id": "def_118",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "beetle",
+   "file": "en/def_118.beetle.jenny.mp3",
+   "seconds": 0.58
+  },
+  "bin": {
+   "id": "def_119",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bin",
+   "file": "en/def_119.bin.jenny.mp3",
+   "seconds": 0.53
+  },
+  "rug": {
+   "id": "def_120",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "rug",
+   "file": "en/def_120.rug.jenny.mp3",
+   "seconds": 0.58
+  },
+  "can": {
+   "id": "def_121",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "can",
+   "file": "en/def_121.can.jenny.mp3",
+   "seconds": 0.58
+  },
+  "top": {
+   "id": "def_122",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "top",
+   "file": "en/def_122.top.jenny.mp3",
+   "seconds": 0.53
+  },
+  "tub": {
+   "id": "def_123",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "tub",
+   "file": "en/def_123.tub.jenny.mp3",
+   "seconds": 0.53
+  },
+  "bathtub": {
+   "id": "def_123",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bathtub",
+   "file": "en/def_123.bathtub.jenny.mp3",
+   "seconds": 0.74
+  },
+  "duck": {
+   "id": "def_124",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "duck",
+   "file": "en/def_124.duck.jenny.mp3",
+   "seconds": 0.58
+  },
+  "bell": {
+   "id": "def_125",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "bell",
+   "file": "en/def_125.bell.jenny.mp3",
+   "seconds": 0.53
+  },
+  "ring": {
+   "id": "def_126",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "ring",
+   "file": "en/def_126.ring.jenny.mp3",
+   "seconds": 0.55
+  },
+  "drum": {
+   "id": "def_127",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "drum",
+   "file": "en/def_127.drum.jenny.mp3",
+   "seconds": 0.6
+  },
+  "tent": {
+   "id": "def_128",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "tent",
+   "file": "en/def_128.tent.jenny.mp3",
+   "seconds": 0.6
+  },
+  "nest": {
+   "id": "def_129",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "nest",
+   "file": "en/def_129.nest.jenny.mp3",
+   "seconds": 0.67
+  },
+  "truck": {
+   "id": "def_130",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "truck",
+   "file": "en/def_130.truck.jenny.mp3",
+   "seconds": 0.62
+  },
+  "crab": {
+   "id": "def_131",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "crab",
+   "file": "en/def_131.crab.jenny.mp3",
+   "seconds": 0.58
+  },
+  "ant": {
+   "id": "def_132",
+   "voice": "en-US-JennyNeural",
+   "variant": "plain",
+   "say": "ant",
+   "file": "en/def_132.ant.jenny.mp3",
+   "seconds": 0.58
+  }
+ },
+ "en-m": {
+  "dog": {
+   "id": "def_01",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "dog",
+   "file": "en/def_01.dog.guy.mp3",
+   "seconds": 0.62
+  },
+  "cat": {
+   "id": "def_02",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "cat",
+   "file": "en/def_02.cat.guy.mp3",
+   "seconds": 0.65
+  },
+  "bird": {
+   "id": "def_03",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bird",
+   "file": "en/def_03.bird.guy.mp3",
+   "seconds": 0.6
+  },
+  "fish": {
+   "id": "def_04",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "fish",
+   "file": "en/def_04.fish.guy.mp3",
+   "seconds": 0.65
+  },
+  "elephant": {
+   "id": "def_05",
+   "voice": "en-US-GuyNeural",
+   "variant": "dot",
+   "say": "Elephant.",
+   "file": "en/def_05.elephant.guy_dot.mp3",
+   "seconds": 0.86
+  },
+  "rabbit": {
+   "id": "def_06",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rabbit",
+   "file": "en/def_06.rabbit.guy.mp3",
+   "seconds": 0.74
+  },
+  "horse": {
+   "id": "def_07",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "horse",
+   "file": "en/def_07.horse.guy.mp3",
+   "seconds": 0.65
+  },
+  "cow": {
+   "id": "def_08",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "cow",
+   "file": "en/def_08.cow.guy.mp3",
+   "seconds": 0.55
+  },
+  "sheep": {
+   "id": "def_09",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "sheep",
+   "file": "en/def_09.sheep.guy.mp3",
+   "seconds": 0.6
+  },
+  "snake": {
+   "id": "def_10",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "snake",
+   "file": "en/def_10.snake.guy.mp3",
+   "seconds": 0.74
+  },
+  "book": {
+   "id": "def_11",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "book",
+   "file": "en/def_11.book.guy.mp3",
+   "seconds": 0.55
+  },
+  "chair": {
+   "id": "def_12",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "chair",
+   "file": "en/def_12.chair.guy.mp3",
+   "seconds": 0.67
+  },
+  "table": {
+   "id": "def_13",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "table",
+   "file": "en/def_13.table.guy.mp3",
+   "seconds": 0.67
+  },
+  "house": {
+   "id": "def_14",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "house",
+   "file": "en/def_14.house.guy.mp3",
+   "seconds": 0.62
+  },
+  "cup": {
+   "id": "def_15",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "cup",
+   "file": "en/def_15.cup.guy.mp3",
+   "seconds": 0.55
+  },
+  "bed": {
+   "id": "def_16",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bed",
+   "file": "en/def_16.bed.guy.mp3",
+   "seconds": 0.55
+  },
+  "lamp": {
+   "id": "def_17",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "lamp",
+   "file": "en/def_17.lamp.guy.mp3",
+   "seconds": 0.62
+  },
+  "clock": {
+   "id": "def_18",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "clock",
+   "file": "en/def_18.clock.guy.mp3",
+   "seconds": 0.65
+  },
+  "bag": {
+   "id": "def_19",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bag",
+   "file": "en/def_19.bag.guy.mp3",
+   "seconds": 0.62
+  },
+  "backpack": {
+   "id": "def_19",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "backpack",
+   "file": "en/def_19.backpack.guy.mp3",
+   "seconds": 0.79
+  },
+  "door": {
+   "id": "def_20",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "door",
+   "file": "en/def_20.door.guy.mp3",
+   "seconds": 0.6
+  },
+  "sun": {
+   "id": "def_21",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "sun",
+   "file": "en/def_21.sun.guy.mp3",
+   "seconds": 0.67
+  },
+  "moon": {
+   "id": "def_22",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "moon",
+   "file": "en/def_22.moon.guy.mp3",
+   "seconds": 0.67
+  },
+  "star": {
+   "id": "def_23",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "star",
+   "file": "en/def_23.star.guy.mp3",
+   "seconds": 0.74
+  },
+  "tree": {
+   "id": "def_24",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "tree",
+   "file": "en/def_24.tree.guy.mp3",
+   "seconds": 0.65
+  },
+  "flower": {
+   "id": "def_25",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "flower",
+   "file": "en/def_25.flower.guy.mp3",
+   "seconds": 0.77
+  },
+  "clouds": {
+   "id": "def_26",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "clouds",
+   "file": "en/def_26.clouds.guy.mp3",
+   "seconds": 0.77
+  },
+  "mountain": {
+   "id": "def_27",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "mountain",
+   "file": "en/def_27.mountain.guy.mp3",
+   "seconds": 0.79
+  },
+  "sea": {
+   "id": "def_28",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "sea",
+   "file": "en/def_28.sea.guy.mp3",
+   "seconds": 0.67
+  },
+  "rain": {
+   "id": "def_29",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rain",
+   "file": "en/def_29.rain.guy.mp3",
+   "seconds": 0.7
+  },
+  "fire": {
+   "id": "def_30",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "fire",
+   "file": "en/def_30.fire.guy.mp3",
+   "seconds": 0.7
+  },
+  "apple": {
+   "id": "def_31",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "apple",
+   "file": "en/def_31.apple.guy.mp3",
+   "seconds": 0.67
+  },
+  "banana": {
+   "id": "def_32",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "banana",
+   "file": "en/def_32.banana.guy.mp3",
+   "seconds": 0.77
+  },
+  "bread": {
+   "id": "def_33",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bread",
+   "file": "en/def_33.bread.guy.mp3",
+   "seconds": 0.62
+  },
+  "cake": {
+   "id": "def_34",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "cake",
+   "file": "en/def_34.cake.guy.mp3",
+   "seconds": 0.65
+  },
+  "carrot": {
+   "id": "def_35",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "carrot",
+   "file": "en/def_35.carrot.guy.mp3",
+   "seconds": 0.7
+  },
+  "egg": {
+   "id": "def_36",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "egg",
+   "file": "en/def_36.egg.guy.mp3",
+   "seconds": 0.53
+  },
+  "strawberry": {
+   "id": "def_38",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "strawberry",
+   "file": "en/def_38.strawberry.guy.mp3",
+   "seconds": 0.86
+  },
+  "grapes": {
+   "id": "def_39",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "grapes",
+   "file": "en/def_39.grapes.guy.mp3",
+   "seconds": 0.72
+  },
+  "watermelon": {
+   "id": "def_40",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "watermelon",
+   "file": "en/def_40.watermelon.guy.mp3",
+   "seconds": 0.94
+  },
+  "hand": {
+   "id": "def_41",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "hand",
+   "file": "en/def_41.hand.guy.mp3",
+   "seconds": 0.65
+  },
+  "foot": {
+   "id": "def_42",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "foot",
+   "file": "en/def_42.foot.guy.mp3",
+   "seconds": 0.6
+  },
+  "eye": {
+   "id": "def_43",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "eye",
+   "file": "en/def_43.eye.guy.mp3",
+   "seconds": 0.53
+  },
+  "nose": {
+   "id": "def_44",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "nose",
+   "file": "en/def_44.nose.guy.mp3",
+   "seconds": 0.77
+  },
+  "mouth": {
+   "id": "def_45",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "mouth",
+   "file": "en/def_45.mouth.guy.mp3",
+   "seconds": 0.65
+  },
+  "head": {
+   "id": "def_46",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "head",
+   "file": "en/def_46.head.guy.mp3",
+   "seconds": 0.6
+  },
+  "ear": {
+   "id": "def_47",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "ear",
+   "file": "en/def_47.ear.guy.mp3",
+   "seconds": 0.6
+  },
+  "tooth": {
+   "id": "def_48",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "tooth",
+   "file": "en/def_48.tooth.guy.mp3",
+   "seconds": 0.65
+  },
+  "heart": {
+   "id": "def_49",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "heart",
+   "file": "en/def_49.heart.guy.mp3",
+   "seconds": 0.65
+  },
+  "finger": {
+   "id": "def_50",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "finger",
+   "file": "en/def_50.finger.guy.mp3",
+   "seconds": 0.7
+  },
+  "turtle": {
+   "id": "def_51",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "turtle",
+   "file": "en/def_51.turtle.andrew.mp3",
+   "seconds": 0.5
+  },
+  "butterfly": {
+   "id": "def_52",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "butterfly",
+   "file": "en/def_52.butterfly.guy.mp3",
+   "seconds": 0.89
+  },
+  "mouse": {
+   "id": "def_53",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "mouse",
+   "file": "en/def_53.mouse.guy.mp3",
+   "seconds": 0.72
+  },
+  "bear": {
+   "id": "def_54",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bear",
+   "file": "en/def_54.bear.guy.mp3",
+   "seconds": 0.6
+  },
+  "camel": {
+   "id": "def_55",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "camel",
+   "file": "en/def_55.camel.guy.mp3",
+   "seconds": 0.72
+  },
+  "frog": {
+   "id": "def_56",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "frog",
+   "file": "en/def_56.frog.guy.mp3",
+   "seconds": 0.72
+  },
+  "milk": {
+   "id": "def_57",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "milk",
+   "file": "en/def_57.milk.guy.mp3",
+   "seconds": 0.67
+  },
+  "honey": {
+   "id": "def_58",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "honey",
+   "file": "en/def_58.honey.guy.mp3",
+   "seconds": 0.6
+  },
+  "onion": {
+   "id": "def_59",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "onion",
+   "file": "en/def_59.onion.andrew.mp3",
+   "seconds": 0.48
+  },
+  "fork": {
+   "id": "def_60",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "fork",
+   "file": "en/def_60.fork.guy.mp3",
+   "seconds": 0.65
+  },
+  "plate": {
+   "id": "def_61",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "plate",
+   "file": "en/def_61.plate.guy.mp3",
+   "seconds": 0.62
+  },
+  "tap": {
+   "id": "def_62",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "tap",
+   "file": "en/def_62.tap.guy.mp3",
+   "seconds": 0.55
+  },
+  "faucet": {
+   "id": "def_62",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "faucet",
+   "file": "en/def_62.faucet.guy.mp3",
+   "seconds": 0.77
+  },
+  "comb": {
+   "id": "def_63",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "comb",
+   "file": "en/def_63.comb.guy.mp3",
+   "seconds": 0.6
+  },
+  "brush": {
+   "id": "def_64",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "brush",
+   "file": "en/def_64.brush.guy.mp3",
+   "seconds": 0.74
+  },
+  "rainbow": {
+   "id": "def_65",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rainbow",
+   "file": "en/def_65.rainbow.guy.mp3",
+   "seconds": 0.82
+  },
+  "bridge": {
+   "id": "def_66",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bridge",
+   "file": "en/def_66.bridge.guy.mp3",
+   "seconds": 0.67
+  },
+  "train": {
+   "id": "def_67",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "train",
+   "file": "en/def_67.train.guy.mp3",
+   "seconds": 0.72
+  },
+  "shoe": {
+   "id": "def_68",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "shoe",
+   "file": "en/def_68.shoe.guy.mp3",
+   "seconds": 0.65
+  },
+  "sock": {
+   "id": "def_69",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "sock",
+   "file": "en/def_69.sock.guy.mp3",
+   "seconds": 0.65
+  },
+  "monkey": {
+   "id": "def_70",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "monkey",
+   "file": "en/def_70.monkey.guy.mp3",
+   "seconds": 0.67
+  },
+  "crocodile": {
+   "id": "def_71",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "crocodile",
+   "file": "en/def_71.crocodile.guy.mp3",
+   "seconds": 0.94
+  },
+  "pizza": {
+   "id": "def_72",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pizza",
+   "file": "en/def_72.pizza.guy.mp3",
+   "seconds": 0.72
+  },
+  "rice": {
+   "id": "def_73",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rice",
+   "file": "en/def_73.rice.guy.mp3",
+   "seconds": 0.7
+  },
+  "melon": {
+   "id": "def_74",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "melon",
+   "file": "en/def_74.melon.guy.mp3",
+   "seconds": 0.72
+  },
+  "cookie": {
+   "id": "def_75",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "cookie",
+   "file": "en/def_75.cookie.andrew.mp3",
+   "seconds": 0.48
+  },
+  "biscuit": {
+   "id": "def_75",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "biscuit",
+   "file": "en/def_75.biscuit.guy.mp3",
+   "seconds": 0.74
+  },
+  "lemon": {
+   "id": "def_76",
+   "voice": "en-US-GuyNeural",
+   "variant": "dot",
+   "say": "Lemon.",
+   "file": "en/def_76.lemon.guy_dot.mp3",
+   "seconds": 0.74
+  },
+  "lollipop": {
+   "id": "def_77",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "lollipop",
+   "file": "en/def_77.lollipop.guy.mp3",
+   "seconds": 0.91
+  },
+  "window": {
+   "id": "def_78",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "window",
+   "file": "en/def_78.window.guy.mp3",
+   "seconds": 0.72
+  },
+  "knife": {
+   "id": "def_79",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "knife",
+   "file": "en/def_79.knife.guy.mp3",
+   "seconds": 0.62
+  },
+  "pot": {
+   "id": "def_80",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pot",
+   "file": "en/def_80.pot.guy.mp3",
+   "seconds": 0.58
+  },
+  "doll": {
+   "id": "def_81",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "doll",
+   "file": "en/def_81.doll.guy.mp3",
+   "seconds": 0.6
+  },
+  "guitar": {
+   "id": "def_82",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "guitar",
+   "file": "en/def_82.guitar.guy.mp3",
+   "seconds": 0.74
+  },
+  "car": {
+   "id": "def_83",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "car",
+   "file": "en/def_83.car.guy.mp3",
+   "seconds": 0.62
+  },
+  "plane": {
+   "id": "def_84",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "plane",
+   "file": "en/def_84.plane.guy.mp3",
+   "seconds": 0.65
+  },
+  "hat": {
+   "id": "def_85",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "hat",
+   "file": "en/def_85.hat.guy.mp3",
+   "seconds": 0.55
+  },
+  "dress": {
+   "id": "def_86",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "dress",
+   "file": "en/def_86.dress.guy.mp3",
+   "seconds": 0.74
+  },
+  "leaf": {
+   "id": "def_87",
+   "voice": "en-US-GuyNeural",
+   "variant": "dot",
+   "say": "Leaf.",
+   "file": "en/def_87.leaf.guy_dot.mp3",
+   "seconds": 0.65
+  },
+  "button": {
+   "id": "def_88",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "button",
+   "file": "en/def_88.button.guy.mp3",
+   "seconds": 0.7
+  },
+  "wolf": {
+   "id": "def_89",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "wolf",
+   "file": "en/def_89.wolf.guy.mp3",
+   "seconds": 0.62
+  },
+  "ruler": {
+   "id": "def_90",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "ruler",
+   "file": "en/def_90.ruler.andrew.mp3",
+   "seconds": 0.5
+  },
+  "balloon": {
+   "id": "def_91",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "balloon",
+   "file": "en/def_91.balloon.andrew.mp3",
+   "seconds": 0.58
+  },
+  "leopard": {
+   "id": "def_92",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "leopard",
+   "file": "en/def_92.leopard.guy.mp3",
+   "seconds": 0.77
+  },
+  "fox": {
+   "id": "def_93",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "fox",
+   "file": "en/def_93.fox.guy.mp3",
+   "seconds": 0.7
+  },
+  "pencil": {
+   "id": "def_94",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pencil",
+   "file": "en/def_94.pencil.guy.mp3",
+   "seconds": 0.82
+  },
+  "flag": {
+   "id": "def_95",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "flag",
+   "file": "en/def_95.flag.guy.mp3",
+   "seconds": 0.7
+  },
+  "boat": {
+   "id": "def_96",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "boat",
+   "file": "en/def_96.boat.guy.mp3",
+   "seconds": 0.62
+  },
+  "box": {
+   "id": "def_97",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "box",
+   "file": "en/def_97.box.guy.mp3",
+   "seconds": 0.7
+  },
+  "crate": {
+   "id": "def_97",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "crate",
+   "file": "en/def_97.crate.guy.mp3",
+   "seconds": 0.67
+  },
+  "rock": {
+   "id": "def_98",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rock",
+   "file": "en/def_98.rock.guy.mp3",
+   "seconds": 0.6
+  },
+  "salad": {
+   "id": "def_99",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "salad",
+   "file": "en/def_99.salad.guy.mp3",
+   "seconds": 0.74
+  },
+  "ball": {
+   "id": "def_100",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "ball",
+   "file": "en/def_100.ball.guy.mp3",
+   "seconds": 0.58
+  },
+  "pear": {
+   "id": "def_103",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pear",
+   "file": "en/def_103.pear.guy.mp3",
+   "seconds": 0.58
+  },
+  "donkey": {
+   "id": "def_104",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "donkey",
+   "file": "en/def_104.donkey.guy.mp3",
+   "seconds": 0.67
+  },
+  "shelf": {
+   "id": "def_105",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "shelf",
+   "file": "en/def_105.shelf.guy.mp3",
+   "seconds": 0.67
+  },
+  "pig": {
+   "id": "def_106",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pig",
+   "file": "en/def_106.pig.guy.mp3",
+   "seconds": 0.6
+  },
+  "hen": {
+   "id": "def_107",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "hen",
+   "file": "en/def_107.hen.guy.mp3",
+   "seconds": 0.6
+  },
+  "chicken": {
+   "id": "def_107",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "chicken",
+   "file": "en/def_107.chicken.guy.mp3",
+   "seconds": 0.72
+  },
+  "bus": {
+   "id": "def_108",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bus",
+   "file": "en/def_108.bus.guy.mp3",
+   "seconds": 0.62
+  },
+  "pen": {
+   "id": "def_109",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pen",
+   "file": "en/def_109.pen.guy.mp3",
+   "seconds": 0.62
+  },
+  "map": {
+   "id": "def_110",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "map",
+   "file": "en/def_110.map.guy.mp3",
+   "seconds": 0.58
+  },
+  "jam": {
+   "id": "def_111",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "jam",
+   "file": "en/def_111.jam.guy.mp3",
+   "seconds": 0.7
+  },
+  "net": {
+   "id": "def_112",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "net",
+   "file": "en/def_112.net.guy.mp3",
+   "seconds": 0.62
+  },
+  "nut": {
+   "id": "def_113",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "nut",
+   "file": "en/def_113.nut.guy.mp3",
+   "seconds": 0.65
+  },
+  "walnut": {
+   "id": "def_113",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "walnut",
+   "file": "en/def_113.walnut.guy.mp3",
+   "seconds": 0.84
+  },
+  "bat": {
+   "id": "def_114",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bat",
+   "file": "en/def_114.bat.guy.mp3",
+   "seconds": 0.58
+  },
+  "pan": {
+   "id": "def_115",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "pan",
+   "file": "en/def_115.pan.guy.mp3",
+   "seconds": 0.62
+  },
+  "fan": {
+   "id": "def_116",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "fan",
+   "file": "en/def_116.fan.guy.mp3",
+   "seconds": 0.67
+  },
+  "jug": {
+   "id": "def_117",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "jug",
+   "file": "en/def_117.jug.guy.mp3",
+   "seconds": 0.58
+  },
+  "bug": {
+   "id": "def_118",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bug",
+   "file": "en/def_118.bug.guy.mp3",
+   "seconds": 0.58
+  },
+  "beetle": {
+   "id": "def_118",
+   "voice": "en-US-AndrewNeural",
+   "variant": "plain",
+   "say": "beetle",
+   "file": "en/def_118.beetle.andrew.mp3",
+   "seconds": 0.5
+  },
+  "bin": {
+   "id": "def_119",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bin",
+   "file": "en/def_119.bin.guy.mp3",
+   "seconds": 0.62
+  },
+  "rug": {
+   "id": "def_120",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "rug",
+   "file": "en/def_120.rug.guy.mp3",
+   "seconds": 0.62
+  },
+  "can": {
+   "id": "def_121",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "can",
+   "file": "en/def_121.can.guy.mp3",
+   "seconds": 0.67
+  },
+  "top": {
+   "id": "def_122",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "top",
+   "file": "en/def_122.top.guy.mp3",
+   "seconds": 0.5
+  },
+  "tub": {
+   "id": "def_123",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "tub",
+   "file": "en/def_123.tub.guy.mp3",
+   "seconds": 0.6
+  },
+  "bathtub": {
+   "id": "def_123",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bathtub",
+   "file": "en/def_123.bathtub.guy.mp3",
+   "seconds": 0.91
+  },
+  "duck": {
+   "id": "def_124",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "duck",
+   "file": "en/def_124.duck.guy.mp3",
+   "seconds": 0.53
+  },
+  "bell": {
+   "id": "def_125",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "bell",
+   "file": "en/def_125.bell.guy.mp3",
+   "seconds": 0.58
+  },
+  "ring": {
+   "id": "def_126",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "ring",
+   "file": "en/def_126.ring.guy.mp3",
+   "seconds": 0.65
+  },
+  "drum": {
+   "id": "def_127",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "drum",
+   "file": "en/def_127.drum.guy.mp3",
+   "seconds": 0.67
+  },
+  "tent": {
+   "id": "def_128",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "tent",
+   "file": "en/def_128.tent.guy.mp3",
+   "seconds": 0.65
+  },
+  "nest": {
+   "id": "def_129",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "nest",
+   "file": "en/def_129.nest.guy.mp3",
+   "seconds": 0.65
+  },
+  "truck": {
+   "id": "def_130",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "truck",
+   "file": "en/def_130.truck.guy.mp3",
+   "seconds": 0.6
+  },
+  "crab": {
+   "id": "def_131",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "crab",
+   "file": "en/def_131.crab.guy.mp3",
+   "seconds": 0.7
+  },
+  "ant": {
+   "id": "def_132",
+   "voice": "en-US-GuyNeural",
+   "variant": "plain",
+   "say": "ant",
+   "file": "en/def_132.ant.guy.mp3",
+   "seconds": 0.62
+  }
+ }
+}

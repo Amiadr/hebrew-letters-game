@@ -32,7 +32,13 @@ let gameState = {
     // Session tracking (saved to history for the statistics screen)
     session: null,           // { id, startedAt, playerName, gameMode, settings }
     wordTrack: {},           // wordId → accumulated { timeMs, errors, hintShown, wrongPicks, letterErrors, attempts }
-    wordShownAt: 0           // timestamp when the current word was displayed
+    wordShownAt: 0,          // timestamp when the current word was displayed
+    // Language: 'he' (Hebrew) or 'en' (English words on the same pictures)
+    language: 'he',
+    enDialect: 'us',
+    enSpeech: true,
+    heSpeech: true,          // Hebrew read-aloud: on unless switched off
+    speechVoice: 'f'         // recorded voice: 'f' (female) | 'm' (male)
 };
 
 let successTimer = null;
@@ -51,8 +57,10 @@ function seededShuffle(arr, seed) {
 }
 
 function getDistractors(targetLetter, count) {
-    const confusable = CONFUSABLE_MAP[targetLetter] || [];
-    const pool = HEBREW_ALPHABET.filter(l => l !== targetLetter && !confusable.includes(l));
+    const english    = gameState.language === 'en';
+    const alphabet   = english ? EN_ALPHABET : HEBREW_ALPHABET;
+    const confusable = (english ? EN_CONFUSABLE_MAP : CONFUSABLE_MAP)[targetLetter] || [];
+    const pool = alphabet.filter(l => l !== targetLetter && !confusable.includes(l));
     return seededShuffle(pool, Math.floor(Date.now() / 10)).slice(0, count - 1);
 }
 
@@ -62,10 +70,10 @@ function getButtons(targetLetter, count) {
 
 // ===== WORD POOL — no-repeat across sessions =====
 // Tracks played word IDs in settings so words cycle fully before repeating.
-async function getNextSessionWords(active, wordsPerGame) {
+async function getNextSessionWords(active, wordsPerGame, playedKey = 'playedWordIds') {
     const target = Math.min(wordsPerGame, active.length);
 
-    let played = (await getSetting('playedWordIds')) || [];
+    let played = (await getSetting(playedKey)) || [];
     // Drop IDs that no longer exist in the active word list
     played = played.filter(id => active.some(w => w.id === id));
 
@@ -76,14 +84,14 @@ async function getNextSessionWords(active, wordsPerGame) {
     if (available.length < target) {
         played = [];
         available = [...active];
-        await setSetting('playedWordIds', []);
+        await setSetting(playedKey, []);
     }
 
     const seed = Math.floor(Date.now() / 1000);
     const session = seededShuffle(available, seed).slice(0, target);
 
     // Persist which words have now been scheduled
-    await setSetting('playedWordIds', [...played, ...session.map(w => w.id)]);
+    await setSetting(playedKey, [...played, ...session.map(w => w.id)]);
     return session;
 }
 
@@ -125,15 +133,35 @@ async function startGame() {
     const allWords = await getAllWords();
     const showSilent = await getSetting('showSilentLetterWords');
     const imageIds = await getAllImageIds();
-    const active = allWords.filter(w => {
+
+    // Language
+    gameState.language  = (await getSetting('language')) === 'en' ? 'en' : 'he';
+    gameState.enDialect = (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us';
+    gameState.enSpeech  = (await getSetting('enSpeech')) !== false;
+    gameState.heSpeech  = (await getSetting('heSpeech')) !== false;
+    gameState.speechVoice = speechGender(await getSetting('speechVoice'));
+    if (speechEnabled()) loadAudioPack(gameState.language, gameState.speechVoice);   // ready before the first word
+    const english    = gameState.language === 'en';
+    const enMaxLevel = (await getSetting('enMaxLevel')) ?? 1;
+
+    let active = allWords.filter(w => {
         if (w.active === false) return false;
-        if (!showSilent && w.hasSilentLetter === true) return false;
+        if (!english && !showSilent && w.hasSilentLetter === true) return false;
         if (!w.imageURL && !imageIds.has(w.id)) return false;
         return true;
     });
+    if (english) {
+        // Swap the Hebrew text for the English word expected at this level
+        active = active.map(w => {
+            const pick = pickEnglish(w, enMaxLevel, gameState.enDialect);
+            return pick ? { ...w, word: pick.text, heWord: w.word, enLevel: pick.level } : null;
+        }).filter(Boolean);
+    }
     if (active.length === 0) {
         showScreen('screen-start');
-        alert('אין מילים זמינות. נסה לשנות את הגדרת "מילים עם אות שקטה" בהגדרות.');
+        alert(english
+            ? 'אין מילים זמינות באנגלית ברמה שנבחרה. נסה להעלות את רמת המילים.'
+            : 'אין מילים זמינות. נסה לשנות את הגדרת "מילים עם אות שקטה" בהגדרות.');
         return;
     }
 
@@ -145,7 +173,8 @@ async function startGame() {
         return;
     }
 
-    gameState.sessionWords = await getNextSessionWords(active, wordsPerGame);
+    gameState.sessionWords = await getNextSessionWords(active, wordsPerGame,
+        english ? 'playedWordIds_en' : 'playedWordIds');
     gameState.currentWordIndex = 0;
     gameState.skippedWordIds = new Set();
 
@@ -154,7 +183,11 @@ async function startGame() {
         startedAt:  Date.now(),
         playerName: gameState.playerName,
         gameMode:   gameState.gameMode,
+        language:   gameState.language,
         settings: {
+            enMaxLevel:       english ? enMaxLevel : undefined,
+            enDialect:        english ? gameState.enDialect : undefined,
+            speech:           speechEnabled(),
             buttonsCount:     gameState.buttonsCount,
             hintEnabled:      gameState.hintEnabled,
             hintAfterErrors:  gameState.hintAfterErrors,
@@ -206,12 +239,14 @@ async function saveGameSession(completed) {
         durationMs:  endedAt - ses.startedAt,
         playerName:  ses.playerName || '',
         gameMode:    ses.gameMode,
+        language:    ses.language || 'he',
         settings:    ses.settings,
         completed:   !!completed,
         wordsPlanned: gameState.sessionWords.length,
         words: gameState.wordStats.map(s => ({
             wordId:       s.wordId,
             word:         s.word,
+            heWord:       s.heWord,
             category:     s.category,
             mode:         s.mode,
             timeMs:       s.timeMs,
@@ -274,8 +309,16 @@ function showCurrentWord() {
     }
 
     // Category
+    const english = gameState.language === 'en';
     document.getElementById('category-icon').textContent = word.categoryIcon || '📦';
-    document.getElementById('category-name').textContent = word.category || '';
+    document.getElementById('category-name').textContent =
+        (english && EN_CATEGORY_NAMES[word.category]) || word.category || '';
+
+    // Text direction of the word itself (the interface stays right-to-left)
+    const dir = english ? 'ltr' : 'rtl';
+    document.getElementById('word-slots').style.direction           = dir;
+    document.getElementById('reading-word-display').style.direction = dir;
+    document.getElementById('popup-word-label').style.direction     = dir;
 
     // Resolve mode for this word
     gameState.currentWordMode = gameState.gameMode === 'mixed'
@@ -288,6 +331,13 @@ function showCurrentWord() {
     document.getElementById('reading-word-display').style.display  = reading ? '' : 'none';
     document.getElementById('image-choices').style.display         = reading ? '' : 'none';
 
+    // "Hear the word" — only when building a word (in reading mode the child should read it).
+    // The word is never said by itself: the child taps when he wants to hear it.
+    const speakBtn = document.getElementById('speak-word-btn');
+    if (speakBtn) speakBtn.style.display = (speechEnabled() && !reading) ? '' : 'none';
+    // The picture itself says the word too: a bigger target for a small finger
+    document.getElementById('word-image').classList.toggle('speaks', speechEnabled());
+
     if (reading) {
         renderReadingWord(word);
         return;
@@ -297,6 +347,21 @@ function showCurrentWord() {
     loadWordImage(word);
     renderWordSlots();
     renderLetterButtons();
+}
+
+// Is the word read aloud in this game? Each language has its own setting.
+function speechEnabled() {
+    return gameState.language === 'en' ? gameState.enSpeech : gameState.heSpeech;
+}
+
+function speakWord(word) {
+    if (!word || !speechEnabled()) return;
+    // The recording of the word; the device voice for a word that has none
+    sayWord(gameState.language === 'en' ? 'en' : 'he', word, gameState.speechVoice, gameState.enDialect);
+}
+
+function speakCurrentWord() {
+    speakWord(gameState.sessionWords[gameState.currentWordIndex]);
 }
 
 // ===== READING MODE =====
@@ -493,6 +558,7 @@ async function showWordSuccess() {
     gameState.wordStats.push({
         wordId:       word.id,
         word:         word.word,
+        heWord:       word.heWord,
         category:     word.category     || '',
         categoryIcon: word.categoryIcon || '📦',
         errors:       tr.errors,
@@ -506,7 +572,14 @@ async function showWordSuccess() {
 
     // Personalised greeting
     const name = gameState.playerName;
-    document.getElementById('popup-congrats-text').textContent = name ? `כל הכבוד, ${name}!` : 'כל הכבוד!';
+    const english = gameState.language === 'en';
+    document.getElementById('popup-congrats-text').textContent = english
+        ? (name ? `Great job, ${name}!` : 'Great job!')
+        : (name ? `כל הכבוד, ${name}!` : 'כל הכבוד!');
+    // The solved word can be heard by tapping it or its picture (in both modes)
+    const popupSpeak = document.getElementById('popup-speak-btn');
+    if (popupSpeak) popupSpeak.style.display = speechEnabled() ? '' : 'none';
+    document.getElementById('popup-word-display').classList.toggle('speaks', speechEnabled());
 
     // Populate word + image in popup
     document.getElementById('popup-word-label').textContent = word.word;
@@ -557,7 +630,9 @@ function showEndScreen() {
     saveGameSession(true);
     document.getElementById('end-score').textContent = gameState.sessionWords.length;
     const name = gameState.playerName;
-    document.getElementById('end-title-text').textContent = name ? `כל הכבוד, ${name}!` : 'כל הכבוד!';
+    document.getElementById('end-title-text').textContent = gameState.language === 'en'
+        ? (name ? `Great job, ${name}!` : 'Great job!')
+        : (name ? `כל הכבוד, ${name}!` : 'כל הכבוד!');
     showScreen('screen-end');
     launchFireworks(6000);
 }
@@ -700,6 +775,40 @@ async function initStartScreen() {
     if (input) input.value = name;
     updateWordFilterLabel();
     updateGameModeUI((await getSetting('gameMode')) || 'letters');
+    updateLanguageUI((await getSetting('language')) === 'en' ? 'en' : 'he');
+}
+
+// ===== LANGUAGE =====
+function updateLanguageUI(lang) {
+    document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
+        btn.classList.toggle('active-mode', btn.dataset.lang === lang);
+    });
+    const enSection = document.getElementById('english-settings');
+    if (enSection) enSection.style.opacity = lang === 'en' ? '1' : '0.55';
+}
+
+async function setLanguage(lang) {
+    lang = lang === 'en' ? 'en' : 'he';
+    await setSetting('language', lang);
+    updateLanguageUI(lang);
+    updateWordFilterLabel();
+    if (document.querySelector('#screen-admin.active') && typeof showAdminToast === 'function')
+        showAdminToast(lang === 'en' ? 'שפת המשחק: אנגלית' : 'שפת המשחק: עברית');
+}
+
+async function setEnMaxLevel(level) {
+    level = Math.min(3, Math.max(1, parseInt(level) || 1));
+    await setSetting('enMaxLevel', level);
+    updateEnLevelUI(level);
+    updateWordFilterLabel();
+    if (document.querySelector('#screen-admin.active') && typeof showAdminToast === 'function')
+        showAdminToast('אנגלית: ' + EN_LEVEL_LABELS[level]);
+}
+
+function updateEnLevelUI(level) {
+    document.querySelectorAll('[data-enlevel]').forEach(btn => {
+        btn.classList.toggle('active-preset', parseInt(btn.dataset.enlevel) === level);
+    });
 }
 
 // ===== GAME MODE =====
@@ -724,12 +833,25 @@ async function savePlayerName(val) {
 }
 
 async function updateWordFilterLabel() {
-    const showSilent = await getSetting('showSilentLetterWords');
     const label = document.getElementById('word-filter-label');
-    if (label) label.textContent = showSilent ? 'סינון מילים: הגייה מפורשת + אות שקטה' : 'סינון מילים: הגייה מפורשת בלבד';
+    if (!label) return;
+    if ((await getSetting('language')) === 'en') {
+        const level = (await getSetting('enMaxLevel')) ?? 1;
+        label.textContent = 'מילים באנגלית: ' + EN_LEVEL_LABELS[level];
+        updateEnLevelUI(level);
+        return;
+    }
+    const showSilent = await getSetting('showSilentLetterWords');
+    label.textContent = showSilent ? 'סינון מילים: הגייה מפורשת + אות שקטה' : 'סינון מילים: הגייה מפורשת בלבד';
 }
 
 async function openWordFilterPopup() {
+    const english = (await getSetting('language')) === 'en';
+    const heBlock = document.getElementById('word-filter-he');
+    const enBlock = document.getElementById('word-filter-en');
+    if (heBlock) heBlock.style.display = english ? 'none' : '';
+    if (enBlock) enBlock.style.display = english ? '' : 'none';
+    if (english) updateEnLevelUI((await getSetting('enMaxLevel')) ?? 1);
     const showSilent = await getSetting('showSilentLetterWords');
     const toggle = document.getElementById('word-filter-popup-toggle');
     if (toggle) toggle.checked = showSilent === true;
@@ -800,7 +922,7 @@ function showParentReport() {
                 ? ' <span title="מצב קריאה" style="font-size:.75rem;background:#E3F2FD;color:#1565C0;border-radius:6px;padding:2px 6px;">📖</span>'
                 : '';
             html += `<tr>
-                <td><strong>${s.categoryIcon} ${s.word}</strong>${modeBadge}${skippedBadge}</td>
+                <td><strong>${s.categoryIcon} ${s.word}</strong>${s.heWord ? ` <span style="color:#999;font-size:.85em;">(${s.heWord})</span>` : ''}${modeBadge}${skippedBadge}</td>
                 <td>${s.category}</td>
                 <td style="color:${errColor}; font-weight:bold;">${s.errors}</td>
                 <td style="color:#666;">${formatSeconds(s.timeMs)}</td>

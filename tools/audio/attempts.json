@@ -1,0 +1,1379 @@
+{
+ "he": {
+  "def_25": [
+   {
+    "key": "bare",
+    "label": "ניקוד בלי דגשים",
+    "say": "פֶרַח"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "פֶּרַח."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "פרח."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "פרח",
+    "ipa": "ˈpeʁaχ"
+   }
+  ],
+  "def_33": [
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "לֶחֶם."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "לחם."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "לחם",
+    "ipa": "ˈleχem"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "לחם",
+    "ipa": "ˈlɛ.χɛm"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד חלקי",
+    "say": "לֶחם"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "לחם!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "לחם",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "לֶחֶם",
+    "rate": "-20%"
+   },
+   {
+    "key": "ipa3",
+    "label": "תעתיק פונטי, גרסה ג",
+    "say": "לחם",
+    "ipa": "ˈlɛː.χɛm"
+   },
+   {
+    "key": "ipa4",
+    "label": "תעתיק פונטי, גרסה ד",
+    "say": "לחם",
+    "ipa": "ˈlɛ.χəm"
+   },
+   {
+    "key": "ipa5",
+    "label": "תעתיק פונטי, גרסה ה",
+    "say": "לחם",
+    "ipa": "ˈleːχem"
+   },
+   {
+    "key": "ole",
+    "label": "ניקוד עם סימן הטעמה",
+    "say": "לֶ֫חֶם"
+   },
+   {
+    "key": "meteg",
+    "label": "ניקוד עם מתג",
+    "say": "לֶֽחֶם"
+   },
+   {
+    "key": "ctx",
+    "label": "בתוך משפט: \"זה לחם\"",
+    "say": "לחם.",
+    "prefix": "זה"
+   },
+   {
+    "key": "ipaflip",
+    "label": "תעתיק, הטעמה הפוכה",
+    "say": "לחם",
+    "ipa": "lɛ.ˈχɛm"
+   },
+   {
+    "key": "ipanone",
+    "label": "תעתיק בלי הטעמה",
+    "say": "לחם",
+    "ipa": "lɛχɛm"
+   },
+   {
+    "key": "ipalong",
+    "label": "תעתיק, הברה ארוכה",
+    "say": "לחם",
+    "ipa": "lɛːχɛm"
+   },
+   {
+    "key": "ctx2",
+    "label": "תחילת משפט: \"לחם, וחמאה\"",
+    "say": "לחם,",
+    "suffix": "וחמאה."
+   },
+   {
+    "key": "sent1",
+    "label": "משפט רצוף: \"לחם טרי\"",
+    "say": "לחם טרי.",
+    "keep": "first"
+   },
+   {
+    "key": "sent2",
+    "label": "משפט רצוף: \"לחם קלוי\"",
+    "say": "לחם קלוי.",
+    "keep": "first"
+   },
+   {
+    "key": "sent3",
+    "label": "משפט רצוף: \"רק לחם\"",
+    "say": "רק לחם.",
+    "keep": "last"
+   },
+   {
+    "key": "sent4",
+    "label": "משפט רצוף: \"זה לחם\"",
+    "say": "זה לחם.",
+    "keep": "last"
+   },
+   {
+    "key": "c1",
+    "label": "מועמד 1",
+    "say": "לחם",
+    "ipa": "ˈle.χem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c1p",
+    "label": "מועמד 1 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈle.χem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c2",
+    "label": "מועמד 2",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c2p",
+    "label": "מועמד 2 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c3",
+    "label": "מועמד 3",
+    "say": "לחם",
+    "ipa": "leˈχem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c3p",
+    "label": "מועמד 3 עם נקודה",
+    "say": "לחם",
+    "ipa": "leˈχem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c4",
+    "label": "הברה ראשונה ארוכה",
+    "say": "לחם",
+    "ipa": "leːˈχem",
+    "after": ""
+   },
+   {
+    "key": "c4p",
+    "label": "מועמד 4 עם נקודה",
+    "say": "לחם",
+    "ipa": "leːˈχem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c5",
+    "label": "מועמד 5",
+    "say": "לחם",
+    "ipa": "ˈle.e.χem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c5p",
+    "label": "מועמד 5 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈle.e.χem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c6",
+    "label": "מועמד 6",
+    "say": "לחם",
+    "ipa": "ˈle.xem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c6p",
+    "label": "מועמד 6 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈle.xem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c7",
+    "label": "מועמד 7",
+    "say": "לחם",
+    "ipa": "ˈleː.xem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c7p",
+    "label": "מועמד 7 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleː.xem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c8",
+    "label": "מועמד 8",
+    "say": "לחם",
+    "ipa": "ˈleːː.χem",
+    "after": "",
+    "hidden": true
+   },
+   {
+    "key": "c8p",
+    "label": "מועמד 8 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleːː.χem",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c9",
+    "label": "הברה שנייה מקוצרת",
+    "say": "לחם",
+    "ipa": "ˈleː.χm",
+    "after": ""
+   },
+   {
+    "key": "c9p",
+    "label": "מועמד 9 עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleː.χm",
+    "after": ".",
+    "hidden": true
+   },
+   {
+    "key": "c2r",
+    "label": "מועמד 2, טווח צר",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": "",
+    "range": "-60%",
+    "hidden": true
+   },
+   {
+    "key": "c2s",
+    "label": "מועמד 2, איטי",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": "",
+    "rate": "-15%",
+    "hidden": true
+   },
+   {
+    "key": "c2rp",
+    "label": "מועמד 2, טווח צר עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": ".",
+    "range": "-60%",
+    "hidden": true
+   },
+   {
+    "key": "c2sp",
+    "label": "מועמד 2, איטי עם נקודה",
+    "say": "לחם",
+    "ipa": "ˈleː.χem",
+    "after": ".",
+    "rate": "-15%",
+    "hidden": true
+   },
+   {
+    "label": "הברה שנייה מקוצרת, גרסה קצרה",
+    "say": "לחם",
+    "hidden": [
+     "avri"
+    ],
+    "key": "d1",
+    "ipa": "ˈle.χm"
+   },
+   {
+    "label": "מועמד d2",
+    "say": "לחם",
+    "hidden": true,
+    "key": "d2",
+    "ipa": "ˈleːː.χm"
+   },
+   {
+    "label": "מועמד d3",
+    "say": "לחם",
+    "hidden": true,
+    "key": "d3",
+    "ipa": "ˈleː.χm",
+    "rate": "-15%"
+   },
+   {
+    "label": "מועמד d4",
+    "say": "לחם",
+    "hidden": true,
+    "key": "d4",
+    "ipa": "ˈle.χm",
+    "rate": "-15%"
+   },
+   {
+    "label": "שנייה נמוכה ושקטה",
+    "say": "לחם",
+    "key": "s1",
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-40%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "label": "ראשונה ארוכה וגבוהה, שנייה נמוכה ושקטה",
+    "say": "לחם",
+    "hidden": [
+     "avri"
+    ],
+    "key": "s2",
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='leː'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-40%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "label": "מועמד s3",
+    "say": "לחם",
+    "hidden": true,
+    "key": "s3",
+    "ssml": "<prosody pitch='+15%'><phoneme alphabet='ipa' ph='leː'>לֶ</phoneme></prosody><prosody pitch='-20%' volume='-50%' rate='+35%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "label": "שנייה נמוכה מאוד ושקטה",
+    "say": "לחם",
+    "key": "s4",
+    "ssml": "<phoneme alphabet='ipa' ph='le'>לֶ</phoneme><prosody pitch='-20%' volume='-50%' rate='+30%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "label": "מועמד s5",
+    "say": "לחם",
+    "hidden": true,
+    "key": "s5",
+    "ssml": "<prosody pitch='+8%'>לֶ</prosody><prosody pitch='-15%' volume='-40%' rate='+20%'>חֶם</prosody>"
+   },
+   {
+    "label": "מועמד s6",
+    "say": "לחם",
+    "hidden": true,
+    "key": "s6",
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='leː'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-40%'><phoneme alphabet='ipa' ph='χm'>חֶם</phoneme></prosody>"
+   },
+   {
+    "label": "מועמד s7",
+    "say": "לחם",
+    "hidden": true,
+    "key": "s7",
+    "ssml": "<prosody pitch='-8%'><phoneme alphabet='ipa' ph='ˈleː.χem'>לחם</phoneme></prosody>"
+   },
+   {
+    "label": "מועמד s8",
+    "say": "לחם",
+    "hidden": true,
+    "key": "s8",
+    "ssml": "<prosody pitch='+10%' rate='-20%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-12%' volume='-30%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g1",
+    "label": "מועמד g1",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-25%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g2",
+    "label": "מועמד g2",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-20%' volume='-40%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g3",
+    "label": "חדש: ראשונה גבוהה ואיטית, שנייה נמוכה",
+    "say": "לחם",
+    "hidden": [
+     "avri"
+    ],
+    "ssml": "<prosody pitch='+12%' rate='-15%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-30%' rate='+10%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g4",
+    "label": "חדש: ראשונה גבוהה יותר, שנייה נמוכה",
+    "say": "לחם",
+    "hidden": [
+     "hila"
+    ],
+    "ssml": "<prosody pitch='+15%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-25%' volume='-30%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g5",
+    "label": "מועמד g5",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<phoneme alphabet='ipa' ph='le'>לֶ</phoneme><prosody pitch='-20%' volume='-30%' rate='+15%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g6",
+    "label": "מועמד g6",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+8%' volume='+20%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-30%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g7",
+    "label": "חדש: ראשונה ארוכה, שנייה נמוכה ומהירה",
+    "say": "לחם",
+    "hidden": [
+     "hila"
+    ],
+    "ssml": "<prosody rate='-20%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-20%' volume='-40%' rate='+30%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g8",
+    "label": "מועמד g8",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-40%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>."
+   },
+   {
+    "key": "g9",
+    "label": "מועמד g9",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-10%' volume='-20%' rate='+10%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g10",
+    "label": "מועמד g10",
+    "say": "לחם",
+    "hidden": true,
+    "ssml": "<prosody pitch='+20%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-15%' volume='-40%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g11",
+    "label": "חדש: ראשונה גבוהה, שנייה נמוכה מאוד",
+    "say": "לחם",
+    "hidden": [
+     "hila"
+    ],
+    "ssml": "<prosody pitch='+8%'><phoneme alphabet='ipa' ph='le'>לֶ</phoneme></prosody><prosody pitch='-3st' volume='-35%' rate='+25%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   },
+   {
+    "key": "g12",
+    "label": "חדש: ראשונה ארוכה מאוד, שנייה נמוכה",
+    "say": "לחם",
+    "ssml": "<phoneme alphabet='ipa' ph='leː'>לֶ</phoneme><prosody pitch='-20%' volume='-40%' rate='+20%'><phoneme alphabet='ipa' ph='χem'>חֶם</phoneme></prosody>"
+   }
+  ],
+  "def_35": [
+   {
+    "key": "soft",
+    "label": "ניקוד, דגש רק בבכ\"פ",
+    "say": "גֶזֶר",
+    "voices": [
+     "hila"
+    ]
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "גֶזֶר.",
+    "voices": [
+     "hila"
+    ]
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "גזר.",
+    "voices": [
+     "hila"
+    ]
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "גזר",
+    "ipa": "ˈɡezeʁ",
+    "voices": [
+     "hila"
+    ]
+   }
+  ],
+  "def_38": [
+   {
+    "key": "soft",
+    "label": "ניקוד, דגש רק בבכ\"פ",
+    "say": "תוּת"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "תוּת."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "תות."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "תות",
+    "ipa": "tut"
+   }
+  ],
+  "def_50": [
+   {
+    "key": "bare",
+    "label": "ניקוד בלי דגשים",
+    "say": "אֶצְבַע"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "אֶצְבַּע."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "אצבע."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "אצבע",
+    "ipa": "ʔetsˈba"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "אצבע",
+    "ipa": "ɛt͡s.ˈba"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד חלקי",
+    "say": "אֶצבע"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "אצבע!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "אצבע",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "אֶצְבַּע",
+    "rate": "-20%"
+   },
+   {
+    "key": "ipa3",
+    "label": "תעתיק פונטי, גרסה ג",
+    "say": "אצבע",
+    "ipa": "ʔɛts.ˈbaː"
+   },
+   {
+    "key": "ipa4",
+    "label": "תעתיק פונטי, גרסה ד",
+    "say": "אצבע",
+    "ipa": "ɛts.ˈba"
+   },
+   {
+    "key": "ipa5",
+    "label": "תעתיק פונטי, גרסה ה",
+    "say": "אצבע",
+    "ipa": "ʔɛ.t͡sˈba"
+   },
+   {
+    "key": "ole",
+    "label": "ניקוד עם סימן הטעמה",
+    "say": "אֶצְבַּ֫ע"
+   },
+   {
+    "key": "meteg",
+    "label": "ניקוד עם מתג",
+    "say": "אֶצְבַּֽע"
+   },
+   {
+    "key": "ctx",
+    "label": "בתוך משפט: \"זאת אצבע\"",
+    "say": "אצבע.",
+    "prefix": "זאת"
+   },
+   {
+    "key": "ipaflip",
+    "label": "תעתיק, הטעמה הפוכה",
+    "say": "אצבע",
+    "ipa": "ˈʔɛts.ba"
+   },
+   {
+    "key": "ipanone",
+    "label": "תעתיק בלי הטעמה",
+    "say": "אצבע",
+    "ipa": "ʔɛtsba"
+   },
+   {
+    "key": "ipalong",
+    "label": "תעתיק, הברה ארוכה",
+    "say": "אצבע",
+    "ipa": "ʔɛtsbaː"
+   },
+   {
+    "key": "ctx2",
+    "label": "תחילת משפט: \"אצבע, ויד\"",
+    "say": "אצבע,",
+    "suffix": "ויד."
+   }
+  ],
+  "def_68": [
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "נַעַל."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "נעל."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "נעל",
+    "ipa": "ˈnaʔal"
+   }
+  ],
+  "def_72": [
+   {
+    "key": "bare",
+    "label": "ניקוד בלי דגשים",
+    "say": "פִיצָה"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "פִּיצָה."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "פיצה."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "פיצה",
+    "ipa": "ˈpitsa"
+   }
+  ],
+  "def_75": [
+   {
+    "key": "soft",
+    "label": "ניקוד, דגש רק בבכ\"פ",
+    "say": "עוּגִיָה"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "עוּגִיָה."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "עוגיה."
+   },
+   {
+    "key": "full",
+    "label": "כתיב מלא",
+    "say": "עוגייה"
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "עוגיה",
+    "ipa": "ʔuɡiˈja"
+   }
+  ],
+  "def_77": [
+   {
+    "key": "soft",
+    "label": "ניקוד, דגש רק בבכ\"פ",
+    "say": "סוּכָּרִיָה"
+   },
+   {
+    "key": "bare",
+    "label": "ניקוד בלי דגשים",
+    "say": "סוּכָרִיָה"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "סוּכָּרִיָה."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "סוכריה."
+   },
+   {
+    "key": "full",
+    "label": "כתיב מלא",
+    "say": "סוכרייה"
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "סוכריה",
+    "ipa": "sukaʁiˈja"
+   }
+  ],
+  "def_81": [
+   {
+    "key": "bare",
+    "label": "ניקוד בלי דגשים",
+    "say": "בוּבָה"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "בּוּבָּה."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "בובה."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "בובה",
+    "ipa": "ˈbuba"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "בובה",
+    "ipa": "ˈbu.ba"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד בכתיב חסר",
+    "say": "בֻּבָּה"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "בובה!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "בובה",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "בּוּבָּה",
+    "rate": "-20%"
+   },
+   {
+    "key": "ipa3",
+    "label": "תעתיק פונטי, גרסה ג",
+    "say": "בובה",
+    "ipa": "ˈbuː.ba"
+   },
+   {
+    "key": "ipa4",
+    "label": "תעתיק פונטי, גרסה ד",
+    "say": "בובה",
+    "ipa": "ˈbu.bə"
+   },
+   {
+    "key": "ipa5",
+    "label": "תעתיק פונטי, גרסה ה",
+    "say": "בובה",
+    "ipa": "ˈbuːba"
+   },
+   {
+    "key": "ole",
+    "label": "ניקוד עם סימן הטעמה",
+    "say": "בּ֫וּבָּה"
+   },
+   {
+    "key": "meteg",
+    "label": "ניקוד עם מתג",
+    "say": "בּֽוּבָּה"
+   },
+   {
+    "key": "ctx",
+    "label": "בתוך משפט: \"זאת בובה\"",
+    "say": "בובה.",
+    "prefix": "זאת"
+   },
+   {
+    "key": "ipaflip",
+    "label": "תעתיק, הטעמה הפוכה",
+    "say": "בובה",
+    "ipa": "bu.ˈba"
+   },
+   {
+    "key": "ipanone",
+    "label": "תעתיק בלי הטעמה",
+    "say": "בובה",
+    "ipa": "buba"
+   },
+   {
+    "key": "ipalong",
+    "label": "תעתיק, הברה ארוכה",
+    "say": "בובה",
+    "ipa": "buːba"
+   },
+   {
+    "key": "ctx2",
+    "label": "תחילת משפט: \"בובה, ודובי\"",
+    "say": "בובה,",
+    "suffix": "ודובי."
+   }
+  ],
+  "def_107": [
+   {
+    "key": "soft",
+    "label": "ניקוד, דגש רק בבכ\"פ",
+    "say": "תַרְנְגוֹלֶת"
+   },
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "תַרְנְגוֹלֶת."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "תרנגולת."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "תרנגולת",
+    "ipa": "taʁneˈɡolet"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "תרנגולת",
+    "ipa": "taʁ.nɛ.ˈɡo.lɛt"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד בכתיב חסר",
+    "say": "תַּרְנְגֹלֶת"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "תרנגולת!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "תרנגולת",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "תַרְנְגוֹלֶת",
+    "rate": "-20%"
+   }
+  ],
+  "def_122": [
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "סְבִיבוֹן."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "סביבון."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "סביבון",
+    "ipa": "sviˈvon"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "סביבון",
+    "ipa": "svi.ˈvon"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד חלקי",
+    "say": "סְביבון"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "סביבון!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "סביבון",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "סְבִיבוֹן",
+    "rate": "-20%"
+   }
+  ],
+  "def_132": [
+   {
+    "key": "niqdot",
+    "label": "ניקוד ונקודה",
+    "say": "נְמָלָה."
+   },
+   {
+    "key": "dot",
+    "label": "בלי ניקוד, ונקודה",
+    "say": "נמלה."
+   },
+   {
+    "key": "ipa",
+    "label": "תעתיק פונטי",
+    "say": "נמלה",
+    "ipa": "nemaˈla"
+   },
+   {
+    "key": "ipa2",
+    "label": "תעתיק פונטי, גרסה ב",
+    "say": "נמלה",
+    "ipa": "nɛ.ma.ˈla"
+   },
+   {
+    "key": "alt",
+    "label": "ניקוד חלקי",
+    "say": "נְמלה"
+   },
+   {
+    "key": "excl",
+    "label": "בלי ניקוד, סימן קריאה",
+    "say": "נמלה!"
+   },
+   {
+    "key": "slow",
+    "label": "בלי ניקוד, איטי",
+    "say": "נמלה",
+    "rate": "-20%"
+   },
+   {
+    "key": "slown",
+    "label": "ניקוד, איטי",
+    "say": "נְמָלָה",
+    "rate": "-20%"
+   }
+  ]
+ },
+ "en": {
+  "def_01:dog": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Dog.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "dog",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_02:cat": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Cat.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "cat",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_04:fish": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Fish.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "fish",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_05:elephant": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Elephant.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "elephant",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_14:house": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "House.",
+    "voices": [
+     "jenny"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "house",
+    "rate": "-15%",
+    "voices": [
+     "jenny"
+    ]
+   }
+  ],
+  "def_43:eye": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Eye.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "eye",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_51:turtle": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Turtle.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "turtle",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_59:onion": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Onion.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "onion",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_75:cookie": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Cookie.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "cookie",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_76:lemon": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Lemon.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "lemon",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_87:leaf": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Leaf.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "leaf",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_90:ruler": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Ruler.",
+    "voices": [
+     "ava",
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "ruler",
+    "rate": "-15%",
+    "voices": [
+     "ava",
+     "guy"
+    ]
+   }
+  ],
+  "def_91:balloon": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Balloon.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "balloon",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_97:box": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Box.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "box",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_108:bus": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Bus.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "bus",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_117:jug": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Jug.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "jug",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ],
+  "def_118:beetle": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Beetle.",
+    "voices": [
+     "guy"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "beetle",
+    "rate": "-15%",
+    "voices": [
+     "guy"
+    ]
+   }
+  ],
+  "def_125:bell": [
+   {
+    "key": "dot",
+    "label": "עם נקודה",
+    "say": "Bell.",
+    "voices": [
+     "ava"
+    ]
+   },
+   {
+    "key": "slow",
+    "label": "איטי יותר",
+    "say": "bell",
+    "rate": "-15%",
+    "voices": [
+     "ava"
+    ]
+   }
+  ]
+ }
+}

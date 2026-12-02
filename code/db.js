@@ -198,6 +198,12 @@ async function exportAllData() {
     const showSilentLetterWords  = await getSetting('showSilentLetterWords');
     const deletedDefaultIds      = await getSetting('deletedDefaultIds');
     const gameMode               = await getSetting('gameMode');
+    const language               = await getSetting('language');
+    const enMaxLevel             = await getSetting('enMaxLevel');
+    const enDialect              = await getSetting('enDialect');
+    const enSpeech               = await getSetting('enSpeech');
+    const heSpeech               = await getSetting('heSpeech');
+    const speechVoice            = await getSetting('speechVoice');
     const sessions               = await getAllSessions();
     return {
         version: 2,
@@ -217,7 +223,14 @@ async function exportAllData() {
             letterAnimationEnabled: letterAnimationEnabled !== false,
             showSilentLetterWords:  showSilentLetterWords === true,
             deletedDefaultIds:      deletedDefaultIds || [],
-            gameMode:               gameMode || 'letters'
+            gameMode:               gameMode || 'letters',
+            language:               language === 'en' ? 'en' : 'he',
+            enMaxLevel:             enMaxLevel ?? 1,
+            enDialect:              enDialect === 'uk' ? 'uk' : 'us',
+            enSpeech:               enSpeech !== false,
+            heSpeech:               heSpeech !== false,
+            heSpeechDefaultOn:      true,      // marks a backup made after Hebrew read-aloud became on by default
+            speechVoice:            speechVoice === 'm' ? 'm' : 'f'
         },
         words: exported,
         sessions
@@ -260,6 +273,19 @@ async function importAllData(data) {
         await setSetting('deletedDefaultIds', data.settings.deletedDefaultIds);
     if (['letters', 'reading', 'mixed'].includes(data.settings?.gameMode))
         await setSetting('gameMode', data.settings.gameMode);
+    if (['he', 'en'].includes(data.settings?.language))
+        await setSetting('language', data.settings.language);
+    if ([1, 2, 3].includes(Number(data.settings?.enMaxLevel)))
+        await setSetting('enMaxLevel', Number(data.settings.enMaxLevel));
+    if (['us', 'uk'].includes(data.settings?.enDialect))
+        await setSetting('enDialect', data.settings.enDialect);
+    if (data.settings?.enSpeech != null)
+        await setSetting('enSpeech', Boolean(data.settings.enSpeech));
+    // In an older backup "false" only meant "never switched on" (it was the default then), so it is not restored
+    if (data.settings?.heSpeech === true || (data.settings?.heSpeech === false && data.settings?.heSpeechDefaultOn))
+        await setSetting('heSpeech', data.settings.heSpeech);
+    if (['f', 'm'].includes(data.settings?.speechVoice))
+        await setSetting('speechVoice', data.settings.speechVoice);
     _suppressSyncNotify = false;
     // Game history is merged (never cleared) so an import can't erase it
     if (Array.isArray(data.sessions)) await mergeSessions(data.sessions);

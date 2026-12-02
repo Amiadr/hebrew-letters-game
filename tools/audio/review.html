@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>בדיקת הקלטות</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #F3F8FB; color: #263238; margin: 0; }
+  header { position: sticky; top: 0; z-index: 5; background: white; box-shadow: 0 1px 6px rgba(0,0,0,.12); padding: 10px 16px; }
+  .bar { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { font-size: 1.15rem; color: #1565C0; margin: 0 0 0 8px; }
+  .tabs { display: flex; gap: 4px; }
+  button { font-family: inherit; font-size: .9rem; border-radius: 10px; padding: 7px 12px; cursor: pointer; border: 1px solid #90CAF9; background: #E3F2FD; color: #0D47A1; }
+  button:active { transform: translateY(1px); }
+  .tabs button { background: white; border-color: #CFD8DC; color: #455A64; }
+  .tabs button.on { background: #1565C0; border-color: #1565C0; color: white; }
+  select { font-family: inherit; font-size: .9rem; padding: 6px 8px; border-radius: 8px; border: 1px solid #CFD8DC; background: white; }
+  #save { font-size: .85rem; color: #2E7D32; margin-inline-start: auto; }
+  #save.bad { color: white; background: #C62828; padding: 4px 10px; border-radius: 8px; }
+  #stats { max-width: 980px; margin: 6px auto 0; font-size: .85rem; color: #546E7A; line-height: 1.6; }
+  #stats b { color: #263238; }
+  main { max-width: 980px; margin: 0 auto; padding: 14px 16px 60px; }
+  #message { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 12px; padding: 14px; color: #6D4C41; line-height: 1.6; }
+  .row { background: white; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; display: grid; grid-template-columns: 56px 130px 1fr auto; gap: 10px; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-inline-start: 6px solid #CFD8DC; }
+  .row.has-ok { border-inline-start-color: #66BB6A; }
+  .row.none-ok { border-inline-start-color: #EF5350; }
+  .row img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: #ECEFF1; }
+  .word { font-size: 1.35rem; font-weight: bold; color: #1565C0; }
+  .word small { display: block; font-size: .8rem; font-weight: normal; color: #78909C; }
+  .clips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .clip { display: flex; flex-direction: column; align-items: stretch; gap: 3px; border: 1px solid #E0E7EB; border-radius: 10px; padding: 5px; min-width: 104px; }
+  .clip.ok { background: #E8F5E9; border-color: #A5D6A7; }
+  .clip button { padding: 6px 8px; font-size: .82rem; line-height: 1.25; }
+  .clip.played button { background: #F5F7F8; border-color: #CFD8DC; color: #455A64; }
+  .clip.now button { background: #1565C0; border-color: #1565C0; color: white; }
+  .clip label { font-size: .82rem; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; color: #455A64; padding: 2px 0; }
+  .clip input { width: 17px; height: 17px; cursor: pointer; }
+  .side { display: flex; flex-direction: column; gap: 4px; }
+  .side button { font-size: .78rem; padding: 5px 8px; background: white; border-color: #CFD8DC; color: #455A64; white-space: nowrap; }
+  @media (max-width: 720px) { .row { grid-template-columns: 56px 1fr; } .clips, .side { grid-column: 1 / -1; } .side { flex-direction: row; } .clip { min-width: 70px; flex: 1 1 70px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>בדיקת הקלטות</h1>
+    <div class="tabs">
+      <button id="tab-he" onclick="setLang('he')">עברית</button>
+      <button id="tab-en" onclick="setLang('en')">אנגלית</button>
+    </div>
+    <select id="filter" onchange="render()">
+      <option value="all">כל המילים</option>
+      <option value="todo">מילים שעוד לא נבדקו</option>
+      <option value="none">נבדקו, ואין הקלטה תקינה</option>
+    </select>
+    <span id="save"></span>
+  </div>
+  <div id="stats"></div>
+</header>
+<main>
+  <div id="message" hidden></div>
+  <div id="rows"></div>
+</main>
+<script src="../../code/default-data.js"></script>
+<script>
+// Every clip is identified by its file path. "ok" = marked as good, "played" = was listened to.
+const state = { ok: new Set(), played: new Set() };
+const dirty = new Set();      // clips whose marks changed and were not saved yet
+let manifest = null, lang = 'he', canSave = true, saveTimer = null, audio = null, playToken = 0;
+const images = {};
+try { DEFAULT_GAME_DATA.words.forEach(w => { images[w.id] = w.imageDataURL || w.imageURL || ''; }); } catch (e) { /* pictures are optional */ }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function showMessage(html) { const m = document.getElementById('message'); m.innerHTML = html; m.hidden = false; }
+function setSave(text, bad) { const el = document.getElementById('save'); el.textContent = text; el.classList.toggle('bad', !!bad); }
+
+async function load() {
+  try {
+    const res = await fetch('work/manifest.json', { cache: 'no-store' });
+    if (res.ok) manifest = await res.json();
+  } catch (e) { /* not generated yet */ }
+  if (!manifest) {
+    showMessage('עדיין אין הקלטות. הן יופיעו כאן אחרי הרצת <span dir="ltr">tools\\audio\\generate.py</span>.');
+    return;
+  }
+  try {
+    const res = await fetch('work/review.json', { cache: 'no-store' });
+    if (res.ok) {
+      const saved = await res.json();
+      (saved.ok || []).forEach(f => state.ok.add(f));
+      (saved.played || []).forEach(f => state.played.add(f));
+      setSave('הסימונים נטענו');
+    } else if (res.status !== 404) throw new Error('HTTP ' + res.status);
+  } catch (e) {
+    canSave = false;       // never overwrite marks that could not be read
+    setSave('טעינת הסימונים נכשלה, אין שמירה. צריך לרענן את הדף.', true);
+  }
+  if (location.port !== '8767') {
+    canSave = false;
+    setSave('הסימונים לא נשמרים בכתובת הזו. הכתובת הנכונה: localhost:8767', true);
+  }
+  setLang(manifest.words.he.some(w => w.clips.length) ? 'he' : 'en');
+}
+
+// Clips marked "hidden" are machine-screened candidates that were not picked for listening
+function wordsOf() { return manifest.words[lang].map(w => ({ ...w, clips: w.clips.filter(c => !c.hidden) })).filter(w => w.clips.length); }
+function isReviewed(w) { return w.clips.every(c => state.played.has(c.file) || state.ok.has(c.file)); }
+function hasOk(w) { return w.clips.some(c => state.ok.has(c.file)); }
+function clipLabel(c) {
+  const voice = manifest.voices[lang].find(v => v.key === c.voice);
+  const text = c.label || (lang === 'he' ? (manifest.heTexts.find(t => t.key === c.text) || {}).name : '');
+  return esc(voice ? voice.name : c.voice) + (text ? '<br>' + esc(text) : '');
+}
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('tab-he').classList.toggle('on', l === 'he');
+  document.getElementById('tab-en').classList.toggle('on', l === 'en');
+  render();
+}
+
+// The filter is applied only when the list is drawn, so a row does not jump away while it is being marked
+function render() {
+  stopAudio();
+  const filter = document.getElementById('filter').value;
+  const words = wordsOf().filter(w => filter === 'all' || (filter === 'todo' ? !isReviewed(w) : isReviewed(w) && !hasOk(w)));
+  document.getElementById('rows').innerHTML = words.map(w => {
+    const key = lang + '|' + w.id + '|' + w.word;
+    const sub = lang === 'he' ? w.niqqud
+      : [w.hebrew, 'רמה ' + w.level, w.dialect === 'uk' ? 'בריטית' : w.dialect === 'us' ? 'אמריקאית' : ''].filter(Boolean).join(' · ');
+    return `<div class="row" data-key="${esc(key)}">
+      ${images[w.id] ? `<img src="${images[w.id]}" alt="">` : '<span></span>'}
+      <div class="word"><span dir="${lang === 'he' ? 'rtl' : 'ltr'}">${esc(w.word)}</span><small>${esc(sub || '')}</small></div>
+      <div class="clips">${w.clips.map(c => `
+        <div class="clip" data-file="${esc(c.file)}"${c.prefix || c.suffix || c.keep ? ' data-long="1"' : ''}>
+          <button data-act="play">▶ ${clipLabel(c)}</button>
+          <label><input type="checkbox" data-act="ok"> תקין</label>
+        </div>`).join('')}</div>
+      <div class="side"><button data-act="all">▶ השמע הכול</button><button data-act="allok">✓ הכול תקין</button></div>
+    </div>`;
+  }).join('');
+  document.getElementById('message').hidden = words.length > 0;
+  if (!words.length) showMessage(filter === 'all' ? 'אין הקלטות בשפה הזו.' : 'אין מילים שמתאימות לסינון הזה.');
+  document.querySelectorAll('.row').forEach(refreshRow);
+  refreshStats();
+}
+
+function rowWord(row) { return wordsOf().find(w => lang + '|' + w.id + '|' + w.word === row.dataset.key); }
+function refreshRow(row) {
+  row.querySelectorAll('.clip').forEach(el => {
+    const f = el.dataset.file;
+    el.classList.toggle('ok', state.ok.has(f));
+    el.classList.toggle('played', state.played.has(f));
+    el.querySelector('input').checked = state.ok.has(f);
+  });
+  const w = rowWord(row);
+  row.classList.toggle('has-ok', hasOk(w));
+  row.classList.toggle('none-ok', !hasOk(w) && isReviewed(w));
+}
+function refreshStats() {
+  const words = wordsOf();
+  const perVoice = manifest.voices[lang].filter(v => words.some(w => w.clips.some(c => c.voice === v.key))).map(v => {
+    const n = words.filter(w => w.clips.some(c => c.voice === v.key && state.ok.has(c.file))).length;
+    return `${esc(v.name)} <b>${n}</b>`;
+  }).join(' · ');
+  const reviewed = words.filter(isReviewed).length, none = words.filter(w => isReviewed(w) && !hasOk(w)).length;
+  document.getElementById('stats').innerHTML =
+    `נבדקו <b>${reviewed}</b> מתוך <b>${words.length}</b> מילים · בלי אף הקלטה תקינה: <b>${none}</b><br>מילים עם הקלטה תקינה לפי קול: ${perVoice}`;
+}
+
+function stopAudio() {
+  playToken++;
+  if (audio) audio.pause();
+  document.querySelectorAll('.clip.now').forEach(el => el.classList.remove('now'));
+}
+// Plays one clip. With a limit (ms) the promise resolves early: the files end with about a second of silence.
+function playClip(el, limit) {
+  stopAudio();
+  const token = playToken;
+  el.classList.add('now');
+  state.played.add(el.dataset.file);
+  dirty.add(el.dataset.file);
+  changed(el.closest('.row'));
+  return new Promise(resolve => {
+    audio = new Audio('work/' + el.dataset.file);
+    let timer = null;
+    const finish = () => { clearTimeout(timer); if (token === playToken) el.classList.remove('now'); resolve(token === playToken); };
+    audio.onended = finish;
+    audio.onerror = finish;
+    if (limit) timer = setTimeout(finish, limit);
+    audio.play().catch(finish);
+  });
+}
+async function playRow(row) {
+  for (const el of row.querySelectorAll('.clip')) {
+    if (!(await playClip(el, el.dataset.long ? 3200 : 1400))) return;      // something else was started meanwhile
+  }
+  if (audio) audio.pause();
+}
+
+function changed(row) {
+  refreshRow(row);
+  refreshStats();
+  if (!canSave) return;
+  clearTimeout(saveTimer);
+  setSave('שומר…');
+  saveTimer = setTimeout(save, 400);
+}
+// Only the changed clips are sent, so another open tab of this page cannot be overwritten.
+// A clip stays in "dirty" until the server confirmed it, and is sent again with the next change.
+async function save() {
+  const files = [...dirty];
+  if (!files.length) return;
+  try {
+    const res = await fetch('save-review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ changes: files.map(f => ({ file: f, ok: state.ok.has(f), played: state.played.has(f) })) }) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    files.forEach(f => dirty.delete(f));
+    if (dirty.size) save(); else setSave('נשמר ✓');
+  } catch (e) {
+    setSave('השמירה נכשלה (' + e.message + '). הסימונים האחרונים לא נשמרו.', true);
+  }
+}
+
+document.getElementById('rows').addEventListener('click', e => {
+  const target = e.target.closest('[data-act]');
+  if (!target) return;
+  const row = target.closest('.row'), act = target.dataset.act;
+  if (act === 'play') playClip(target.closest('.clip'));
+  else if (act === 'all') playRow(row);
+  else if (act === 'ok') {
+    const f = target.closest('.clip').dataset.file;
+    if (target.checked) state.ok.add(f); else state.ok.delete(f);
+    dirty.add(f);
+    changed(row);
+  } else if (act === 'allok') {
+    const files = [...row.querySelectorAll('.clip')].map(el => el.dataset.file);
+    const all = files.every(f => state.ok.has(f));
+    files.forEach(f => { if (all) state.ok.delete(f); else state.ok.add(f); dirty.add(f); });
+    changed(row);
+  }
+});
+load();
+</script>
+</body>
+</html>

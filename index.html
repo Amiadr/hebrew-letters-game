@@ -648,6 +648,47 @@ body {
 .dup-img-wrap img { width:100px; height:100px; object-fit:contain; border-radius:10px; border:2px solid #E0E0E0; }
 .dup-img-wrap span { display:block; font-size:.85rem; color:#666; margin-top:4px; }
 
+/* ===== ENGLISH MODE ===== */
+#image-wrap { position: relative; }
+.speak-btn {
+    position: absolute; top: 8px; left: 8px;
+    width: 46px; height: 46px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, #FB8C00, #FF6F00); color: white;
+    font-size: 1.4rem; cursor: pointer; box-shadow: 0 3px 0 #E65100, 0 4px 10px rgba(0,0,0,.2);
+    display: flex; align-items: center; justify-content: center;
+}
+.speak-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E65100; }
+.speech-toggle-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.speech-toggle-name { font-size: .95rem; color: #444; font-weight: bold; }
+.speech-toggle-state { font-size: .9rem; color: #777; }
+#word-image.speaks, .popup-word-display.speaks { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#word-image.speaks:active, .popup-word-display.speaks:active .popup-word-img { transform: scale(.98); }
+.popup-img-wrap { position: relative; display: inline-block; line-height: 0; }
+/* Words on an admin card double as "listen" buttons */
+.admin-speak { background: none; border: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 5px; border-radius: 8px; }
+.admin-speak:hover, .admin-speak:focus-visible { background: #FFF3E0; }
+.admin-speak:active { background: #FFE0B2; }
+.admin-speak-icon { font-size: .75rem; opacity: .7; }
+button.admin-card-word { padding: 0 6px; margin: 0 -6px; text-align: right; }
+.admin-en-chip { font-size: .9rem; color: #5C6BC0; padding: 1px 6px; direction: ltr; }
+.admin-en-chip .admin-speak-icon { font-size: .65rem; }
+/* Search box above the word list */
+.admin-search-row { padding: 10px 16px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-search-box { position: relative; flex: 1; min-width: 200px; max-width: 420px; }
+.admin-search-box input { width: 100%; padding: 10px 14px; padding-inline-end: 40px; font-size: 1rem; font-family: inherit; border: 2px solid #E0E0E0; border-radius: 12px; background: white; }
+.admin-search-box input:focus { outline: none; border-color: #1976D2; }
+.admin-search-box button { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: none; border-radius: 50%; background: none; color: #999; font-size: 1rem; cursor: pointer; }
+.admin-search-box input:placeholder-shown + button { display: none; }
+#admin-word-count { font-size: .9rem; color: #777; }
+.he-speech-row { display: flex; gap: 8px; align-items: stretch; }
+.he-speech-row input { flex: 1; min-width: 0; }
+.he-speech-row button { background:#FFF3E0; color:#E65100; border:1px solid #FFCC80; border-radius:10px; padding:0 14px; font-size:1.1rem; cursor:pointer; }
+.admin-card-en { font-size: .9rem; color: #5C6BC0; direction: ltr; text-align: right; min-height: 1.1em; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 2px; margin-right: -6px; }
+.en-words-row { display: flex; gap: 8px; }
+.en-words-row > div { flex: 1; }
+.en-words-row label { font-size: .8rem !important; font-weight: normal !important; color: #777 !important; margin-bottom: 3px !important; }
+.en-words-row input { direction: ltr !important; text-align: left; font-size: 1rem !important; padding: 9px 10px !important; }
+
 /* ===== STATISTICS SCREEN ===== */
 #screen-stats { padding: 0; justify-content: flex-start; min-height: 100vh; }
 .stats-toolbar {
@@ -741,6 +782,10 @@ body {
                    oninput="savePlayerName(this.value)"/>
         </div>
     </div>
+    <div class="mode-selector" id="start-lang-selector">
+        <button class="mode-btn lang-btn" data-lang="he" onclick="setLanguage('he')">עברית</button>
+        <button class="mode-btn lang-btn" data-lang="en" onclick="setLanguage('en')" style="direction:ltr;">English</button>
+    </div>
     <div class="mode-selector" id="start-mode-selector">
         <button class="mode-btn" data-mode="letters" onclick="setGameMode('letters')">🔤 בניית מילה</button>
         <button class="mode-btn" data-mode="reading" onclick="setGameMode('reading')">📖 קריאה</button>
@@ -771,6 +816,17 @@ body {
 <div id="word-filter-popup" class="popup-overlay" style="display:none" onclick="closeWordFilterPopup(event)">
     <div class="popup-box" style="max-width:320px; padding:28px 24px;">
         <h2 style="margin-bottom:20px; font-size:1.2rem;">סינון מילים</h2>
+        <div id="word-filter-en" style="display:none; text-align:right;">
+            <p style="font-size:.88rem; color:#666; margin-bottom:12px;">
+                רמת המילים באנגלית. כל רמה כוללת גם את הרמות שמתחתיה.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <button class="words-count-preset" data-enlevel="1" onclick="setEnMaxLevel(1)" style="text-align:right; font-size:.95rem;">רמה 1 — מילים שקופות <span style="direction:ltr; unicode-bidi:isolate; color:#888; font-weight:normal;">(cat, dog, sun)</span></button>
+                <button class="words-count-preset" data-enlevel="2" onclick="setEnMaxLevel(2)" style="text-align:right; font-size:.95rem;">רמה 2 — צירופי עיצורים <span style="direction:ltr; unicode-bidi:isolate; color:#888; font-weight:normal;">(fish, frog, bell)</span></button>
+                <button class="words-count-preset" data-enlevel="3" onclick="setEnMaxLevel(3)" style="text-align:right; font-size:.95rem;">רמה 3 — כל המילים <span style="direction:ltr; unicode-bidi:isolate; color:#888; font-weight:normal;">(cake, tree, elephant)</span></button>
+            </div>
+        </div>
+        <div id="word-filter-he">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #F0F0F0;">
             <div>
                 <div style="font-weight:bold; font-size:.95rem; color:#333;">הגייה מפורשת</div>
@@ -787,6 +843,7 @@ body {
                 <input type="checkbox" id="word-filter-popup-toggle" onchange="setShowSilentLetterWordsFromPopup(this.checked)"/>
                 <span class="toggle-slider"></span>
             </label>
+        </div>
         </div>
         <button onclick="closeWordFilterPopup()"
                 style="margin-top:16px; width:100%; padding:10px; border:none; border-radius:10px; background:#F0F0F0; color:#555; font-size:1rem; cursor:pointer; font-family:inherit;">
@@ -820,7 +877,8 @@ body {
         </div>
         <!-- Letters mode: image → build the word -->
         <div id="image-wrap">
-            <img id="word-image" src="" alt="תמונה"/>
+            <img id="word-image" src="" alt="תמונה" onclick="speakCurrentWord()"/>
+            <button class="speak-btn" id="speak-word-btn" style="display:none" onclick="speakCurrentWord()" title="שמע את המילה">🔊</button>
         </div>
         <div id="word-slots"></div>
         <div id="letter-buttons"></div>
@@ -839,8 +897,11 @@ body {
             <span class="star">⭐</span>
         </div>
         <h2 id="popup-congrats-text">כל הכבוד!</h2>
-        <div class="popup-word-display">
-            <img id="popup-word-image" class="popup-word-img" src="" alt=""/>
+        <div class="popup-word-display" id="popup-word-display" onclick="speakCurrentWord()">
+            <div class="popup-img-wrap">
+                <img id="popup-word-image" class="popup-word-img" src="" alt=""/>
+                <span class="speak-btn" id="popup-speak-btn" style="display:none" title="שמע את המילה">🔊</span>
+            </div>
             <div id="popup-word-label" class="popup-word-label"></div>
         </div>
         <div class="timer-bar-wrap">
@@ -889,6 +950,14 @@ body {
             <input type="file" id="import-file-input" accept=".json" style="display:none" onchange="handleImport(event)"/>
             <input type="file" id="merge-file-input"  accept=".json" style="display:none" onchange="handleMerge(event)"/>
         </div>
+        <div class="admin-search-row">
+            <div class="admin-search-box">
+                <input type="text" id="admin-word-search" placeholder="🔍 חיפוש מילה, בעברית או באנגלית" autocomplete="off"
+                       oninput="renderAdminList()" onkeydown="if (event.key === 'Escape') clearAdminSearch()"/>
+                <button type="button" onclick="clearAdminSearch()" title="נקה חיפוש">✕</button>
+            </div>
+            <span id="admin-word-count"></span>
+        </div>
         <div id="admin-word-list"></div>
     </div>
 
@@ -929,6 +998,74 @@ body {
                         <span id="silent-letter-label" style="font-size:.95rem; color:#555;">כבוי</span>
                     </div>
                 </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>🌐 שפת המשחק</h3>
+                <p style="color:#666; margin-bottom:12px; font-size:.9rem;">
+                    באנגלית הילד בונה או קורא את המילה האנגלית של אותן תמונות. הממשק נשאר בעברית.
+                </p>
+                <div class="mode-selector" style="display:inline-flex;">
+                    <button class="mode-btn lang-btn" data-lang="he" onclick="setLanguage('he')">עברית</button>
+                    <button class="mode-btn lang-btn" data-lang="en" onclick="setLanguage('en')" style="direction:ltr;">English</button>
+                </div>
+
+                <div id="english-settings" style="padding-top:16px; border-top:1px solid #F0F0F0; margin-top:16px;">
+                    <label style="display:block; font-weight:bold; color:#444; font-size:.95rem; margin-bottom:6px;">📶 רמת המילים באנגלית</label>
+                    <p style="font-size:.85rem; color:#999; margin-bottom:10px;">
+                        <strong>1</strong> — מילים שקופות, כל אות היא צליל אחד (cat, dog, sun).
+                        <strong>2</strong> — גם צירופי עיצורים (fish, frog, bell).
+                        <strong>3</strong> — כל המילים, כולל תנועות ארוכות ואותיות שקטות (cake, tree, knife).
+                        לתמונה אחת יכולות להיות מילים שונות לפי רמה (box ברמה 1, crate ברמה 3).
+                    </p>
+                    <div class="words-count-row">
+                        <button class="words-count-preset" data-enlevel="1" onclick="setEnMaxLevel(1)">1</button>
+                        <button class="words-count-preset" data-enlevel="2" onclick="setEnMaxLevel(2)">2</button>
+                        <button class="words-count-preset" data-enlevel="3" onclick="setEnMaxLevel(3)">3</button>
+                    </div>
+
+                    <label style="display:block; font-weight:bold; color:#444; font-size:.95rem; margin:14px 0 8px;">🗣️ ניב</label>
+                    <div class="words-count-row">
+                        <button class="words-count-preset" data-endialect="us" onclick="setEnDialect('us')" style="font-size:.95rem;">אמריקאי (cookie, faucet)</button>
+                        <button class="words-count-preset" data-endialect="uk" onclick="setEnDialect('uk')" style="font-size:.95rem;">בריטי (biscuit, tap)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>🔊 הקראת מילים</h3>
+                <p style="color:#666; margin-bottom:12px; font-size:.9rem;">
+                    המילה מוקראת רק כשהילד לוחץ: בבניית מילה לוחצים על התמונה או על כפתור 🔊 שעליה.
+                    בקריאה אפשר לשמוע את המילה רק אחרי בחירה נכונה, בלחיצה עליה בחלון "כל הכבוד".
+                </p>
+                <div class="speech-toggle-row">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="he-speech-toggle" onchange="setHeSpeech(this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="speech-toggle-name">במשחק בעברית</span>
+                    <span id="he-speech-label" class="speech-toggle-state">מופעל</span>
+                </div>
+                <div class="speech-toggle-row">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="en-speech-toggle" onchange="setEnSpeech(this.checked)"/>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="speech-toggle-name">במשחק באנגלית</span>
+                    <span id="en-speech-label" class="speech-toggle-state">מופעל</span>
+                </div>
+
+                <label style="display:block; font-weight:bold; color:#444; font-size:.95rem; margin:16px 0 6px;">🗣️ מי מקריא</label>
+                <p style="font-size:.85rem; color:#999; margin-bottom:10px;">
+                    המילים המובנות מוקראות מהקלטות בקול ממוחשב, בעברית ובאנגלית.
+                </p>
+                <div class="words-count-row" style="flex-wrap:wrap;">
+                    <button class="words-count-preset" data-speechvoice="f" onclick="setSpeechVoice('f')" style="font-size:.95rem;">קול נשי</button>
+                    <button class="words-count-preset" data-speechvoice="m" onclick="setSpeechVoice('m')" style="font-size:.95rem;">קול גברי</button>
+                    <button class="words-count-preset" onclick="testHebrewSpeech()" style="font-size:.95rem; margin-inline-start:12px;">🔊 בדיקת קול</button>
+                </div>
+                <p id="he-speech-test-words" style="font-size:.9rem; color:#5C6BC0; margin-top:8px; min-height:1.2em;"></p>
+                <p id="he-speech-status" style="font-size:.85rem; color:#999; margin-top:6px;"></p>
             </div>
 
             <div class="settings-section">
@@ -1143,6 +1280,12 @@ body {
             <option value="30">30 ימים אחרונים</option>
             <option value="90">90 ימים אחרונים</option>
         </select>
+        <label style="font-size:.9rem;color:#555;">שפה:</label>
+        <select id="stats-lang-filter" onchange="onStatsFilterChange()">
+            <option value="all">הכול</option>
+            <option value="he">עברית</option>
+            <option value="en">English</option>
+        </select>
         <span class="spacer"></span>
         <button class="stats-toolbar-btn" style="background:#1976D2" onclick="exportStatsCSV()">📄 CSV</button>
         <button class="stats-toolbar-btn" style="background:#5C6BC0" onclick="exportStatsJSON()">📤 JSON</button>
@@ -1170,6 +1313,29 @@ body {
             </label>
             <p style="font-size:.8rem; color:#aaa; margin-top:4px; margin-right:28px;">
                 למשל: ראש (א שקטה), כוס (ו כתנועה), פיל (י כתנועה)
+            </p>
+        </div>
+
+        <div class="form-group" id="he-speech-group" style="display:none">
+            <label>טקסט להקראה (לא חובה):</label>
+            <div class="he-speech-row">
+                <input type="text" id="input-he-speech" maxlength="40"/>
+                <button type="button" onclick="speakFormWord()" title="שמע">🔊</button>
+            </div>
+            <p style="font-size:.8rem; color:#aaa; margin-top:4px;">
+                אם הקול הוגה את המילה לא נכון, כתבו כאן איך להקריא אותה: עם ניקוד או בכתיב אחר. הילד לא רואה את הטקסט הזה.
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label>המילה באנגלית (לא חובה):</label>
+            <div class="en-words-row">
+                <div><label>רמה 1</label><input type="text" id="input-en-1" placeholder="box" maxlength="15" oninput="onEnInputChange()"/></div>
+                <div><label>רמה 2</label><input type="text" id="input-en-2" placeholder="" maxlength="15" oninput="onEnInputChange()"/></div>
+                <div><label>רמה 3</label><input type="text" id="input-en-3" placeholder="crate" maxlength="15" oninput="onEnInputChange()"/></div>
+            </div>
+            <p id="en-level-hint" style="font-size:.8rem; color:#aaa; margin-top:4px;">
+                כתבו את המילה בעמודת הרמה שלה. אפשר למלא יותר מעמודה אחת אם לתמונה יש מילה קלה ומילה מתקדמת.
             </p>
         </div>
 
@@ -1293,6 +1459,9 @@ body {
 <script src="code/db.js"></script>
 <script src="code/audio.js"></script>
 <script src="code/images.js"></script>
+<script src="code/en-words.js"></script>
+<script src="code/he-speech.js"></script>
+<script src="code/word-audio.js"></script>
 <script src="code/game.js"></script>
 <script src="code/admin.js"></script>
 <script src="code/stats.js"></script>

@@ -87,11 +87,21 @@ function showAdminTab(tabId) {
 function renderAdminList() {
     const container = document.getElementById('admin-word-list');
     container.innerHTML = '';
+    const countEl = document.getElementById('admin-word-count');
     if (adminWords.length === 0) {
         container.innerHTML = '<p class="admin-empty">אין מילים עדיין. הוסף מילה חדשה!</p>';
+        if (countEl) countEl.textContent = '';
         return;
     }
-    adminWords.forEach(word => {
+    // Search box: keep only words whose Hebrew or English text contains what was typed
+    const query = adminSearchQuery();
+    const shown = query ? adminWords.filter(w => adminWordMatches(w, query)) : adminWords;
+    if (countEl) countEl.textContent = query ? `${shown.length} מתוך ${adminWords.length}` : `${adminWords.length} מילים`;
+    if (shown.length === 0) {
+        container.innerHTML = '<p class="admin-empty">אין מילים שמתאימות לחיפוש.</p>';
+        return;
+    }
+    shown.forEach(word => {
         const isActive = word.active !== false;
         const card = document.createElement('div');
         card.className = 'admin-word-card' + (isActive ? '' : ' inactive');
@@ -102,13 +112,14 @@ function renderAdminList() {
             </div>
             <div class="admin-card-info">
                 <div class="admin-card-word-row">
-                    <div class="admin-card-word">${word.word}</div>
+                    <button class="admin-card-word admin-speak" onclick="speakAdminWord('${word.id}')" title="שמע את המילה כפי שתוקרא במשחק">${word.word}<span class="admin-speak-icon">🔊</span></button>
                     <label class="admin-active-toggle" onclick="event.stopPropagation()">
                         <input type="checkbox" ${isActive ? 'checked' : ''}
                                onchange="toggleWordActive('${word.id}', this.checked)">
                         <span class="admin-toggle-slider"></span>
                     </label>
                 </div>
+                <div class="admin-card-en">${adminEnglishChips(word)}</div>
                 <div class="admin-card-cat-row">
                     <div class="admin-card-cat">${word.categoryIcon||''} ${word.category||''}</div>
                     <div class="admin-toggle-label ${isActive ? 'active' : 'inactive'}">${isActive ? 'פעיל' : 'מושבת'}</div>
@@ -290,6 +301,8 @@ function openAddWord() {
     document.getElementById('form-title').textContent = 'הוסף מילה חדשה';
     document.getElementById('input-word').value = '';
     document.getElementById('input-silent-letter').checked = false;
+    fillEnglishInputs(null);
+    fillHeSpeechInput(null);
     clearImagePreview();
     clearImageSearch();
     document.getElementById('img-search-term').value = '';
@@ -318,6 +331,119 @@ async function toggleWordActive(id, isActive) {
     }
 }
 
+// ===== HEBREW READ-ALOUD IN THE FORM AND ON THE CARDS =====
+// The optional "text to read aloud" replaces the built-in vocalised form for this word.
+// The whole field is hidden on a device without a Hebrew voice (nothing to listen to there).
+function fillHeSpeechInput(word) {
+    const group = document.getElementById('he-speech-group');
+    if (group) group.style.display = getHebrewVoice() ? '' : 'none';
+    const input = document.getElementById('input-he-speech');
+    if (input) input.value = word?.heSpeech || '';
+    updateHeSpeechPlaceholder();
+}
+
+function updateHeSpeechPlaceholder() {
+    const input = document.getElementById('input-he-speech');
+    if (!input) return;
+    const plain = document.getElementById('input-word').value.trim();
+    input.placeholder = HE_NIQQUD[plain] || plain || '';
+}
+
+async function adminSpeechVoice() {
+    return speechGender(await getSetting('speechVoice'));
+}
+
+// Says a word the way the game would: its recording, or the device voice when it has none
+async function sayAdminWord(lang, word, dialect) {
+    const said = await sayWord(lang, word, await adminSpeechVoice(), dialect);
+    if (said === 'none') {
+        showAdminToast(lang === 'he' ? '🔇 למילה הזו אין הקלטה, ובמכשיר הזה אין קול בעברית'
+                                     : '🔇 למילה הזו אין הקלטה, והדפדפן לא יכול להקריא אותה');
+    }
+    return said;
+}
+
+// Speaks what the game would speak for the word currently in the form
+function speakFormWord() {
+    const word = document.getElementById('input-word').value.trim();
+    const heSpeech = document.getElementById('input-he-speech').value.trim();
+    if (!word && !heSpeech) return;
+    sayAdminWord('he', { word, heSpeech });
+}
+
+function speakAdminWord(id) {
+    const word = adminWords.find(w => w.id === id);
+    if (word) sayAdminWord('he', word);
+}
+
+// English words on a card: one small button per word, so "box" and "crate" can be heard separately.
+// The dialect matters only for a word without a recording, which the device voice reads.
+function adminEnglishChips(word) {
+    const seen = new Set();
+    const variants = getEnglishVariants(word).filter(v => !seen.has(v.text) && seen.add(v.text));
+    return variants.map(v =>
+        `<button class="admin-en-chip admin-speak" onclick="speakAdminEnglish('${v.text}', '${v.dialect || ''}')" title="Listen">${v.text}<span class="admin-speak-icon">🔊</span></button>`
+    ).join('');
+}
+
+async function speakAdminEnglish(text, dialect) {
+    sayAdminWord('en', { word: text }, dialect || ((await getSetting('enDialect')) === 'uk' ? 'uk' : 'us'));
+}
+
+// ===== SEARCH BOX ABOVE THE WORD LIST =====
+function adminSearchQuery() {
+    const input = document.getElementById('admin-word-search');
+    return input ? stripNiqqud(input.value).trim().toLowerCase() : '';
+}
+
+function adminWordMatches(word, query) {
+    if (stripNiqqud(word.word).toLowerCase().includes(query)) return true;
+    return getEnglishVariants(word).some(v => v.text.includes(query));
+}
+
+function clearAdminSearch() {
+    const input = document.getElementById('admin-word-search');
+    if (!input) return;
+    input.value = '';
+    renderAdminList();
+    input.focus();
+}
+
+// ===== ENGLISH WORDS IN THE FORM =====
+// One input per level. Untouched inputs keep the built-in translation (so future updates still apply);
+// once the user edits them, the word stores its own list in word.enWords.
+let initialEnValues = ['', '', ''];
+
+function readEnglishInputs() {
+    return [1, 2, 3].map(l => _cleanEnglish(document.getElementById('input-en-' + l).value));
+}
+
+async function fillEnglishInputs(word) {
+    const dialect = (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us';
+    const values = ['', '', ''];
+    getEnglishVariants(word)
+        .filter(v => !v.dialect || v.dialect === dialect)
+        .forEach(v => { if (v.level >= 1 && v.level <= 3 && !values[v.level - 1]) values[v.level - 1] = v.text; });
+    [1, 2, 3].forEach(l => { document.getElementById('input-en-' + l).value = values[l - 1]; });
+    initialEnValues = values;
+    onEnInputChange();
+}
+
+function onEnInputChange() {
+    const hint = document.getElementById('en-level-hint');
+    if (!hint) return;
+    const notes = [];
+    [1, 2, 3].forEach(l => {
+        const text = _cleanEnglish(document.getElementById('input-en-' + l).value);
+        const suggested = text ? suggestEnglishLevel(text) : null;
+        if (suggested && suggested !== l) notes.push(`"${text}" נראית כמו מילה ברמה ${suggested}`);
+    });
+    hint.textContent = notes.length
+        ? '💡 ' + notes.join(' · ') + ' (המלצה בלבד)'
+        : 'כתבו את המילה בעמודת הרמה שלה. אפשר למלא יותר מעמודה אחת אם לתמונה יש מילה קלה ומילה מתקדמת.';
+    hint.style.color = notes.length ? '#E65100' : '#aaa';
+}
+
 async function openEditWord(id) {
     editingWordId = id;
     pendingNewImage = null;
@@ -327,6 +453,8 @@ async function openEditWord(id) {
     document.getElementById('form-title').textContent = 'ערוך מילה';
     document.getElementById('input-word').value = word.word;
     document.getElementById('input-silent-letter').checked = word.hasSilentLetter === true;
+    fillEnglishInputs(word);
+    fillHeSpeechInput(word);
     clearImagePreview();
     clearImageSearch();
     document.getElementById('img-search-term').value = '';
@@ -415,6 +543,19 @@ async function saveWordForm() {
         hasSilentLetter: document.getElementById('input-silent-letter').checked
     };
 
+    // English: store only if the user actually changed the fields
+    const enValues = readEnglishInputs();
+    if (JSON.stringify(enValues) !== JSON.stringify(initialEnValues)) {
+        wordData.enWords = enValues
+            .map((text, i) => ({ text, level: i + 1 }))
+            .filter(v => v.text);
+    }
+
+    // Hebrew read-aloud text (optional). Empty → the built-in vocalised form is used.
+    const heSpeechText = document.getElementById('input-he-speech').value.trim();
+    if (heSpeechText) wordData.heSpeech = heSpeechText;
+    else delete wordData.heSpeech;
+
     // Track which fields the user changed on an existing default word
     if (isEditing && existingWord?.id?.startsWith('def_')) {
         if (wordText     !== existingWord.word)            customFields.add('word');
@@ -470,6 +611,7 @@ let imageSearchTimeout = null;
 function onWordInputChange() {
     clearTimeout(imageSearchTimeout);
     const val = document.getElementById('input-word').value.trim();
+    updateHeSpeechPlaceholder();
     if (!val) return;
     // Prefill search term if empty
     const st = document.getElementById('img-search-term');
@@ -644,6 +786,20 @@ async function loadSettings() {
     if (typeof updateGameModeUI === 'function')
         updateGameModeUI((await getSetting('gameMode')) || 'letters');
 
+    // Language + English settings
+    updateLanguageUI((await getSetting('language')) === 'en' ? 'en' : 'he');
+    updateEnLevelUI((await getSetting('enMaxLevel')) ?? 1);
+    updateEnDialectUI((await getSetting('enDialect')) === 'uk' ? 'uk' : 'us');
+    const spToggle = document.getElementById('en-speech-toggle');
+    if (spToggle) {
+        const on = (await getSetting('enSpeech')) !== false;
+        spToggle.checked = on;
+        const lbl = document.getElementById('en-speech-label');
+        if (lbl) lbl.textContent = on ? 'מופעל' : 'כבוי';
+    }
+    await updateHeSpeechUI();
+    updateSpeechVoiceUI(await adminSpeechVoice());
+
     // Player name enabled
     const pnEnabled = await getSetting('playerNameEnabled');
     const pnToggle  = document.getElementById('player-name-enabled-toggle');
@@ -813,6 +969,94 @@ async function setShowSilentLetterWords(enabled) {
     if (lbl) lbl.textContent = enabled ? 'מופעל' : 'כבוי';
     showAdminToast(enabled ? '🔤 מילים עם אות שקטה כלולות' : '🔤 רק מילים עם הגייה מפורשת');
     if (typeof updateWordFilterLabel === 'function') updateWordFilterLabel();
+}
+
+// ===== ENGLISH SETTINGS =====
+function updateEnDialectUI(dialect) {
+    document.querySelectorAll('[data-endialect]').forEach(btn => {
+        btn.classList.toggle('active-preset', btn.dataset.endialect === dialect);
+    });
+}
+
+async function setEnDialect(dialect) {
+    dialect = dialect === 'uk' ? 'uk' : 'us';
+    await setSetting('enDialect', dialect);
+    updateEnDialectUI(dialect);
+    showAdminToast(dialect === 'uk' ? '🗣️ אנגלית בריטית' : '🗣️ אנגלית אמריקאית');
+}
+
+async function setEnSpeech(enabled) {
+    await setSetting('enSpeech', enabled);
+    const lbl = document.getElementById('en-speech-label');
+    if (lbl) lbl.textContent = enabled ? 'מופעל' : 'כבוי';
+    showAdminToast(enabled ? '🔊 השמעת מילים מופעלת' : '🔊 השמעת מילים כבויה');
+    if (enabled) sayAdminWord('en', { word: 'dog' }, (await getSetting('enDialect')) === 'uk' ? 'uk' : 'us');
+}
+
+// ===== RECORDED VOICE (both languages) =====
+function updateSpeechVoiceUI(voice) {
+    document.querySelectorAll('[data-speechvoice]').forEach(btn => {
+        btn.classList.toggle('active-preset', btn.dataset.speechvoice === voice);
+    });
+}
+
+// Saves the choice and says one word in the new voice, in the language the game is set to
+async function setSpeechVoice(voice) {
+    voice = speechGender(voice);
+    await setSetting('speechVoice', voice);
+    updateSpeechVoiceUI(voice);
+    showAdminToast(voice === 'm' ? '🗣️ קול גברי' : '🗣️ קול נשי');
+    if ((await getSetting('language')) === 'en') sayAdminWord('en', { word: 'dog' });
+    else sayAdminWord('he', { word: 'כלב' });
+}
+
+// ===== HEBREW READ-ALOUD SETTINGS =====
+// On unless switched off. The built-in words are recorded; the device voice matters only for added words.
+async function updateHeSpeechUI() {
+    const toggle = document.getElementById('he-speech-toggle');
+    if (!toggle) return;
+    const voice = getHebrewVoice();
+    const on = (await getSetting('heSpeech')) !== false;
+    toggle.checked = on;
+    const lbl = document.getElementById('he-speech-label');
+    if (lbl) lbl.textContent = on ? 'מופעל' : 'כבוי';
+    const status = document.getElementById('he-speech-status');
+    if (status) {
+        status.textContent = voice
+            ? `מילים שהוספתם בעצמכם מוקראות בקול של המכשיר: \u2068${voice.name}\u2069. בלשונית "מילים" לוחצים על מילה כדי לשמוע אותה.`
+            : 'במכשיר או בדפדפן הזה אין קול בעברית, ולכן מילים שהוספתם בעצמכם לא יוקראו כאן. המילים המובנות מוקראות כרגיל.';
+    }
+}
+
+async function setHeSpeech(enabled) {
+    await setSetting('heSpeech', enabled);
+    await updateHeSpeechUI();
+    showAdminToast(enabled ? '🔊 הקראה בעברית מופעלת' : '🔊 הקראה בעברית כבויה');
+}
+
+// Reads a few random words so the teacher can hear the voice before switching it on
+let _heSpeechTestRun = 0;
+async function testHebrewSpeech() {
+    const out = document.getElementById('he-speech-test-words');
+    const run = ++_heSpeechTestRun;
+    const pool = (await getAllWords()).filter(w => w.active !== false);
+    const picked = [];
+    while (picked.length < 4 && pool.length) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    if (out) out.textContent = picked.length ? 'מוקרא עכשיו: ' + picked.map(w => w.word).join(' · ') : '';
+    const voice = await adminSpeechVoice();
+    for (const w of picked) {
+        if (run !== _heSpeechTestRun) return;      // the button was pressed again
+        await sayWord('he', w, voice);
+        await new Promise(resolve => setTimeout(resolve, 1300));
+    }
+}
+
+if (typeof onHebrewVoicesChanged === 'function') {
+    onHebrewVoicesChanged(() => {
+        if (!document.querySelector('#screen-admin.active')) return;   // before that the database may not be open yet
+        updateHeSpeechUI();
+        if (adminWords.length) renderAdminList();
+    });
 }
 
 // ===== HINT SETTINGS =====

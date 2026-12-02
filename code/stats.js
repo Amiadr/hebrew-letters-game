@@ -2,7 +2,7 @@
 // Reads the game history (sessions store) and renders pedagogical insights for the teacher.
 
 let _statsSessions = [];      // all sessions (chronological)
-let _statsFilter   = { player: '__all__', range: 'all' };
+let _statsFilter   = { player: '__all__', range: 'all', lang: 'all' };
 let _statsExpanded = new Set();
 
 // ===== OPEN / FILTERS =====
@@ -36,6 +36,7 @@ function _renderPlayerFilter() {
 function onStatsFilterChange() {
     _statsFilter.player = document.getElementById('stats-player-filter').value;
     _statsFilter.range  = document.getElementById('stats-range-filter').value;
+    _statsFilter.lang   = document.getElementById('stats-lang-filter')?.value || 'all';
     renderStats();
 }
 
@@ -45,6 +46,7 @@ function _filteredSessions() {
     return _statsSessions.filter(s => {
         if (_statsFilter.player !== '__all__' && (s.playerName || '') !== _statsFilter.player) return false;
         if (rangeMs && now - s.startedAt > rangeMs * 86400000) return false;
+        if (_statsFilter.lang !== 'all' && (s.language || 'he') !== _statsFilter.lang) return false;
         return true;
     });
 }
@@ -81,7 +83,7 @@ function _aggregate(sessions) {
 
     for (const w of words) {
         const k = w.word;
-        perWord[k] ||= { word: k, category: w.category, plays: 0, errors: 0, timeMs: 0, perfect: 0, hints: 0, skips: 0, timeline: [] };
+        perWord[k] ||= { word: k, heWord: w.heWord, category: w.category, plays: 0, errors: 0, timeMs: 0, perfect: 0, hints: 0, skips: 0, timeline: [] };
         const pw = perWord[k];
         pw.plays++; pw.errors += w.errors; pw.timeMs += w.timeMs || 0;
         if (w.errors === 0 && !w.skipped) pw.perfect++;
@@ -227,7 +229,7 @@ function _renderHardWords(agg) {
                        .sort((a, b) => b.avgErr - a.avgErr || b.avgSec - a.avgSec).slice(0, 10);
     const mastered = scored.filter(w => w.plays >= 2 && w.avgErr === 0).sort((a, b) => a.avgSec - b.avgSec).slice(0, 12);
     const row = w => `<tr>
-        <td><strong>${_esc(w.word)}</strong><br><span class="stats-muted">${_esc(w.category || '')}</span></td>
+        <td><strong>${_esc(w.word)}</strong>${w.heWord ? ` <span class="stats-muted">(${_esc(w.heWord)})</span>` : ''}<br><span class="stats-muted">${_esc(w.category || '')}</span></td>
         <td>${w.plays}</td>
         <td style="color:${_errColor(w.avgErr)};font-weight:bold">${_fmt1(w.avgErr)}</td>
         <td>${_fmt1(w.avgSec)}</td>
@@ -316,7 +318,7 @@ function _renderSessionsTable(sessions) {
             <table class="report-table stats-inner-table"><thead><tr>
                 <th>מילה</th><th>מצב</th><th>שגיאות</th><th>זמן</th><th>פירוט</th></tr></thead><tbody>
             ${s.words.map(w => `<tr>
-                <td><strong>${_esc(w.word)}</strong> ${w.skipped ? '<span class="stats-badge">דולג</span>' : ''} ${w.hintShown ? '💡' : ''}</td>
+                <td><strong>${_esc(w.word)}</strong>${w.heWord ? ` <span class="stats-muted">(${_esc(w.heWord)})</span>` : ''} ${w.skipped ? '<span class="stats-badge">דולג</span>' : ''} ${w.hintShown ? '💡' : ''}</td>
                 <td>${w.mode === 'reading' ? '📖' : '🔤'}</td>
                 <td style="color:${_errColor(w.errors)};font-weight:bold">${w.errors}</td>
                 <td>${_fmtDuration(w.timeMs)}</td>
@@ -330,7 +332,7 @@ function _renderSessionsTable(sessions) {
         return `<tr class="stats-session-row" onclick="toggleStatsSession('${s.id}')">
             <td>${open ? '▾' : '◂'} ${_fmtDate(s.startedAt)}</td>
             <td>${_esc(s.playerName) || '<span class="stats-muted">–</span>'}</td>
-            <td>${MODE_LABEL[s.gameMode] || s.gameMode}</td>
+            <td>${MODE_LABEL[s.gameMode] || s.gameMode}${s.language === 'en' ? ` <span class="stats-badge" style="background:#E8EAF6;color:#3949AB;">EN ${s.settings?.enMaxLevel || ''}</span>` : ''}</td>
             <td>${s.words.length}${s.completed ? '' : ` <span class="stats-muted">/ ${s.wordsPlanned}</span>`}</td>
             <td style="color:${_errColor(errs / Math.max(1, s.words.length))};font-weight:bold">${errs}</td>
             <td>${_fmtDuration(s.durationMs)}</td>
@@ -387,11 +389,12 @@ function exportStatsJSON() {
 function exportStatsCSV() {
     const sessions = _filteredSessions();
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const lines = [['תאריך', 'שחקן', 'מצב משחק', 'הושלם', 'מילה', 'קטגוריה', 'מצב מילה', 'שגיאות', 'שניות', 'רמז', 'דולג', 'בחירות שגויות'].map(q).join(',')];
+    const lines = [['תאריך', 'שחקן', 'שפה', 'מצב משחק', 'הושלם', 'מילה', 'מילה בעברית', 'קטגוריה', 'מצב מילה', 'שגיאות', 'שניות', 'רמז', 'דולג', 'בחירות שגויות'].map(q).join(',')];
     for (const s of sessions) for (const w of s.words) {
         lines.push([
-            new Date(s.startedAt).toLocaleString('he-IL'), s.playerName, MODE_LABEL[s.gameMode] || s.gameMode,
-            s.completed ? 'כן' : 'לא', w.word, w.category, w.mode === 'reading' ? 'קריאה' : 'בניית מילה',
+            new Date(s.startedAt).toLocaleString('he-IL'), s.playerName, s.language === 'en' ? 'English' : 'עברית',
+            MODE_LABEL[s.gameMode] || s.gameMode,
+            s.completed ? 'כן' : 'לא', w.word, w.heWord || (s.language === 'en' ? '' : w.word), w.category, w.mode === 'reading' ? 'קריאה' : 'בניית מילה',
             w.errors, Math.round((w.timeMs || 0) / 1000), w.hintShown ? 'כן' : '', w.skipped ? 'כן' : '',
             (w.wrongPicks || []).map(p => `${p.target}>${p.chosen}`).join(' ')
         ].map(q).join(','));

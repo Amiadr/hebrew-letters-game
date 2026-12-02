@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>בניית ההקלטות למשחק</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #F3F8FB; color: #263238; margin: 0; padding: 20px 16px 40px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; color: #1565C0; margin: 0 0 8px; }
+  p { color: #546E7A; line-height: 1.6; margin: 0 0 12px; }
+  button { font-family: inherit; font-size: 1rem; border-radius: 10px; padding: 9px 16px; cursor: pointer; border: 1px solid #1565C0; background: #1565C0; color: white; }
+  button[disabled] { opacity: .5; cursor: default; }
+  #log { background: white; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: .9rem; line-height: 1.7; white-space: pre-wrap; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .bad { color: #C62828; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <h1>בניית ההקלטות למשחק</h1>
+  <p>לוקח את ההקלטות שסומנו כתקינות בדף הבדיקה, בוחר אחת לכל מילה בכל קול, חותך את השקט שלפני המילה ואחריה,
+     וכותב ארבעה קבצים לתיקייה <span dir="ltr">code/audio</span>. אפשר להריץ שוב בכל פעם שהסימונים משתנים.</p>
+  <button id="go" onclick="build()">בנה את הקבצים</button>
+  <div id="log"></div>
+</main>
+<script>
+// Which voices make up each set, in order of preference
+const SETS = {
+  he: { f: ['hila'], m: ['avri'] },
+  en: { f: ['jenny', 'ava'], m: ['guy', 'andrew', 'brian'] },
+};
+// When several candidates of one voice are good, the plainest request wins
+const TEXT_ORDER = ['', 'plain', 'niqqud', 'soft', 'full', 'alt', 'ipa', 'ipa2', 'ipa3', 'ipa4', 'ipa5', 'ipaflip', 'ipanone', 'ipalong',
+                    'niqdot', 'dot', 'excl', 'slow', 'slown'];
+const LEAD_FRAMES = 3, TAIL_FRAMES = 4;    // silence kept around the word; the lead also covers the MP3 bit reservoir
+
+const log = (text, bad) => { const el = document.getElementById('log'); const line = document.createElement('div'); line.textContent = text; if (bad) line.className = 'bad'; el.appendChild(line); };
+const getJson = async url => { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ': HTTP ' + r.status); return r.json(); };
+
+// MPEG audio frames of a constant-bitrate MP3: [{ offset, length, samples }]
+function mp3Frames(bytes) {
+  const BITRATES = { 1: [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], 2: [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160] };
+  const RATES = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+  const frames = [];
+  let i = 0;
+  if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33)      // ID3v2 tag
+    i = 10 + ((bytes[6] & 127) << 21 | (bytes[7] & 127) << 14 | (bytes[8] & 127) << 7 | (bytes[9] & 127));
+  while (i + 4 <= bytes.length) {
+    if (bytes[i] !== 0xFF || (bytes[i + 1] & 0xE0) !== 0xE0) throw new Error('lost MP3 frame sync at byte ' + i);
+    const version = (bytes[i + 1] >> 3) & 3, layer = (bytes[i + 1] >> 1) & 3;
+    if (layer !== 1 || version === 1) throw new Error('not an MPEG layer III frame');
+    const mpeg1 = version === 3;
+    const bitrate = BITRATES[mpeg1 ? 1 : 2][(bytes[i + 2] >> 4) & 15] * 1000, rate = RATES[version][(bytes[i + 2] >> 2) & 3];
+    if (!bitrate || !rate) throw new Error('unsupported MP3 frame header');
+    const length = Math.floor((mpeg1 ? 144 : 72) * bitrate / rate) + ((bytes[i + 2] >> 1) & 1);
+    if (i + length > bytes.length) break;
+    frames.push({ offset: i, length, samples: mpeg1 ? 1152 : 576, rate });
+    i += length;
+  }
+  return frames;
+}
+
+// First and last sample of the speech, by short-window loudness relative to the loudest window
+function speechBounds(data, rate) {
+  const win = Math.max(1, Math.round(rate * 0.005)), rms = [];
+  for (let i = 0; i + win <= data.length; i += win) {
+    let sum = 0;
+    for (let j = i; j < i + win; j++) sum += data[j] * data[j];
+    rms.push(Math.sqrt(sum / win));
+  }
+  const threshold = Math.max(Math.max(...rms) * 0.015, 0.0015);     // low, so quiet endings (f, s, k) are not cut off
+  let first = rms.findIndex(v => v > threshold), last = rms.length - 1;
+  while (last > first && rms[last] <= threshold) last--;
+  return { start: first * win, end: (last + 1) * win, peak: Math.max(...rms) };
+}
+
+async function decode(bytes) {
+  const ctx = new OfflineAudioContext(1, 1, 24000);
+  const buffer = await ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+  return { data: buffer.getChannelData(0), rate: buffer.sampleRate };
+}
+
+// Cuts whole frames, so the audio itself is not re-encoded
+async function trim(bytes) {
+  const frames = mp3Frames(bytes), audio = await decode(bytes), b = speechBounds(audio.data, audio.rate);
+  const per = frames[0].samples * audio.rate / frames[0].rate;
+  const from = Math.max(0, Math.floor(b.start / per) - LEAD_FRAMES), to = Math.min(frames.length, Math.ceil(b.end / per) + TAIL_FRAMES);
+  const out = bytes.slice(frames[from].offset, frames[to - 1].offset + frames[to - 1].length);
+  // Check: decoded again, the cut file must give the same samples as the original over the whole word
+  const check = await decode(out), shift = Math.round(from * per), speech = (b.end - b.start) / audio.rate;
+  let diff = 0, power = 0;
+  for (let i = b.start; i < b.end; i++) {
+    const d = audio.data[i] - (check.data[i - shift] || 0);
+    diff += d * d;
+    power += audio.data[i] * audio.data[i];
+  }
+  const error = Math.sqrt(diff / power);
+  const problem = error > 0.02 || b.end - shift > check.data.length ? `differs from the original by ${(error * 100).toFixed(1)}%` : '';
+  return { out, seconds: check.data.length / check.rate, speech, lead: (b.start - shift) / audio.rate, problem, error };
+}
+
+function base64(bytes) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+async function build() {
+  const button = document.getElementById('go');
+  button.disabled = true;
+  document.getElementById('log').textContent = '';
+  const summary = {};
+  try {
+    const manifest = await getJson('work/manifest.json'), ok = new Set((await getJson('work/review.json')).ok);
+    const azure = lang => Object.fromEntries(manifest.voices[lang].map(v => [v.key, v.azure]));
+    for (const lang of ['he', 'en']) {
+      for (const gender of ['f', 'm']) {
+        const clips = {}, selection = {}, used = new Set(), missing = [], needCut = [], problems = [];
+        let bytesIn = 0, bytesOut = 0, seconds = 0;
+        for (const w of manifest.words[lang]) {
+          if (!w.clips.length) continue;
+          let pick = null;
+          for (const voice of SETS[lang][gender]) {
+            const good = w.clips.filter(c => c.voice === voice && ok.has(c.file));
+            const usable = good.filter(c => !c.prefix && !c.suffix && !c.keep)
+              .sort((a, b) => TEXT_ORDER.indexOf(a.text || '') - TEXT_ORDER.indexOf(b.text || ''));
+            if (usable.length) { pick = usable[0]; break; }
+            if (good.length) needCut.push(w.word);
+          }
+          if (!pick) { missing.push(w.word); continue; }
+          const bytes = new Uint8Array(await (await fetch('work/' + pick.file, { cache: 'no-store' })).arrayBuffer());
+          const t = await trim(bytes);
+          if (t.problem) problems.push(`${w.word} (${pick.file}): ${t.problem}`);
+          const key = lang === 'en' ? w.word.toLowerCase() : w.word;
+          clips[key] = base64(t.out);
+          selection[key] = { id: w.id, voice: azure(lang)[pick.voice], variant: pick.text || 'plain', say: pick.say, file: pick.file,
+                             seconds: +t.seconds.toFixed(2) };
+          used.add(azure(lang)[pick.voice]);
+          bytesIn += bytes.length; bytesOut += t.out.length; seconds += t.seconds;
+        }
+        const res = await fetch('save-pack', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lang, gender, voices: [...used], clips, selection }) });
+        if (!res.ok) throw new Error('save-pack: HTTP ' + res.status);
+        const n = Object.keys(clips).length;
+        summary[lang + '-' + gender] = { words: n, missing, needCut: [...new Set(needCut)], problems, kbIn: Math.round(bytesIn / 1024), kbOut: Math.round(bytesOut / 1024),
+                                         avgSeconds: +(seconds / n).toFixed(2), voices: [...used] };
+        log(`${lang}-${gender}: ${n} מילים, ${Math.round(bytesOut / 1024)} ק"ב (לפני החיתוך ${Math.round(bytesIn / 1024)} ק"ב), אורך ממוצע ${(seconds / n).toFixed(2)} שניות`);
+        if (missing.length) log('   בלי הקלטה: ' + missing.join(', '), true);
+        problems.forEach(p => log('   בדיקת החיתוך: ' + p, true));
+      }
+    }
+    log('הסתיים.');
+  } catch (e) {
+    log('נכשל: ' + e.message, true);
+    summary.error = e.message;
+  }
+  button.disabled = false;
+  window.buildSummary = summary;
+  return summary;
+}
+</script>
+</body>
+</html>

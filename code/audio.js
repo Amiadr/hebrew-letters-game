@@ -3,6 +3,9 @@ let audioCtx = null;
 
 function getAudioCtx() {
     if (!audioCtx) {
+        // iPhone/iPad: without this the game is silent whenever the ringer switch is on silent, with no message.
+        // "playback" makes the game's sound behave like a video's (supported from iOS 16.4; ignored elsewhere).
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();

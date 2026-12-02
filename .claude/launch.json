@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "C:/Users/AR/Cloud-Drive/Letters"],
       "port": 8766
+    },
+    {
+      "name": "audio-review",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["C:/Users/AR/Cloud-Drive/Letters/tools/audio/review-server.py", "8767"],
+      "port": 8767
     }
   ]
 }
